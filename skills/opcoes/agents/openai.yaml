@@ -1,0 +1,7 @@
+interface:
+  display_name: "Opções"
+  short_description: "Gera opções completas e separa caminhos parciais."
+  default_prompt: "Use $opcoes para apresentar opções completas sem transformar partes em alternativas inteiras."
+
+policy:
+  allow_implicit_invocation: true

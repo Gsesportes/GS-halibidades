@@ -1,0 +1,17 @@
+{
+  "versao_schema": "1.1",
+  "tema": "",
+  "status": "em_planejamento",
+  "modo_atual": "",
+  "macroetapa_atual": "",
+  "proposta_controlador": "",
+  "decisoes_aprovadas": [],
+  "descartes": [],
+  "questoes_abertas": [],
+  "arquivos_principais": [],
+  "proximo_passo_seguro": "",
+  "nao_incluir_task": true,
+  "nao_incluir_execucao": true,
+  "ultima_atualizacao": "",
+  "revisoes_referenciadas": []
+}

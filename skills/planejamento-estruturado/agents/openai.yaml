@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planejamento Estruturado"
+  short_description: "Planos completos na medida do trabalho"
+  default_prompt: "Use $planejamento-estruturado para criar o menor plano que cubra todas as entregas, preserve decisões e limites e defina como conferir o resultado."

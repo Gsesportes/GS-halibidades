@@ -1,0 +1,7 @@
+interface:
+  display_name: "Comparação"
+  short_description: "Compara candidatas existentes com critérios justos."
+  default_prompt: "Use $comparacao para comparar as candidatas que já tenho sem criar novas opções."
+
+policy:
+  allow_implicit_invocation: true

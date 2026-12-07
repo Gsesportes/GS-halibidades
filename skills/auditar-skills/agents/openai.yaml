@@ -1,0 +1,14 @@
+interface:
+  display_name: Auditar skills
+  short_description: Investigar skills com evidências e processo proporcional
+  default_prompt: Use $auditar-skills para investigar esta skill e produzir um dossiê
+    com evidências, contraprovas e melhorias no alcance autorizado.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

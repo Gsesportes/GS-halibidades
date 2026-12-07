@@ -1,0 +1,546 @@
+{
+  "colecao": "GS-halibidades",
+  "data": "2026-12-07",
+  "skills": [
+    {
+      "nome": "analise-multiperspectiva",
+      "arquivos": 3
+    },
+    {
+      "nome": "comparacao",
+      "arquivos": 2
+    },
+    {
+      "nome": "opcoes",
+      "arquivos": 2
+    },
+    {
+      "nome": "planejamento-estruturado",
+      "arquivos": 81
+    },
+    {
+      "nome": "auditar-skills",
+      "arquivos": 15
+    }
+  ],
+  "plugins_dsh_publicados": 0,
+  "arquivos_das_skills": 103,
+  "conteudo_das_skills_preservado": true,
+  "arquivos": [
+    {
+      "path": "skills/analise-multiperspectiva/SKILL.md",
+      "bytes": 5412,
+      "sha256": "d8461b1639e156aa69228ea8bf6e781d0453ce8350e4b744257bf12cacefbe4c"
+    },
+    {
+      "path": "skills/analise-multiperspectiva/modelo-dossie.md",
+      "bytes": 3349,
+      "sha256": "e57e9a85d2adc7f61802ce88629bc6a10d0b8e7188266af21f50e79be681e836"
+    },
+    {
+      "path": "skills/analise-multiperspectiva/perguntas.md",
+      "bytes": 5626,
+      "sha256": "f7e26bf746f3032a273a62e76d37cd5f069665aa34143ec984748156186597ce"
+    },
+    {
+      "path": "skills/auditar-skills/SKILL.md",
+      "bytes": 15385,
+      "sha256": "20ff7c0dc74a70ba9c5a6887b5356072a5646e680798227e3895cde664fb014f"
+    },
+    {
+      "path": "skills/auditar-skills/agents/openai.yaml",
+      "bytes": 431,
+      "sha256": "bc5e080674468591743e0e04ff5701f7d63bfa5d0cb7df125308e8887b912544"
+    },
+    {
+      "path": "skills/auditar-skills/assets/dossie-aprofundamento.md",
+      "bytes": 5552,
+      "sha256": "d55144f853218ca09e4b8c75531011d6dffc67e7a836e184e4f8ed6567427742"
+    },
+    {
+      "path": "skills/auditar-skills/assets/dossie-pontual.md",
+      "bytes": 3279,
+      "sha256": "334334b99a789dbbc9337ee5f22e4a634459b218bd2343aeccc1a8da0be0fc6f"
+    },
+    {
+      "path": "skills/auditar-skills/assets/icon.svg",
+      "bytes": 420,
+      "sha256": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b"
+    },
+    {
+      "path": "skills/auditar-skills/assets/modelo-dossie.md",
+      "bytes": 12367,
+      "sha256": "fc1e9388e7c219581be1be495ea6bdda5bb4ae79ae908e1ca43b8950bbf47602"
+    },
+    {
+      "path": "skills/auditar-skills/references/aprofundamento-categorias.md",
+      "bytes": 6612,
+      "sha256": "d304d5ada6a99ab84ccef1b30a5c1aefea4ee6ade0586bd3694ea75d007ffb2e"
+    },
+    {
+      "path": "skills/auditar-skills/references/aprofundamentos.md",
+      "bytes": 5237,
+      "sha256": "ab581cc308cbf2b3b05f49c5d3cef17821f3ec0352dc90df2f09cea9c1021a23"
+    },
+    {
+      "path": "skills/auditar-skills/references/arquiteturas.md",
+      "bytes": 6114,
+      "sha256": "fafff7d609547bb187f8774ea5b4bc21ac3649314d85f67d8b06b0648310e316"
+    },
+    {
+      "path": "skills/auditar-skills/references/auditoria-geral.md",
+      "bytes": 4040,
+      "sha256": "6de82afb5141af941b0d734fa3793d1ef0a8fe259bfc5d2f349cf4656d0be23b"
+    },
+    {
+      "path": "skills/auditar-skills/references/autoauditoria.md",
+      "bytes": 1785,
+      "sha256": "fbf060e0b15458b2e9708d7079336ff76d725d87fd14c290f0bba7229a2ba03e"
+    },
+    {
+      "path": "skills/auditar-skills/references/diretrizes-oficiais.md",
+      "bytes": 7541,
+      "sha256": "8fc3ac0afcd912e37fac482213d37203615942b60117630265057386e75c4b06"
+    },
+    {
+      "path": "skills/auditar-skills/references/evidencias.md",
+      "bytes": 8471,
+      "sha256": "07d9e14c01e99be5bcf0f8e767d268bef22a03f29373574b445422094aace3f3"
+    },
+    {
+      "path": "skills/auditar-skills/references/evolucao-validacao.md",
+      "bytes": 7803,
+      "sha256": "04cb8a586792249a9f8bf149cea424b61907892aead2c9bc905af4e634e16e16"
+    },
+    {
+      "path": "skills/auditar-skills/references/rodadas-aprofundamento.md",
+      "bytes": 10338,
+      "sha256": "d185eab2fa044507e558bca6d2e7ece22a2912fb6d3ec70b503ad0d515ba8c4a"
+    },
+    {
+      "path": "skills/comparacao/SKILL.md",
+      "bytes": 2264,
+      "sha256": "60c7b4f50f4d3a69d01aae2d9529fb433fe4d2b07ee77e2853c2c2e2a2920f7a"
+    },
+    {
+      "path": "skills/comparacao/agents/openai.yaml",
+      "bytes": 265,
+      "sha256": "db27c165b801f23214729c2d0cbd8c29c5c6fd2c41cb25dbe2670a371e1ab902"
+    },
+    {
+      "path": "skills/opcoes/SKILL.md",
+      "bytes": 2652,
+      "sha256": "a159450d99c4a481d921a9e0657d872c9b0eecd9e8356ad6765cf5b5eb535305"
+    },
+    {
+      "path": "skills/opcoes/agents/openai.yaml",
+      "bytes": 272,
+      "sha256": "a345eae1ffa0730704d256e1b9a4a0ba421ae9489e4e3bfbef2ccbda5d1847c1"
+    },
+    {
+      "path": "skills/planejamento-estruturado/SKILL.md",
+      "bytes": 6500,
+      "sha256": "7bb9647d3372f6d39983a503466f450bb10b0c544e8dea9230aae6f82f5dabef"
+    },
+    {
+      "path": "skills/planejamento-estruturado/agents/openai.yaml",
+      "bytes": 285,
+      "sha256": "871114c637a10dadecd56794a3175cb57ce9fe4d5b39f33b2fb2f1236ead06d3"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/achados_de_pesquisa.md",
+      "bytes": 528,
+      "sha256": "e470d978851cfba8a71b5ea28c54ab48a5362a5c07013673060e3ee4d0fffb72"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/checklist_pronto.md",
+      "bytes": 3184,
+      "sha256": "ac28528197be17378de3d3a55a72a5e5b4a791de8440ab5e280bb4984d25e7d8"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/estado_planejamento.json",
+      "bytes": 402,
+      "sha256": "3902e3871bdbf1f59567651aa4b6083d2d4325febb9662da5451a9d981921750"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/handoff_estado_planejamento.md",
+      "bytes": 1729,
+      "sha256": "63282ab271f085c860b22c30788c58008e9f9ee2688b433e67debe3c4558ee25"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/handoff_execucao.md",
+      "bytes": 5075,
+      "sha256": "c53fe27dea6e655a1a1079d4ca6f446144d6f677136045d4f9dc865a639cc198"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/indice_contexto_planejamento.md",
+      "bytes": 1629,
+      "sha256": "b9738a5aacad4917b0812c530a536031063cda825ddaff3683f900214e63300e"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/matriz_decisao.md",
+      "bytes": 410,
+      "sha256": "f362af46ea8779e777b101a699428f33ab0a24ad57cdd845eea97d100ca9a14a"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/matriz_origem_campos_template.md",
+      "bytes": 1532,
+      "sha256": "8427cd7da49a90bf371d88830d91d624cef6c9dba868e3b84113236074763aae"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/matriz_transferencia_contexto.md",
+      "bytes": 3082,
+      "sha256": "70bcbc8c2b32027493346c74075639c87bcae62dadd5c1c1732fbb0543486d80"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_base.md",
+      "bytes": 2057,
+      "sha256": "81e5cbabd67192575782136e15d232e5303c7034d613087f8167c3405fcab2fb"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_detalhado.md",
+      "bytes": 6022,
+      "sha256": "1de6cd6f328bb63f471bc5de6bc0345e66523897b43f7e2e57183cd5b3901718"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_execucao.md",
+      "bytes": 3426,
+      "sha256": "101d9d91cf48c51a8e3d2b90ecb0abf3ca2ec5e3eab522dd3ede5e07277f90d8"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_mestre_tecnico.md",
+      "bytes": 2333,
+      "sha256": "c88271b3543f39c30491b96e315d7bf3a944701c0b1a2151d41c0128d01de412"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_operacional_completo.md",
+      "bytes": 1953,
+      "sha256": "db4b357d48569d7198ed4a825ced727493369657a4b31b8184b51526e9e2a43f"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_pesquisa_tecnica.md",
+      "bytes": 2268,
+      "sha256": "9eac9713053421fa73a1c903b6d8f5f5d7f765fbffd3c1463ef10fca5159eee8"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_tecnico_completo.md",
+      "bytes": 5366,
+      "sha256": "418cc2dffd0652e929366b63f4ba33f66eba8f42d6c1ef272cbb6caa4f399884"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/plano_validacao_auditoria.md",
+      "bytes": 2273,
+      "sha256": "76d25cd346b91a0d5d44a801814abba369faecf5dafa21358e580878db9698bd"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/proposta_controlador.md",
+      "bytes": 1454,
+      "sha256": "141f816b22df58b88c6f12369cb78a362341da4cd273fdf545382839d4ae10ec"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/proposta_estruturada.md",
+      "bytes": 1787,
+      "sha256": "629bdde21e643ed6cd1c4cb6ed823204bdc87e94401da68e7abb7b56a57b3625"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_ciclo_macroetapa.md",
+      "bytes": 907,
+      "sha256": "2ad64b59cef8bac3d22653e259f054a89791573a9dbd463db074c6e5e7b9b309"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_cortes_e_descartes.md",
+      "bytes": 602,
+      "sha256": "0277c585ac54260317bf3bb3be933258f3d5d274386bfb7a4e4deb781c90be04"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_decisoes_lucas.md",
+      "bytes": 1210,
+      "sha256": "e0d27e0cca4160fedc9a9c394b6b5db06a07fc2bfee7ed4e60fccdbaca31afb6"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_lacunas.md",
+      "bytes": 711,
+      "sha256": "cdd73e33cc8d46443626f2c21f9ecb9ebc21013a5c8f4e214dbaa1f7f379f169"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_raid.md",
+      "bytes": 1388,
+      "sha256": "642896a02646beac3ba2f2e4d5a929111c1120a6359cf28347f7d9e393d11dd6"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_transicao_planejamento.md",
+      "bytes": 839,
+      "sha256": "00215baa5bfcadb3aac276231cb4ca4272bcad373874c55ca06148064d19dc90"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/registro_uso_visual_matematico.md",
+      "bytes": 532,
+      "sha256": "43b4844719dccaa24dc576024ce41ac51d13d0bd70bce352d45ea41671543138"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/roteiro_facilitacao_metodo.md",
+      "bytes": 1112,
+      "sha256": "35edd2aee4c439f239e759addc1315877803e63273d64d1a5adb741a7c68a3c4"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/rubrica_qualidade_plano.md",
+      "bytes": 1729,
+      "sha256": "56c2333a813cbbebc11bdb4ab3ae6c5d42eb173da07595919690161259f49777"
+    },
+    {
+      "path": "skills/planejamento-estruturado/assets/templates/rubrica_qualidade_v4.md",
+      "bytes": 2563,
+      "sha256": "a95b53688dfc722c381146b7add0e44df7baf2927ebdfdf09080199170af4aaf"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/00_mapa_de_leitura.md",
+      "bytes": 7591,
+      "sha256": "ad78b496a57e138cb26b5ebb8f1f1e7d12bc0ddf8a07e0bb45f25bc306261ad8"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/00_roteador_de_planejamento.md",
+      "bytes": 2292,
+      "sha256": "474dcbf9b6172af213784efce999dfbc61a90e41b5ce86d5de7590f51b132dcb"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/01_fontes_ancoras_e_evidencias.md",
+      "bytes": 1654,
+      "sha256": "3df08ba1bda3592a917872dcf22cb635f68e386ce4e09caaefa820b0e8d46c5f"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/01_fronteira_proposta_plano_task_execucao.md",
+      "bytes": 2296,
+      "sha256": "c76cf5a10aad07c6d3dc1817da559ea70626c6b6db618fbea366751e8d3fc879"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/02_modos_de_conversa_e_oficina.md",
+      "bytes": 2637,
+      "sha256": "0a761745f650de9f21a37cf6950cab0acd875ac54e5bab374048a4a8fc574daf"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/02_tipos_de_plano.md",
+      "bytes": 2437,
+      "sha256": "7d1bc97965aadbde839fb0cef3ab1048da18d77f2d10b5ab4b20d76e51a693e8"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/03_proposta_controlador.md",
+      "bytes": 2024,
+      "sha256": "f313e11877b90631f1fa363ebdea93cef0498a5b6513bc8fde2154fb54041a72"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/03_risco_gates_e_confirmacao.md",
+      "bytes": 1949,
+      "sha256": "eb4a12a8fbea53e8690c8b178b00750002478ef661d77e32ad46d1d12333e03e"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/04_maquina_de_estado_e_ciclos.md",
+      "bytes": 2928,
+      "sha256": "3f5c13fe5ec77786f1ee295abab1bb9ee94e85f178b5e73431382cb595267934"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/04_plano_de_pesquisa.md",
+      "bytes": 989,
+      "sha256": "50cde1278cb0e781c71931ca3927ef78d9511b3225f44fde0a1833917dbe382d"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/05_estado_json_e_handoff.md",
+      "bytes": 4534,
+      "sha256": "4ef01ae48d5f09d7fafcab1e12fc38614ba448d304ac1e33a57ac52401fccee3"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/05_plano_de_produto_e_prd.md",
+      "bytes": 799,
+      "sha256": "e8855b60487d9b6bf5a15f093c0aa6be2e807928f311656d538b99d0c4876698"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/06_pesquisa_proporcional_e_fontes.md",
+      "bytes": 3117,
+      "sha256": "83d80c16c0eb3b318128afdc19a32ce843e879cc73998343464a3d5fe7deb5a0"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/06_plano_tecnico_e_arquitetura.md",
+      "bytes": 4483,
+      "sha256": "9b9d5abac71e2dd33aa9a5e6c7c57afd092fafd159259d0c7ef3ee028de2d421"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/07_plano_operacional_e_sop.md",
+      "bytes": 705,
+      "sha256": "01a275fdfe7914d07720d0d9584c4369bb3d355f1c1c5b5e5f276f95b3ad0eb9"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/07_pre_requisitos_lacunas_e_bloqueios.md",
+      "bytes": 2618,
+      "sha256": "dceb4a228734f0933f16f6d625866c955849d2820644010decc1961aef17d063"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/08_plano_de_validacao_e_qa.md",
+      "bytes": 1375,
+      "sha256": "06c8fd13ad68c56c4ac597a53ef9776793332d901ba08de636e4a54ce2d5f299"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/08_preservacao_de_decisoes_e_descartes.md",
+      "bytes": 2009,
+      "sha256": "2c49c2952ad3a7f1f8a14f595eb311175ec90dfa26dd28cd847ce27341f28dbd"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/09_desenhos_matematica_estimativas_e_matrizes.md",
+      "bytes": 929,
+      "sha256": "4bd35bcd999418f7dc31663c7698eab5df9b4bcaf08c754aae9d051b3948a9a3"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/09_plano_multiagente.md",
+      "bytes": 714,
+      "sha256": "c59c893abe6a17856ce11f62ebca18c2fbcd3a65971ff8aea2f130167e3556ea"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/10_plano_de_squad.md",
+      "bytes": 847,
+      "sha256": "367949f0b665368f9f4f3821d566c8673c5adf496180f90113cf5ce3cb0bb8cb"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/10_rubrica_de_qualidade_e_forward_test.md",
+      "bytes": 5719,
+      "sha256": "efc73f4d1c18e8d0efa5c50e46c31040ba48051324865c343ff94304fa51fd36"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/11_conversao_para_task.md",
+      "bytes": 1254,
+      "sha256": "b1efd50afbc89c15ee31f67e783706fd343480d2e34155263ad3ab71464a84c6"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/11_portabilidade_codex_claude_gemini.md",
+      "bytes": 2460,
+      "sha256": "f211821f2c247eaf3409f8916246a4085aaebf00cff226265da8446ada6147cf"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/12_auditoria_de_plano.md",
+      "bytes": 2682,
+      "sha256": "1993dc417da1c1ff1ea5be0d0fcf2ab36be3fd7e7c627ce5b4d0a0a5566c9ebc"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/12_fronteira_com_skills_novas_e_skills_existentes.md",
+      "bytes": 1052,
+      "sha256": "ec285a3fee12e696c2bcf4988d993828cb3e435bf6fcdf81676c18e24fe4b114"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/13_comandos_de_conversa_e_sugestoes_finais.md",
+      "bytes": 2220,
+      "sha256": "c0f7effdb163ab27d089e048cb7820a00d1fde510f06b31f995834a7e2517daf"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/13_portabilidade_claude_codex_gemini.md",
+      "bytes": 1086,
+      "sha256": "2043b78e14589b7feed6f5882554c1320788a1370938ec2f164ef8e1bfa15c7d"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/14_plano_como_contrato.md",
+      "bytes": 3082,
+      "sha256": "6099bf6fd58051c40fcced80ea74bdb2ffd747736b766a03e431366655a4f048"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/14_transferencia_contexto_entre_documentos.md",
+      "bytes": 7510,
+      "sha256": "ee9eeb6c247dd756ea42dbaeae57b67f8e3ec7eab5fe8658818fa72b1fe4819c"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/15_pre_requisitos_e_lacunas.md",
+      "bytes": 1717,
+      "sha256": "090be3aebcefe6bfb86115c07837ec1eb498d9d5f4a23d25e7934a527e663439"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/16_locais_nomes_e_ordenacao.md",
+      "bytes": 1395,
+      "sha256": "5b56adba67cc33be13acd2b7884e54b93dc0e35151e2812add87d1dcd9ebd9f5"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/17_templates_de_planos.md",
+      "bytes": 7529,
+      "sha256": "da313a584f5904bd4f56a34afdda9d135c1fe900bd1df01f46e854285adb5868"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/18_pesquisa_preflight_autossuficiencia.md",
+      "bytes": 2310,
+      "sha256": "a42fd8d6453ea663b316852970a3705bfbdda1892186acfb4735bffd49c048df"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/19_wbs_raid_plano_vivo.md",
+      "bytes": 3227,
+      "sha256": "5f061b0c836af6d0d49de761172c44fa3cf032399ff73de47fd57737fa40f96d"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/20_metodos_indice_e_classificacao.md",
+      "bytes": 7153,
+      "sha256": "f975797fd36de6881a6c1b5397f24b45077abeaa497addfeeabd37d044ebd550"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/20_perfis_internos_e_handoff_portavel.md",
+      "bytes": 2456,
+      "sha256": "fbd2ede0b9b5092038f6df5db908bc3aa240e387f0b39ddce2f2bc6ae1b08a47"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/21_metodos_descoberta_e_perguntas.md",
+      "bytes": 1156,
+      "sha256": "11550d63deb2f2d7c2a8d0197030c7100d980792b716516fb1367aec826b8222"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/21_rubrica_qualidade_e_bloqueios.md",
+      "bytes": 2326,
+      "sha256": "c06bf51027c661d6e377e769a39b53988e4ffd09267dabd021afdd42246fb052"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/22_metodos_diagnostico_e_causa.md",
+      "bytes": 796,
+      "sha256": "ccdd594c6d1b53c6fc23b8c55df40f64d58cdf2e9932db2a12b00dbfb27b6751"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/22_proposta_para_plano.md",
+      "bytes": 2610,
+      "sha256": "ffec7a95dcb46244af0159cc9cdc3482b9fa527609a902a20816a8d918262d5d"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/23_fronteira_proposta_plano.md",
+      "bytes": 2939,
+      "sha256": "18a3e84cf9859bd1636bcb92d167d57a3865680d9304072480e47696bcad9dc0"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/23_metodos_decisao_priorizacao_e_escopo.md",
+      "bytes": 1019,
+      "sha256": "b111029e5d8c94f70c0eb865e038772b9c1d56b66592b6d8a97ede153b5344fc"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/24_metodos_processos_execucao_e_melhoria.md",
+      "bytes": 5237,
+      "sha256": "b63c33aac96edd45bd581350d8e7294ad50305a214214a005fedb47069b601a4"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/25_metodos_risco_critica_e_validacao.md",
+      "bytes": 894,
+      "sha256": "91ecc9c56a10bf363935eb35aade4d0f06e428274ad7ef81398dd8691330cfa2"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/26_metodos_internos_empiricos.md",
+      "bytes": 902,
+      "sha256": "a59c6ff4340bd29ccefb8b868485e85ad6ea7528ec40fed16de50d86df7a8154"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/27_fontes_oficiais_usadas.md",
+      "bytes": 9347,
+      "sha256": "0cba9ef3e3f89a559b55584e5dd596cc66b148ab160e12c96b0a87f7ef54ac96"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/28_construcao_de_documentacao_e_templates.md",
+      "bytes": 2222,
+      "sha256": "7767a46d759c492a272de23a2c6f8ad78c56698e019c60a9378fe416c03223d0"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/29_inventario_mudancas_skill_original.md",
+      "bytes": 2241,
+      "sha256": "0f6f85e17709931c6470f9941d6a03c8462f19147ef9bd48e54498868c3840bb"
+    },
+    {
+      "path": "skills/planejamento-estruturado/references/30_fluxos_essenciais_e_compatibilidade.md",
+      "bytes": 5674,
+      "sha256": "aa30c6d5530a5ea633b3b5ed081a4f5c2bd80e53350abe17278090930392befe"
+    }
+  ]
+}
