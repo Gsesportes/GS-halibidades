@@ -1,0 +1,60 @@
+# Histórico de versões
+
+## 0.2.0-alpha.1 — 2026-12-10
+
+Reescrita arquitetural baseada nas duas rodadas de revisão da versão 0.1.0.
+
+### Escopo e produto
+
+- Nome exibido alterado para **Foco de leitura**.
+- Identificador técnico antigo preservado temporariamente para facilitar a atualização privada.
+- Respostas finais são o escopo padrão.
+- Raciocínio concluído recebeu preferência separada.
+- Controle cíclico substituído por seleção direta dos quatro modos.
+
+### React e ciclo de vida
+
+- Nó de texto original permanece conectado e vazio enquanto a apresentação visual fica em um holder adjacente.
+- Atualizações posteriores do React reconstruem somente o holder daquele nó.
+- Remoção do nó original restaura o texto e remove o holder.
+- Conteúdo desmontado também é restaurado durante limpeza.
+- Removidos `root.normalize()` e substituição direta dos nós controlados pelo React.
+- Conflitos repetidos com um componente externo fazem o plugin abandonar aquele nó e manter texto normal.
+
+### Desempenho
+
+- Observador desconectado no modo desligado.
+- Mutações sem relação com a resposta não varrem o histórico.
+- Processamento por raiz, subárvore ou nó afetado.
+- Renderização repartida em blocos de até 600 caracteres.
+- Mudança de intensidade atualiza pontos existentes em lotes, sem reconstruir holders.
+- Um holder por nó original e um `span` neutro por palavra destacada.
+- Registros próprios do observador são descartados antes de retornarem como trabalho novo.
+
+### Acessibilidade e layout
+
+- `<strong>` substituído por `<span>` visualmente neutro.
+- Removido `white-space: nowrap` das palavras.
+- Preservada quebra de palavras longas do DSH.
+- Cópia simples e seleção mantêm o texto original.
+- Controle usa `select` nativo e checkbox com rótulos acessíveis.
+
+### Segmentação
+
+- Palavras de uma ou duas letras não são destacadas.
+- Siglas curtas em maiúsculas permanecem uniformes.
+- Arquivos, versões, caminhos, e-mails e identificadores mistos ficam sem destaque.
+- `Intl.Segmenter` é reutilizado.
+- Primeira versão segura limitada ao alfabeto latino.
+
+### Compatibilidade e validação
+
+- DSH `0.2.2-rc.1` incluído.
+- Limite superior reduzido para `<0.2.3-0`.
+- Testes unitários ampliados.
+- Testes automatizados em Chromium integrados ao `npm run validate`.
+- Adicionados ensaios de 5.000 palavras, atualização do React, atributos, desmontagem, cópia e ciclo de vida.
+
+## 0.1.0 — 2026-12-10
+
+Primeira prova de conceito, substituída por esta reescrita.
