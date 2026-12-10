@@ -5,7 +5,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const PACKAGE_ID = 'dsh-bionic-reading'
-    const PLUGIN_VERSION = '0.2.0-alpha.4'
+    const PLUGIN_VERSION = '0.2.0-alpha.5'
     const NS = 'gs-reading-focus'
     const STORAGE_KEY = 'dsh.gs-reading-focus.v2'
     const LEGACY_STORAGE_KEY = 'dsh.gs-bionic-reading.v1'

@@ -84,3 +84,31 @@ window.runReadingWeightTest = async function () {
     unmountStyle?.()
   }
 }
+
+window.runReadingClearTest = async function (scenario) {
+  setupReadingFocusHarness()
+  const { preferencesStore } = readingApi
+  const p = document.querySelector('#response-p')
+  const source = readingRefs.responseText
+  preferencesStore.setMode('super-soft')
+  await readingController.whenIdle()
+  const hadFocus = p.querySelector('[data-gs-reading-fix]') !== null
+  const revised = 'A frase nova precisa continuar visível.'
+  if (scenario === 'marker-before-clear') document.querySelector('#response').removeAttribute('data-text-interaction-source')
+  if (scenario === 'update-before-clear') source.nodeValue = revised
+  source.nodeValue = ''
+  if (scenario === 'update-after-clear') source.nodeValue = revised
+  if (scenario === 'clear-and-off') preferencesStore.setMode('off')
+  if (scenario === 'clear-and-unload') readingController.dispose()
+  // Let Chromium deliver the mutation even if no frame was queued yet.
+  await Promise.resolve()
+  await readingController.whenIdle()
+  const expected = scenario === 'update-after-clear' ? revised : ''
+  const after = p.textContent
+  const holdersAfter = p.querySelectorAll('[data-gs-reading-holder]').length
+  preferencesStore.setMode('off')
+  const off = p.textContent
+  readingController.dispose()
+  return { scenario, hadFocus, expected, after, off, holdersAfter, ok: hadFocus && after === expected
+    && off === expected && holdersAfter === (expected === '' ? 0 : 1) && source.isConnected }
+}

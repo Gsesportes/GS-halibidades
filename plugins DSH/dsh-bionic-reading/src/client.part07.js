@@ -15,6 +15,7 @@
           childList: true,
           subtree: true,
           characterData: true,
+          characterDataOldValue: true,
           attributes: true,
           attributeFilter: [
             TEXT_SOURCE_ATTRIBUTE,
@@ -42,13 +43,15 @@
         frame = 0
       }
 
+      function reconcilePendingMutations() {
+        const pending = observer?.takeRecords()
+        if (pending?.length) handleMutations(pending)
+      }
+
       function applyPreferences(next) {
         const previous = preferences
-        if (next.mode !== 'off') {
-          // Keep host mutations made during the same turn as the preference change.
-          const pending = observer?.takeRecords()
-          if (pending?.length) handleMutations(pending)
-        }
+        // Same-turn host edits, including clears, must win before we restore.
+        reconcilePendingMutations()
         preferences = next
         if (next.mode === 'off') {
           disconnectObserver()
@@ -91,6 +94,7 @@
       return {
         dispose() {
           if (disposed) return
+          reconcilePendingMutations()
           disposed = true
           disconnectObserver()
           unsubscribe()

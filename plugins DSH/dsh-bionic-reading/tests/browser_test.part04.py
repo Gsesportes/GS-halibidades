@@ -101,6 +101,21 @@
                 fresh.close()
         record("mode typography in light and dark palettes", weights_follow_mode)
 
+        def clear_text(case: str) -> None:
+            fresh = context.new_page()
+            try:
+                fresh.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
+                fresh.add_script_tag(path=str(CLIENT))
+                fresh.add_script_tag(path=str(TRANSITIONS))
+                observed = fresh.evaluate("window.runReadingClearTest", case)
+                check(observed["ok"], f"Unexpected text after explicit clear: {observed}")
+            finally:
+                fresh.close()
+
+        for case in ("clear-only", "clear-and-off", "clear-and-unload",
+                     "update-before-clear", "update-after-clear", "marker-before-clear"):
+            record(f"explicit host text clear: {case}", lambda case=case: clear_text(case))
+
         results["summary"] = {"passed": len(results["tests"]), "failed": 0}
         browser.close()
 

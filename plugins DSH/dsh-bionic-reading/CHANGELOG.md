@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.5
+
+- Corrige o trecho antigo que podia permanecer ou reaparecer depois de o chat esvaziar um nó já destacado.
+- Preserva a última edição de cada trecho mesmo quando a mudança, o desligamento ou a remoção do marcador ocorrem juntas. Os níveis de negrito não mudaram.
+
 ## 0.2.0-alpha.4
 
 - Aplica a seleção visual: Super suave = 6, Suave = 7, Médio = 9 e Forte = 11.

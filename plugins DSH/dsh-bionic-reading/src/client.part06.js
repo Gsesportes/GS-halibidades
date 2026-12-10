@@ -110,18 +110,31 @@
         if (disposed || preferences.mode === 'off') return
         stats.mutationBatches += 1
         let relevant = false
+        const trackedChanges = new Map()
+        for (const mutation of mutations) {
+          if (mutation.type !== 'characterData' || !sourceRecords.has(mutation.target)) continue
+          const source = mutation.target
+          if (!trackedChanges.has(source)) trackedChanges.set(source, { text: source.nodeValue ?? '', fromEmpty: false })
+          // Our own write to the source is always nonempty -> empty. A batch
+          // ending in empty with a change from empty captures a host clear.
+          if (mutation.oldValue === '') trackedChanges.get(source).fromEmpty = true
+        }
+        // Use the final host value once, before callbacks below can empty or
+        // restore the node during removal, attribute changes or reconciliation.
+        for (const [source, { text, fromEmpty }] of trackedChanges) {
+          const record = sourceRecords.get(source)
+          if (text !== '') {
+            enqueueBuild(source, record.root, text, record)
+            relevant = true
+          } else if (fromEmpty) {
+            removeRecord(record, '')
+            relevant = true
+          }
+        }
         for (const mutation of mutations) {
           if (mutation.type === 'characterData') {
             const source = mutation.target
-            const record = sourceRecords.get(source)
-            if (record !== undefined) {
-              if (source.nodeValue !== '') {
-                const text = source.nodeValue ?? ''
-                enqueueBuild(source, record.root, text, record)
-                relevant = true
-              }
-              continue
-            }
+            if (trackedChanges.has(source)) continue
             if (source.parentElement?.closest(HOLDER_SELECTOR) !== null) continue
             const root = rootForNode(source)
             if (root !== null && rootAllowed(root, preferences)) {
