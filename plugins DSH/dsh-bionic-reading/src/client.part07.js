@@ -124,7 +124,6 @@
     function createControl(t) {
       return function ReadingFocusControl() {
         const preferences = useSource(preferencesSource)
-        const outline = useSource(outlineSource)
         return h('div', {
           className: 'gsrf_control',
           'data-mode': preferences.mode,
@@ -138,14 +137,6 @@
           'aria-label': t('intensity'),
           onChange: event => preferencesStore.setMode(event.currentTarget.value)
         }, MODES.map(mode => h('option', { key: mode, value: mode }, t(`mode.${mode}`)))),
-        h('button', {
-          className: 'gsrf_outline',
-          type: 'button',
-          title: t('outlineHelp'),
-          'aria-pressed': outline,
-          disabled: preferences.mode === 'off',
-          onClick: () => outlineSource.set(!outlineSource.getSnapshot())
-        }, t('outline')),
         h('label', { className: 'gsrf_scope', title: t('reasoning') },
           h('input', {
             type: 'checkbox',
@@ -169,16 +160,7 @@
           style.dataset.plugin = PACKAGE_ID
           style.textContent = CSS
           document.head.appendChild(style)
-          const root = document.documentElement
-          const update = () => root.toggleAttribute(OUTLINE_ATTRIBUTE, outlineSource.getSnapshot())
-          const unsubscribe = outlineSource.subscribe(update)
-          update()
-          return () => {
-            unsubscribe()
-            outlineSource.set(false)
-            root.removeAttribute(OUTLINE_ATTRIBUTE)
-            style.remove()
-          }
+          return () => style.remove()
         }, 'gs-reading-focus: styles')
 
         ctx.effect(() => {

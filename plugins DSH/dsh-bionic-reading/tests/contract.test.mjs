@@ -26,6 +26,10 @@ test('preserves React-owned text nodes and tracks attribute transitions', () => 
   assert.match(client, /data-text-interaction-source/)
 })
 
+test('does not add an outline, text shadow or diagnostic button', () => {
+  assert.doesNotMatch(client, /text-stroke|text-shadow|gsrf_outline/)
+})
+
 test('uses direct mode selection rather than a cycle-only button', () => {
   assert.match(client, /createElement\('select'|h\('select'/)
   assert.doesNotMatch(client, /\.cycle\s*\(/)

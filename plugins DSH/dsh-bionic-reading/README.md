@@ -5,7 +5,7 @@
 
 Plugin experimental para adicionar **pontos visuais de fixação** ao texto concluído do agente no DeepSeek Harness (DSH).
 
-A versão `0.2.0-alpha.7` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. Se um trecho for esvaziado no chat, o destaque é removido sem trazer o texto antigo de volta. Por padrão, as quatro opções usam apenas o peso da fonte. O botão **Contorno** permite comparar o efeito anterior sem mudar o peso ou as letras destacadas. A escolha do contorno vale só para a aba e começa desligada a cada recarga. O motor preserva os nós de texto controlados pelo React e divide trabalhos grandes entre vários quadros.
+A versão `0.2.0-alpha.8` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. Se um trecho for esvaziado no chat, o destaque é removido sem trazer o texto antigo de volta. As quatro opções de destaque usam apenas o negrito da fonte, sem contorno. Em fontes com poucas variantes de negrito, duas opções vizinhas podem parecer semelhantes. O motor preserva os nós de texto controlados pelo React e divide trabalhos grandes entre vários quadros.
 
 ## O que mudou
 
@@ -27,12 +27,12 @@ A versão `0.2.0-alpha.7` preserva o texto mais recente ao mudar a intensidade, 
 O controle aparece no espaço oficial `conversation.composer.dock`.
 
 - **Desligado** — texto sem destaque.
-- **Super suave** — nível 6, aproximadamente 35% do início da palavra.
-- **Suave** — nível 7, aproximadamente 35% do início da palavra.
-- **Médio** — nível 9, aproximadamente 50%.
-- **Forte** — nível 11, aproximadamente 65%.
+- **Super suave** — nível 6, peso 500, aproximadamente 35% do início da palavra.
+- **Suave** — nível 7, peso 525, aproximadamente 35% do início da palavra.
+- **Médio** — nível 9, peso 575, aproximadamente 50%.
+- **Forte** — nível 11, peso 625, aproximadamente 65%.
 
-Super suave e Suave destacam a mesma extensão. Os números indicam a referência anterior, reproduzida quando o **Contorno** está ligado; os pesos da fonte não mudam ao alternar o botão.
+Super suave e Suave destacam a mesma extensão. Os pesos correspondem ao teste da versão anterior com **Contorno desligado**. O contorno e o botão de diagnóstico foram removidos.
 
 A opção **Raciocínio** permite aplicar o mesmo efeito ao raciocínio concluído quando ele estiver visível.
 
@@ -46,7 +46,7 @@ npm run validate:core
 npm pack
 ```
 
-O comando cria `dsh-bionic-reading-0.2.0-alpha.7.tgz`.
+O comando cria `dsh-bionic-reading-0.2.0-alpha.8.tgz`.
 
 ## Instalação da candidata
 
@@ -56,7 +56,7 @@ O comando cria `dsh-bionic-reading-0.2.0-alpha.7.tgz`.
 2. Informe o caminho completo:
 
 ```text
-file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.7.tgz
+file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.8.tgz
 ```
 
 3. Ative o plugin.

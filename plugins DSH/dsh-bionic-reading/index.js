@@ -1,7 +1,7 @@
 /**
  * Host half of the bundle.
  *
- * Version 0.2.0-alpha.7 is entirely visual. The browser Client owns the
+ * Version 0.2.0-alpha.8 is entirely visual. The browser Client owns the
  * reading-focus control, local preference, presentation layer and cleanup.
  */
 export function apply() {}

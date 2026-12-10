@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.8
+
+- Remove definitivamente o contorno e o botão de diagnóstico depois de o teste no navegador de uso confirmar a causa do problema visual.
+- Mantém os mesmos pesos e trechos destacados vistos com o contorno desligado na alpha.7.
+
 ## 0.2.0-alpha.7
 
 - Adiciona o botão **Contorno**, desligado a cada recarga, para comparar no próprio chat.

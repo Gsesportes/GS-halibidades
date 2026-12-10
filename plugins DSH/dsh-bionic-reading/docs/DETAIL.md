@@ -8,7 +8,7 @@ O plugin destaca visualmente o começo de palavras longas para criar pontos de f
 
 O controle possui duas partes:
 
-1. **Intensidade**: Desligado, Super suave, Suave, Médio ou Forte. O destaque começa sem contorno. O botão **Contorno** alterna apenas o contorno naquele navegador, sem mudar o negrito ou os trechos destacados.
+1. **Intensidade**: Desligado, Super suave, Suave, Médio ou Forte. O destaque usa só o peso da fonte, sem contorno.
 2. **Raciocínio**: aplica o efeito também ao raciocínio concluído quando ele estiver aberto.
 
 A intensidade é escolhida diretamente. Não é necessário passar pelos modos intermediários.

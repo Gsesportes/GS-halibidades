@@ -116,18 +116,6 @@
                      "update-before-clear", "update-after-clear", "marker-before-clear"):
             record(f"explicit host text clear: {case}", lambda case=case: clear_text(case))
 
-        def outline_isolated() -> None:
-            fresh = context.new_page()
-            try:
-                fresh.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
-                fresh.add_script_tag(path=str(CLIENT))
-                fresh.add_script_tag(path=str(TRANSITIONS))
-                data = fresh.evaluate("window.runReadingOutlineTest()")
-                check(data["ok"], f"Outline changed more than its stroke or leaked state: {data}")
-            finally:
-                fresh.close()
-        record("outline only changes paint and defaults off on remount", outline_isolated)
-
         results["summary"] = {"passed": len(results["tests"]), "failed": 0}
         browser.close()
 
