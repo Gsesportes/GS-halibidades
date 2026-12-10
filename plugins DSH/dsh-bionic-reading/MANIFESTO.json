@@ -1,44 +1,44 @@
 {
   "plugin": "dsh-bionic-reading",
   "nome_exibido": "Foco de leitura",
-  "versao": "0.2.0-alpha.3",
+  "versao": "0.2.0-alpha.4",
   "estado": "candidata experimental",
   "data_publicacao": "2026-12-10",
   "compatibilidade_dsh": ">=0.2.2-rc.1 <0.2.3-0",
   "empacotamento": "npm run build && npm pack",
   "gerados": {
     "client.js": {
-      "sha256": "b9cac881475e9659b5581ce842e3bf4737da7ced7958816c2eeaa79c9d0784ee",
+      "sha256": "c844e9dba0e0de6aa2ef47059d6bb895678882216ad599a63f0ca1df2771bedb",
       "partes": 8
     },
     "tests/browser_test.py": {
-      "sha256": "0726421c984873613a494cbde329f8b5a4556784b817d321b742537704f06b39",
+      "sha256": "9bfbf37ff5568ba3672e4ebce4adc0f48574ff14a5962f788aaaa1c30e68c806",
       "partes": 5
     }
   },
   "arquivos_fonte": 37,
   "conteudo": [
     {"path":".gitignore","bytes":81,"sha256":"c689948cc1e4de4054587054193eafbe228031274135bd77947f64a060c9caab"},
-    {"path":"CHANGELOG.md","bytes":3171,"sha256":"1b4b67437ffc28326026434c8f9c632557bfdd788e0b69b1ff7c32ff1c7f20cd"},
+    {"path":"CHANGELOG.md","bytes":3473,"sha256":"c705fe62feba1287a77181549ce6015b12ba5e540bf6a6e3706f70312e1f5174"},
     {"path":"LICENSE","bytes":1071,"sha256":"80d3a29d8a76b32aba7eb0ebc3f8b62a7fac5b12c0033b0e90aa97a6df3d11b5"},
-    {"path":"README.md","bytes":5359,"sha256":"44c6c96272549befc1bbe62fba203ab07824e33299f3d5027eeffe74282ec345"},
+    {"path":"README.md","bytes":5526,"sha256":"f3b6e8f9f5019ee8429f12544435ea7f3e4b1174a9fc0da5297f9f06a0fcfdb2"},
     {"path":"cordis.patch.yml","bytes":70,"sha256":"53878590d8331bcd3ca8a84b9430ff0841496618ccd6bc7a67666ff58b6cbb6d"},
     {"path":"docs/ARCHITECTURE.md","bytes":4622,"sha256":"3fb21881c8e6c64b04bf9021a9941a76029d24781824b440ceaba33143847bba"},
     {"path":"docs/COMPATIBILITY.md","bytes":1895,"sha256":"276cdc562a42f5c2f5869d57e4fced81c4f7ff5a19b62844158d7b2cafdc3ade"},
-    {"path":"docs/DETAIL.md","bytes":1901,"sha256":"d289312ff851957c853e4cfbb6c88c1c3848de1edaaa1bacc1a46738a5ae7521"},
+    {"path":"docs/DETAIL.md","bytes":1931,"sha256":"3f0183310f8a7d68968e7ffb88138fa24ac8afbbea4f72fc38e5fc0c8d4ac3a0"},
     {"path":"docs/MIGRATION.md","bytes":1566,"sha256":"3b7fb4fb444fcaff24ac54239c9d927bd8ede52b27410ea6d6a4a3382fb4e170"},
     {"path":"docs/VALIDATION.md","bytes":4208,"sha256":"ecd4d51a2352c4c581da7141c6837cbcd9d671c79c2f3ff86b09716da615db63"},
     {"path":"docs/preview.svg","bytes":2426,"sha256":"d9a1a94cc6fc60b6fa35d1fa02708379164a759b362e8534b0f2c07cb8937d5a"},
     {"path":"docs/revisoes/REVISAO-CONSOLIDADA-R1-R2.md","bytes":8583,"sha256":"20c84650a96a8a50b3392e6946765b58c0f68fd1d6ed973e92a486c01fa96ac0"},
     {"path":"docs/validacao/browser-results.json","bytes":3762,"sha256":"e34ccbaf9a06015efc5f87c36a74d7d1b2d8375221cfd7ef28551c9a004883c2"},
     {"path":"icon.svg","bytes":629,"sha256":"b47e49da4ccac0a5b8f774ee762ecb32c44f0c5b06ed94a2ae3c3c1eea2ad01e"},
-    {"path":"index.js","bytes":215,"sha256":"ea2779349a1989ae4015009c5965b66b9ab965bea773e0482f0545e30ed8c5b6"},
+    {"path":"index.js","bytes":215,"sha256":"0485c179561da8db63db733d94038cb3a51374cf9330c8095ac5ac076556e274"},
     {"path":"locale/en.json","bytes":205,"sha256":"5acc280dfd1bbe729d06be193b29beb54e5d2d9e40ece4d5ed0a7bd134aa1efe"},
     {"path":"locale/pt.json","bytes":239,"sha256":"bb74853e927a6c6594feea4c8c2c8b2d86eb95b9b6c15feba11f5105e8d8566f"},
-    {"path":"package.json","bytes":1975,"sha256":"680cef6cb61f8b660f89cd11014e73d76836e93126f723e2f23b536cc9414822"},
-    {"path":"scripts/build-client.mjs","bytes":1210,"sha256":"7b3c49da9fb09ed24717568d1496caeb329f8e59b62e55d1a08744cdda3e8622"},
-    {"path":"scripts/validate.mjs","bytes":3761,"sha256":"d753a04ddcb9bc56dea0bff02f6299f821bd24f38e33c02589a74d12c8b30efa"},
-    {"path":"src/client.part01.js","bytes":5516,"sha256":"5f95d6facc0349782a91e8a2dc67c8e8b2258416c6ffaf344b3e2cfb73c0d4eb"},
+    {"path":"package.json","bytes":1975,"sha256":"cf0663b652a4042a89fc40efe59d3b6a70b01ec51bca1d7a30cce0b0f9c9dd9f"},
+    {"path":"scripts/build-client.mjs","bytes":1210,"sha256":"a4fba38c04ad6b2fb7b52a6a85b34e66ae5a75292a83c504e2e6cdd59655f802"},
+    {"path":"scripts/validate.mjs","bytes":3761,"sha256":"3d490dc9ac85073db8ccb96b6e0c905d0cae789a2e97185cfb31e3faf63e9eed"},
+    {"path":"src/client.part01.js","bytes":5753,"sha256":"724dbcfeffb53b9686d96b06d5c7fab54302291a6535f3b2cbe30442b2ec0b59"},
     {"path":"src/client.part02.js","bytes":5337,"sha256":"f5adbaaca25e1289b508362be76eb6b1d076847cdab6c1f9fac8bd8e22db92c7"},
     {"path":"src/client.part03.js","bytes":5155,"sha256":"d30c8ba5d138c01996b08676814c872b8c244701d512e643a03a0d5da241eef8"},
     {"path":"src/client.part04.js","bytes":5418,"sha256":"6448ac6122fa8abc95e772160c6391e06b4f99880fd694f8c1b01279ef2be464"},
@@ -47,13 +47,13 @@
     {"path":"src/client.part07.js","bytes":5409,"sha256":"dd48263e740b4828a9a9e8a56b82fa88cba6400a0a4e9453550c6cd1d733b374"},
     {"path":"src/client.part08.js","bytes":1082,"sha256":"1462e4b0fde023f39479dc1ae38387efc0daf84c97716e010b784626b9bcae7a"},
     {"path":"tests/browser-harness.html","bytes":3065,"sha256":"f79ba6d61dd13806de7c3cbb201fe4481123d6c3cda6512b590771e49db9a3c9"},
-    {"path":"tests/browser-transitions.js","bytes":3352,"sha256":"366bf29342467d616ac8e105bdaea622bf685f4f704678a2ccd57e66060bf62e"},
+    {"path":"tests/browser-transitions.js","bytes":3395,"sha256":"9a2b85be02f43111ab5d07b545b26ca553577c23e36185c43d1d9a42b28e576a"},
     {"path":"tests/browser_test.part01.py","bytes":4633,"sha256":"68c7550d4fb5fd535c9f551618a0d55a6a94e50277cc4782b6b265dc4f07cb2e"},
     {"path":"tests/browser_test.part02.py","bytes":4445,"sha256":"9f0f74cb1eab6f4ca28ff902de044593ca49915b47f2d156091d78964560ec91"},
     {"path":"tests/browser_test.part03.py","bytes":4480,"sha256":"5e8e316404389657541b0427656e8907936c18edad1281b708848785c6d5a7f8"},
-    {"path":"tests/browser_test.part04.py","bytes":6328,"sha256":"f99ffa88bc76beaa254bf2704431e0c2e5cd5fe754ce50de286b416a2292c908"},
+    {"path":"tests/browser_test.part04.py","bytes":6364,"sha256":"1d42cb209f04b266074489edcc99e4a6a1ca275136f590572b9e2d29224b521e"},
     {"path":"tests/browser_test.part05.py","bytes":94,"sha256":"aefe2cb037183d112131ee57f0ce24d9109ff17495fc601db5f579849ab94a22"},
     {"path":"tests/contract.test.mjs","bytes":1466,"sha256":"859135c0cc495ca5e1256d56743edb9a54de14c75e30781baf1b153dcc998322"},
-    {"path":"tests/core.test.mjs","bytes":3998,"sha256":"5bb6ae48af69015e386f15c2631cf4252079c175f8c01961ecf8018892b6c2e4"}
+    {"path":"tests/core.test.mjs","bytes":4488,"sha256":"275521e8cca5181be5fe83be44be016b73c09472216c49073a0f7dbef8f6135a"}
   ]
 }

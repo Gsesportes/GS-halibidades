@@ -5,13 +5,13 @@ window.__ModuleLoader__.load({
     const h = React.createElement
 
     const PACKAGE_ID = 'dsh-bionic-reading'
-    const PLUGIN_VERSION = '0.2.0-alpha.3'
+    const PLUGIN_VERSION = '0.2.0-alpha.4'
     const NS = 'gs-reading-focus'
     const STORAGE_KEY = 'dsh.gs-reading-focus.v2'
     const LEGACY_STORAGE_KEY = 'dsh.gs-bionic-reading.v1'
 
-    const MODES = Object.freeze(['off', 'soft', 'medium', 'strong'])
-    const MODE_RATIOS = Object.freeze({ soft: 0.35, medium: 0.5, strong: 0.65 })
+    const MODES = Object.freeze(['off', 'super-soft', 'soft', 'medium', 'strong'])
+    const MODE_RATIOS = Object.freeze({ 'super-soft': 0.35, soft: 0.35, medium: 0.5, strong: 0.65 })
     const TEXT_SOURCE_ATTRIBUTE = 'data-text-interaction-source'
     const FLOW_KIND_ATTRIBUTE = 'data-chat-flow-kind'
     const ROOT_ATTRIBUTE = 'data-gs-reading-focus-mode'
@@ -60,6 +60,7 @@ window.__ModuleLoader__.load({
       reasoning: 'Aplicar também ao raciocínio concluído',
       scopeShort: 'Raciocínio',
       'mode.off': 'Desligado',
+      'mode.super-soft': 'Super suave',
       'mode.soft': 'Suave',
       'mode.medium': 'Médio',
       'mode.strong': 'Forte',
@@ -71,6 +72,7 @@ window.__ModuleLoader__.load({
       reasoning: 'Also apply to completed reasoning',
       scopeShort: 'Reasoning',
       'mode.off': 'Off',
+      'mode.super-soft': 'Extra soft',
       'mode.soft': 'Soft',
       'mode.medium': 'Medium',
       'mode.strong': 'Strong',
@@ -82,15 +84,16 @@ window.__ModuleLoader__.load({
       '.gsrf_control:focus-within{outline:var(--dsw-focus-ring-width,2px) solid var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary,#4f7cff));outline-offset:2px}',
       '.gsrf_control[data-mode]:not([data-mode="off"]){border-color:var(--dsw-alias-state-business-primary,#4f7cff);background:color-mix(in srgb,var(--dsw-alias-state-business-primary,#4f7cff) 10%,transparent)}',
       '.gsrf_label{font-size:12px;line-height:18px;font-weight:650;white-space:nowrap}',
-      '.gsrf_select{box-sizing:border-box;min-height:24px;max-width:92px;border:.5px solid var(--dsw-alias-border-l2,rgba(127,127,127,.42));border-radius:6px;background:var(--dsw-alias-bg-base,transparent);color:inherit;font:inherit;font-size:11px;padding:1px 20px 1px 6px}',
+      '.gsrf_select{box-sizing:border-box;min-height:24px;max-width:112px;border:.5px solid var(--dsw-alias-border-l2,rgba(127,127,127,.42));border-radius:6px;background:var(--dsw-alias-bg-base,transparent);color:inherit;font:inherit;font-size:11px;padding:1px 20px 1px 6px}',
       '.gsrf_scope{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:16px;white-space:nowrap;cursor:pointer}',
       '.gsrf_scope input{margin:0;accent-color:var(--dsw-alias-state-business-primary,#4f7cff)}',
       '.gsrf_holder{display:inline}',
-      `[${ROOT_ATTRIBUTE}="soft"] .gsrf_fix{font-weight:500;-webkit-text-stroke:0.01em currentColor}`,
-      `[${ROOT_ATTRIBUTE}="medium"] .gsrf_fix{font-weight:650}`,
-      // A thin same-color stroke also separates Strong from Medium on static fonts with a single bold face.
-      `[${ROOT_ATTRIBUTE}="strong"] .gsrf_fix{font-weight:850;-webkit-text-stroke:0.026em currentColor}`,
-      '@media(max-width:640px){.gsrf_control{gap:4px;padding:3px 5px}.gsrf_label{display:none}.gsrf_select{max-width:76px;padding-right:16px}.gsrf_scopeText{font-size:0}.gsrf_scopeText::after{content:"R";font-size:11px}}',
+      // Selected levels 06, 07, 09 and 11 from the 20-level visual reference.
+      `[${ROOT_ATTRIBUTE}="super-soft"] .gsrf_fix{font-weight:500;-webkit-text-stroke:0.018em currentColor}`,
+      `[${ROOT_ATTRIBUTE}="soft"] .gsrf_fix{font-weight:525;-webkit-text-stroke:0.021em currentColor}`,
+      `[${ROOT_ATTRIBUTE}="medium"] .gsrf_fix{font-weight:575;-webkit-text-stroke:0.027em currentColor}`,
+      `[${ROOT_ATTRIBUTE}="strong"] .gsrf_fix{font-weight:625;-webkit-text-stroke:0.033em currentColor}`,
+      '@media(max-width:640px){.gsrf_control{gap:4px;padding:3px 5px}.gsrf_label{display:none}.gsrf_select{max-width:106px;padding-right:16px}.gsrf_scopeText{font-size:0}.gsrf_scopeText::after{content:"R";font-size:11px}}',
       '@media(prefers-reduced-motion:reduce){.gsrf_control,.gsrf_select{transition:none}}'
     ].join('')
 

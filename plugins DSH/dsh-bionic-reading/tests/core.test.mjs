@@ -112,6 +112,14 @@ test('off mode creates no fixation tokens', () => {
   assert.equal(tokens[0].type, 'text')
 })
 
+test('includes the new mode without changing the existing mode identifiers or prefixes', () => {
+  assert.deepEqual(Array.from(api.MODES), ['off', 'super-soft', 'soft', 'medium', 'strong'])
+  assert.equal(api.normalizePreferences({ mode: 'super-soft', includeReasoning: true }).mode, 'super-soft')
+  for (const word of ['Leitura', 'organização', 'acompanhamento', 'ação']) {
+    assert.equal(api.fixationParts(word, 'super-soft').prefix, api.fixationParts(word, 'soft').prefix)
+  }
+})
+
 test('package and client versions stay aligned', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(api.PLUGIN_VERSION, pkg.version)

@@ -10,5 +10,5 @@ async function assemble(parts, outputPath, expected) {
   console.log(`${outputPath} montado: ${output.length} caracteres; SHA-256 ${digest}`)
 }
 
-await assemble(['src/client.part01.js', 'src/client.part02.js', 'src/client.part03.js', 'src/client.part04.js', 'src/client.part05.js', 'src/client.part06.js', 'src/client.part07.js', 'src/client.part08.js'], 'client.js', 'b9cac881475e9659b5581ce842e3bf4737da7ced7958816c2eeaa79c9d0784ee')
-await assemble(['tests/browser_test.part01.py', 'tests/browser_test.part02.py', 'tests/browser_test.part03.py', 'tests/browser_test.part04.py', 'tests/browser_test.part05.py'], 'tests/browser_test.py', '0726421c984873613a494cbde329f8b5a4556784b817d321b742537704f06b39')
+await assemble(['src/client.part01.js', 'src/client.part02.js', 'src/client.part03.js', 'src/client.part04.js', 'src/client.part05.js', 'src/client.part06.js', 'src/client.part07.js', 'src/client.part08.js'], 'client.js', 'c844e9dba0e0de6aa2ef47059d6bb895678882216ad599a63f0ca1df2771bedb')
+await assemble(['tests/browser_test.part01.py', 'tests/browser_test.part02.py', 'tests/browser_test.part03.py', 'tests/browser_test.part04.py', 'tests/browser_test.part05.py'], 'tests/browser_test.py', '9bfbf37ff5568ba3672e4ebce4adc0f48574ff14a5962f788aaaa1c30e68c806')

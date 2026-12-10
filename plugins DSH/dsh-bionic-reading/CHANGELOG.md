@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.2.0-alpha.4
+
+- Aplica a seleção visual: Super suave = 6, Suave = 7, Médio = 9 e Forte = 11.
+- O modo Super suave preserva o mesmo comprimento de destaque do Suave. Os modos existentes mantêm seus identificadores e os comprimentos anteriores.
+- O seletor acomoda o novo rótulo em português.
+
 ## 0.2.0-alpha.3
 
 - Diferencia o peso do destaque entre Suave (500), Médio (650) e Forte (850), sem mudar a extensão do prefixo.

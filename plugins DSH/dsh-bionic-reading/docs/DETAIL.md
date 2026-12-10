@@ -8,7 +8,7 @@ O plugin destaca visualmente o começo de palavras longas para criar pontos de f
 
 O controle possui duas partes:
 
-1. **Intensidade**: Desligado, Suave, Médio ou Forte.
+1. **Intensidade**: Desligado, Super suave (6), Suave (7), Médio (9) ou Forte (11).
 2. **Raciocínio**: aplica o efeito também ao raciocínio concluído quando ele estiver aberto.
 
 A intensidade é escolhida diretamente. Não é necessário passar pelos modos intermediários.
