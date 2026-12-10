@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Reading focus browser harness</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    [data-text-interaction-source] { overflow-wrap: anywhere; }
+    #wrap-box { width: 120px; border: 1px solid #ccc; }
+    .gsrf_fix { font-weight: 750; }
+    .gsrf_holder { display: inline; }
+  </style>
+</head>
+<body>
+  <div id="composer" contenteditable="true">Mensagem em edição</div>
+  <div data-chat-flow-kind="user" id="user-seat">
+    <div data-text-interaction-source id="user-message"><p id="user-p">Mensagem longa escrita pelo usuário.</p></div>
+  </div>
+  <div data-chat-flow-kind="assistant-step" id="assistant-seat">
+    <div data-text-interaction-source id="response">
+      <p id="response-p">Leitura organizada facilita compreensão e memória.</p>
+      <p id="technical-p">script.js v1.2.3 abc123 usuario@example.com normalidade</p>
+      <p id="wrap-box">supercalifragilisticamenteextraordinario</p>
+      <pre><code id="code">const leitura = true;</code></pre>
+      <a href="https://example.com" id="link">endereço importante</a>
+      <h2 id="heading">Título protegido</h2>
+    </div>
+    <div data-variant="think" id="reasoning-shell">
+      <div data-text-interaction-source id="reasoning"><p id="reasoning-p">Raciocínio concluído deve ser opcional.</p></div>
+    </div>
+  </div>
+  <script>
+    window.__DSH_READING_FOCUS_TEST__ = true
+    window.__ModuleLoader__ = { load(value) { window.__readingRegistration = value } }
+
+    window.setupReadingFocusHarness = function () {
+      const ReactStub = {
+        createElement(type, props, ...children) { return { type, props: props || {}, children } },
+        useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot() }
+      }
+      const plugin = window.__readingRegistration.factory(id => {
+        if (id !== 'react') throw new Error('Unexpected module: ' + id)
+        return ReactStub
+      })
+      const api = plugin.__test
+      window.readingPlugin = plugin
+      window.readingApi = api
+      window.readingRefs = {
+        userText: document.querySelector('#user-p').firstChild,
+        responseText: document.querySelector('#response-p').firstChild,
+        technicalText: document.querySelector('#technical-p').firstChild,
+        wrapText: document.querySelector('#wrap-box').firstChild,
+        reasoningText: document.querySelector('#reasoning-p').firstChild
+      }
+      window.readingController = api.createDomController()
+      return true
+    }
+
+    window.addAssistantRoot = function (id, text, marker = true) {
+      const seat = document.createElement('div')
+      seat.dataset.chatFlowKind = 'assistant-step'
+      const root = document.createElement('div')
+      root.id = id
+      if (marker) root.setAttribute('data-text-interaction-source', '')
+      const p = document.createElement('p')
+      p.textContent = text
+      root.appendChild(p)
+      seat.appendChild(root)
+      document.body.appendChild(seat)
+      return { seat, root, textNode: p.firstChild }
+    }
+  </script>
+</body>
+</html>

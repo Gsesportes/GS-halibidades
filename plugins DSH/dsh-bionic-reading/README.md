@@ -39,6 +39,7 @@ O código completo desta candidata está nesta pasta do repositório. Para gerar
 pacote instalável localmente:
 
 ```bash
+npm run build
 npm run validate:core
 npm pack
 ```
@@ -60,6 +61,14 @@ file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.1.tgz
 4. Reinicie o DSH quando solicitado.
 
 ### Pasta clonada para desenvolvimento
+
+Monte primeiro o arquivo gerado:
+
+```bash
+npm run build
+```
+
+Depois use:
 
 ```text
 link:C:\caminho\GS-halibidades\plugins DSH\dsh-bionic-reading
@@ -143,8 +152,6 @@ Não é uma versão estável nem uma recomendação de publicação pública.
 - [Migração](docs/MIGRATION.md)
 - [Validação](docs/VALIDATION.md)
 - [Revisão consolidada R1 + R2](docs/revisoes/REVISAO-CONSOLIDADA-R1-R2.md)
-- [Revisão original R1](docs/revisoes/revisao-r1-v0.1.0.md)
-- [Revisão profunda R2](docs/revisoes/revisao-r2-profunda.md)
 
 ## Licença
 
