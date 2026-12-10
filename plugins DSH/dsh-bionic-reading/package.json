@@ -1,0 +1,70 @@
+{
+  "name": "dsh-bionic-reading",
+  "version": "0.2.0-alpha.1",
+  "description": "Experimental reading-focus points for completed assistant text in the DeepSeek Harness web interface.",
+  "license": "MIT",
+  "author": "Genesis Sports",
+  "type": "module",
+  "sideEffects": true,
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "accessibility",
+    "reading-focus",
+    "readability",
+    "fixation-points"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0",
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "python tests/browser_test.py",
+    "validate:core": "node scripts/validate.mjs && node --test tests/*.test.mjs && npm pack --dry-run",
+    "validate": "npm run validate:core && npm run test:browser",
+    "pack:check": "npm pack --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gsesportes/GS-halibidades.git",
+    "directory": "plugins DSH/dsh-bionic-reading"
+  },
+  "homepage": "https://github.com/Gsesportes/GS-halibidades/tree/main/plugins%20DSH/dsh-bionic-reading",
+  "bugs": {
+    "url": "https://github.com/Gsesportes/GS-halibidades/issues"
+  }
+}
