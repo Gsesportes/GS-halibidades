@@ -44,6 +44,11 @@
 
       function applyPreferences(next) {
         const previous = preferences
+        if (next.mode !== 'off') {
+          // Keep host mutations made during the same turn as the preference change.
+          const pending = observer?.takeRecords()
+          if (pending?.length) handleMutations(pending)
+        }
         preferences = next
         if (next.mode === 'off') {
           disconnectObserver()

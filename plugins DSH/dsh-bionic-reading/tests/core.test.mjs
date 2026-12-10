@@ -112,6 +112,7 @@ test('off mode creates no fixation tokens', () => {
   assert.equal(tokens[0].type, 'text')
 })
 
-test('package and client versions stay aligned', () => {
-  assert.equal(api.PLUGIN_VERSION, '0.2.0-alpha.1')
+test('package and client versions stay aligned', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(api.PLUGIN_VERSION, pkg.version)
 })

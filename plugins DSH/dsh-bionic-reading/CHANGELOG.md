@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 0.2.0-alpha.2 — 2026-12-10
+
+- Preserva o texto mais recente ao trocar intensidade, desligar ou descarregar o plugin durante uma renderização pendente.
+- Recomeça o trabalho pendente na intensidade recém-escolhida e não perde mudanças simultâneas do chat.
+- Inclui cinco regressões de navegador e permite selecionar o Chromium no Windows.
+
 ## 0.2.0-alpha.1 — 2026-12-10
 
 Reescrita arquitetural baseada nas duas rodadas de revisão da versão 0.1.0.

@@ -65,6 +65,8 @@
 
     let graphemeSegmenter
     function graphemesOf(value) {
+      // Precomposed Latin-1 letters and apostrophes are single-code-point graphemes.
+      if (/^[A-Za-zÀ-ÖØ-öø-ÿ'’]+$/u.test(value)) return Array.from(value)
       if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
         graphemeSegmenter ??= new Intl.Segmenter('pt-BR', { granularity: 'grapheme' })
         return Array.from(graphemeSegmenter.segment(value), item => item.segment)

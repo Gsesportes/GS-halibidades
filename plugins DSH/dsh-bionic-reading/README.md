@@ -5,7 +5,7 @@
 
 Plugin experimental para adicionar **pontos visuais de fixação** ao texto concluído do agente no DeepSeek Harness (DSH).
 
-A versão `0.2.0-alpha.1` reúne e aplica as correções das duas rodadas de revisão da versão `0.1.0`. O motor anterior foi substituído por uma arquitetura que preserva os nós de texto controlados pelo React, processa apenas conteúdo afetado e divide trabalhos grandes entre vários quadros.
+A versão `0.2.0-alpha.2` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. O motor preserva os nós de texto controlados pelo React, processa apenas conteúdo afetado e divide trabalhos grandes entre vários quadros.
 
 ## O que mudou
 
@@ -43,7 +43,7 @@ npm run validate:core
 npm pack
 ```
 
-O comando cria `dsh-bionic-reading-0.2.0-alpha.1.tgz`.
+O comando cria `dsh-bionic-reading-0.2.0-alpha.2.tgz`.
 
 ## Instalação da candidata
 
@@ -53,7 +53,7 @@ O comando cria `dsh-bionic-reading-0.2.0-alpha.1.tgz`.
 2. Informe o caminho completo:
 
 ```text
-file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.1.tgz
+file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.2.tgz
 ```
 
 3. Ative o plugin.
@@ -109,7 +109,9 @@ Dependências do teste de navegador:
 
 - Python 3;
 - pacote Python `playwright`;
-- Chromium disponível.
+- Chromium do Playwright (`python -m playwright install chromium`) ou um executável local indicado em `DSH_TEST_CHROMIUM`.
+
+O resultado de uma nova execução é gravado em `validation-output/browser-results.json`, sem sobrescrever a evidência histórica.
 
 ### Validação sem navegador
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 import time
@@ -11,7 +12,8 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "tests" / "browser-harness.html"
 CLIENT = ROOT / "client.js"
-OUTPUT = ROOT / "docs" / "validacao" / "browser-results.json"
+TRANSITIONS = ROOT / "tests" / "browser-transitions.js"
+OUTPUT = pathlib.Path(os.environ.get("DSH_TEST_OUTPUT", ROOT / "validation-output" / "browser-results.json"))
 
 
 def check(condition: bool, message: str) -> None:
@@ -27,8 +29,9 @@ def wait_idle(page, timeout: int = 10000) -> None:
 def main() -> int:
     results: dict[str, Any] = {"tests": [], "metrics": {}}
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-        page = browser.new_page(viewport={"width": 1280, "height": 900})
+        browser = p.chromium.launch(headless=True, executable_path=os.environ.get("DSH_TEST_CHROMIUM"))
+        context = browser.new_context(viewport={"width": 1280, "height": 900}, offline=True)
+        page = context.new_page()
         page.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
         page.add_script_tag(path=str(CLIENT))
         check(page.evaluate("window.setupReadingFocusHarness()"), "Harness setup failed")

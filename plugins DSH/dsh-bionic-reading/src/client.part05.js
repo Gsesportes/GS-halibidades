@@ -34,16 +34,18 @@
         if (job.existingRecord !== null) {
           const record = job.existingRecord
           if (!records.has(record) || sourceRecords.get(job.source) !== record) return
+          if (job.source.nodeValue !== '') {
+            enqueueSource(job.source, job.root)
+            return
+          }
           holderRecords.delete(record.holder)
           if (record.holder.parentNode !== null) record.holder.replaceWith(job.holder)
           else if (job.source.parentNode !== null) job.source.parentNode.insertBefore(job.holder, job.source.nextSibling)
           record.holder = job.holder
           record.root = job.root
-          record.lastText = job.text
           record.mode = job.mode
           record.segments = job.segments
           holderRecords.set(job.holder, record)
-          if (job.source.nodeValue !== '') job.source.nodeValue = ''
           stats.rebuiltSources += 1
         } else {
           if (job.source.parentNode === null || job.source.nodeValue !== job.text) {
@@ -55,7 +57,7 @@
             source: job.source,
             holder: job.holder,
             root: job.root,
-            lastText: job.text,
+            latestText: job.text,
             mode: job.mode,
             segments: job.segments,
             styleToken: 0
@@ -72,7 +74,19 @@
 
       function processBuildJob(job) {
         if (job.generation !== generation || activeBuildToken.get(job.source) !== job.token) return true
-        if (preferences.mode !== job.mode || !rootAllowed(job.root, preferences)) return true
+        if (!rootAllowed(job.root, preferences) || !job.root.isConnected || !job.root.contains(job.source)) {
+          activeBuildToken.delete(job.source)
+          if (job.existingRecord !== null && records.has(job.existingRecord)) removeRecord(job.existingRecord)
+          return true
+        }
+        if (preferences.mode !== job.mode) {
+          // Restart detached rendering at the new intensity; do not abandon the newest text.
+          job.mode = preferences.mode
+          job.cursor = 0
+          job.holder.replaceChildren()
+          job.segments.length = 0
+          job.lastPlain = null
+        }
         const end = nextChunkEnd(job.text, job.cursor)
         appendRenderedRange(job, job.cursor, end)
         job.cursor = end

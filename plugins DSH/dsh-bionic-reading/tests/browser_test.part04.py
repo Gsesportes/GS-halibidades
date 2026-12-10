@@ -69,6 +69,20 @@
             check(data["selectPresent"], f"Direct select control was not rendered: {data}")
         record("plugin slot, control and style lifecycle", plugin_lifecycle)
 
+        def transition(case: str) -> None:
+            fresh = context.new_page()
+            try:
+                fresh.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
+                fresh.add_script_tag(path=str(CLIENT))
+                fresh.add_script_tag(path=str(TRANSITIONS))
+                data = fresh.evaluate("window.runReadingTransition", case)
+                check(data["ok"], f"Unexpected text or focus after {case}: {data}")
+            finally:
+                fresh.close()
+
+        for case in ("append-switch", "update-switch", "update-off", "update-unload", "same-turn-switch"):
+            record(f"pending render: {case}", lambda case=case: transition(case))
+
         results["summary"] = {"passed": len(results["tests"]), "failed": 0}
         browser.close()
 

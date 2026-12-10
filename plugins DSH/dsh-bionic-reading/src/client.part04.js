@@ -44,7 +44,7 @@
         sourceRecords.delete(record.source)
         holderRecords.delete(record.holder)
         records.delete(record)
-        const visibleText = replacementText ?? (record.source.nodeValue !== '' ? record.source.nodeValue : record.lastText)
+        const visibleText = replacementText ?? (record.source.nodeValue !== '' ? record.source.nodeValue : record.latestText)
         if (record.source.nodeValue === '') record.source.nodeValue = visibleText
         if (record.holder.parentNode !== null) record.holder.remove()
         stats.restoredSources += 1
@@ -74,6 +74,11 @@
           if (existingRecord !== null) removeRecord(existingRecord, text)
           return
         }
+        if (existingRecord !== null) {
+          // The newest host text must survive cancellation and restore, even before it is painted.
+          existingRecord.latestText = text
+          if (source.nodeValue !== '') source.nodeValue = ''
+        }
         const token = ++jobSequence
         activeBuildToken.set(source, token)
         const holder = document.createElement('span')
@@ -94,7 +99,6 @@
         const text = source.nodeValue ?? ''
         if (existing !== null) {
           if (text === '') return
-          source.nodeValue = ''
           enqueueBuild(source, root, text, existing)
           return
         }

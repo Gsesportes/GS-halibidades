@@ -117,7 +117,6 @@
             if (record !== undefined) {
               if (source.nodeValue !== '') {
                 const text = source.nodeValue ?? ''
-                source.nodeValue = ''
                 enqueueBuild(source, record.root, text, record)
                 relevant = true
               }
