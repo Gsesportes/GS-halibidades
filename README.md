@@ -8,7 +8,7 @@ artificial e plugins selecionados para o DeepSeek Harness (DSH).
 | Pasta | Conteúdo |
 | --- | --- |
 | [`skills`](skills/) | Skills completas, com instruções, referências e modelos. |
-| [`plugins DSH`](plugins%20DSH/) | Espaço para os plugins DSH selecionados para compartilhamento. |
+| [`plugins DSH`](plugins%20DSH/) | Plugins DSH publicados, com código, documentação e instruções de empacotamento. |
 
 ## Skills disponíveis
 
@@ -20,34 +20,36 @@ artificial e plugins selecionados para o DeepSeek Harness (DSH).
 | [Planejamento Estruturado](skills/planejamento-estruturado/SKILL.md) | Organizar propostas, planos, dependências e continuidade. |
 | [Auditar Skills](skills/auditar-skills/SKILL.md) | Auditar skills, aprofundar achados e comparar propostas de melhoria. |
 
+## Plugins DSH disponíveis
+
+| Plugin | Versão | Estado | Para que serve |
+| --- | --- | --- | --- |
+| [Foco de leitura](plugins%20DSH/dsh-bionic-reading/) | `0.2.0-alpha.1` | Candidata experimental | Adiciona pontos visuais de fixação às respostas concluídas do agente, com intensidades configuráveis. |
+
+O plugin inclui código-fonte, testes automatizados, revisões técnicas, instruções para gerar o pacote `.tgz` e um manifesto de integridade próprio. Ele ainda exige validação no ambiente real
+do DSH antes de uso como versão estável.
+
 ## Como usar
 
-Baixe o repositório ou a pasta da skill desejada. Mantenha `SKILL.md` e todos
-os recursos auxiliares juntos e use o mecanismo de instalação/importação do
-seu ambiente de IA. Cada pasta de skill é uma unidade completa; copiar somente
-o arquivo principal pode deixar referências ou modelos de fora.
+Baixe o repositório ou a pasta desejada. Nas skills, mantenha `SKILL.md` e todos
+os recursos auxiliares juntos. Nos plugins, consulte o `README.md` da pasta e gere o pacote instalável com o comando indicado quando necessário.
 
 Algumas instruções ainda mencionam Lucas como responsável, principalmente em
 Planejamento Estruturado. Considere essa personalização ao adaptar o material
 para outra pessoa. Os arquivos desta publicação preservam o conteúdo da seleção
 original.
 
-## Plugins DSH
-
-A pasta está preparada. Nenhum plugin foi publicado nesta primeira seleção.
-Os plugins serão adicionados conforme a escolha do responsável, com sua versão,
-origem e avisos de licença aplicáveis.
-
 ## Licenciamento
 
 Uma licença pública geral de reutilização e redistribuição ainda não foi
-definida para esta coleção. Para usos que exijam autorização, combine as
-condições com o responsável. Avisos e direitos de terceiros, quando aplicáveis,
-devem ser preservados. A disponibilidade pública não substitui essas condições.
+definida para toda a coleção. Cada plugin ou skill pode ter uma licença própria;
+preserve os avisos existentes. O plugin Foco de leitura usa licença MIT.
 
 ## Integridade
 
-[`manifesto.json`](manifesto.json) lista os 103 arquivos das cinco skills e
-seus valores SHA-256, impressões digitais que permitem verificar alterações
-nos bytes. O manifesto não é uma assinatura digital nem uma certificação de
-segurança de execução.
+- [`manifesto.json`](manifesto.json) preserva o inventário detalhado do snapshot inicial das cinco skills, publicado em 7 de dezembro de 2026.
+- [`manifesto-plugins.json`](manifesto-plugins.json) lista os plugins DSH publicados depois desse snapshot.
+- Cada plugin pode manter um manifesto próprio com tamanho e SHA-256 de seus arquivos.
+
+SHA-256 é uma impressão digital para detectar mudanças nos bytes. Não é uma
+assinatura digital nem uma certificação de segurança de execução.
