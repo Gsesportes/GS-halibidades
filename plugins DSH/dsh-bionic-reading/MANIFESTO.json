@@ -7,9 +7,52 @@
   "compatibilidade_dsh": ">=0.2.2-rc.1 <0.2.3-0",
   "empacotamento": "npm run build && npm pack",
   "gerados": {
-    "client.js": {"sha256":"4d0889d02f70c3ab7b85540ad0437906764f2f2ed52892bb210859a86599f071","partes":8},
-    "tests/browser_test.py": {"sha256":"0edd1378810c1845ee80e448b2b74772f40e859b71c40e0a573f95ed670f5dac","partes":5}
+    "client.js": {
+      "sha256": "4d0889d02f70c3ab7b85540ad0437906764f2f2ed52892bb210859a86599f071",
+      "partes": 8
+    },
+    "tests/browser_test.py": {
+      "sha256": "0edd1378810c1845ee80e448b2b74772f40e859b71c40e0a573f95ed670f5dac",
+      "partes": 5
+    }
   },
   "arquivos_fonte": 36,
-  "observacao": "Os hashes completos dos arquivos-fonte foram gerados no pacote local de atualização; os dois arquivos grandes são reconstruídos por scripts/build-client.mjs e verificados antes dos testes e do empacotamento."
+  "conteudo": [
+    {"path":".gitignore","bytes":81,"sha256":"c689948cc1e4de4054587054193eafbe228031274135bd77947f64a060c9caab"},
+    {"path":"CHANGELOG.md","bytes":2537,"sha256":"90b2a591dfd1fbe088a1e53a0917381dcd7da7385501b07f29446ab6dfdfdc83"},
+    {"path":"LICENSE","bytes":1071,"sha256":"80d3a29d8a76b32aba7eb0ebc3f8b62a7fac5b12c0033b0e90aa97a6df3d11b5"},
+    {"path":"README.md","bytes":4924,"sha256":"ac688c93da4e6d4991f5f9a93ede679642be16107967ff10cc4f1a0512fd0617"},
+    {"path":"cordis.patch.yml","bytes":70,"sha256":"53878590d8331bcd3ca8a84b9430ff0841496618ccd6bc7a67666ff58b6cbb6d"},
+    {"path":"docs/ARCHITECTURE.md","bytes":4622,"sha256":"3fb21881c8e6c64b04bf9021a9941a76029d24781824b440ceaba33143847bba"},
+    {"path":"docs/COMPATIBILITY.md","bytes":1895,"sha256":"276cdc562a42f5c2f5869d57e4fced81c4f7ff5a19b62844158d7b2cafdc3ade"},
+    {"path":"docs/DETAIL.md","bytes":1901,"sha256":"d289312ff851957c853e4cfbb6c88c1c3848de1edaaa1bacc1a46738a5ae7521"},
+    {"path":"docs/MIGRATION.md","bytes":1566,"sha256":"3b7fb4fb444fcaff24ac54239c9d927bd8ede52b27410ea6d6a4a3382fb4e170"},
+    {"path":"docs/VALIDATION.md","bytes":4208,"sha256":"ecd4d51a2352c4c581da7141c6837cbcd9d671c79c2f3ff86b09716da615db63"},
+    {"path":"docs/preview.svg","bytes":2426,"sha256":"d9a1a94cc6fc60b6fa35d1fa02708379164a759b362e8534b0f2c07cb8937d5a"},
+    {"path":"docs/revisoes/REVISAO-CONSOLIDADA-R1-R2.md","bytes":8583,"sha256":"20c84650a96a8a50b3392e6946765b58c0f68fd1d6ed973e92a486c01fa96ac0"},
+    {"path":"docs/validacao/browser-results.json","bytes":3761,"sha256":"57c7ff23901755f3c18fd9092d75c923b8d51a865ec4f0f759d080e8ef0c6006"},
+    {"path":"icon.svg","bytes":629,"sha256":"b47e49da4ccac0a5b8f774ee762ecb32c44f0c5b06ed94a2ae3c3c1eea2ad01e"},
+    {"path":"index.js","bytes":215,"sha256":"97ca2c3851d4dda73c13e47f11424b8455fef9a4a06f35b47b1d004579d3a666"},
+    {"path":"locale/en.json","bytes":205,"sha256":"5acc280dfd1bbe729d06be193b29beb54e5d2d9e40ece4d5ed0a7bd134aa1efe"},
+    {"path":"locale/pt.json","bytes":239,"sha256":"bb74853e927a6c6594feea4c8c2c8b2d86eb95b9b6c15feba11f5105e8d8566f"},
+    {"path":"package.json","bytes":1975,"sha256":"c2b44e7b497281452dad170a12cc337fd082769e1fc7e81a3e127ad6230a722e"},
+    {"path":"scripts/build-client.mjs","bytes":1210,"sha256":"31a3e5240d8bff65b66a0732181d44efdb26b7321ce34ee8861e2078a845c4fb"},
+    {"path":"scripts/validate.mjs","bytes":3697,"sha256":"13a5652305cccb719c3f89db715c28fc2fb93f9e317a6af1653fc98b69d4a5e3"},
+    {"path":"src/client.part01.js","bytes":5169,"sha256":"a01cfd1bd35a635d13f8976b64d0dd5d95ff97a30e9c938226c9aa22daf32c07"},
+    {"path":"src/client.part02.js","bytes":5169,"sha256":"1f9fdd69abbae94838c9d4d45283dab1a8e05b4084b3ad7365925456ab2ea89a"},
+    {"path":"src/client.part03.js","bytes":5155,"sha256":"d30c8ba5d138c01996b08676814c872b8c244701d512e643a03a0d5da241eef8"},
+    {"path":"src/client.part04.js","bytes":5195,"sha256":"5da5b9101fed2252538384a0ea294669bcfe9c44df3cd3006b32c1138d7a97c5"},
+    {"path":"src/client.part05.js","bytes":5197,"sha256":"84fb1f4a0bbfcb8223968a1e001a9f632129cf53b780a2b2573eab255f4aa8c4"},
+    {"path":"src/client.part06.js","bytes":5183,"sha256":"8850471a0450481483609783862a4ebf418c97d0b6e949ad9c078e47860c9f2f"},
+    {"path":"src/client.part07.js","bytes":5173,"sha256":"99ccfb54219f1d47ebac3cefd3c4a2195f1f73749313f3f9d994c83a9e2c2d2c"},
+    {"path":"src/client.part08.js","bytes":1082,"sha256":"1462e4b0fde023f39479dc1ae38387efc0daf84c97716e010b784626b9bcae7a"},
+    {"path":"tests/browser-harness.html","bytes":3101,"sha256":"96933ea25f20b8434b3e896b9e44b2cf07482d378c8647d9d1341ca933fd5f97"},
+    {"path":"tests/browser_test.part01.py","bytes":4472,"sha256":"079befd2b1cb4f56b2b068bded8cdca7360e50cbfd721e7620567370a4679ba2"},
+    {"path":"tests/browser_test.part02.py","bytes":4445,"sha256":"9f0f74cb1eab6f4ca28ff902de044593ca49915b47f2d156091d78964560ec91"},
+    {"path":"tests/browser_test.part03.py","bytes":4480,"sha256":"5e8e316404389657541b0427656e8907936c18edad1281b708848785c6d5a7f8"},
+    {"path":"tests/browser_test.part04.py","bytes":4489,"sha256":"f698d8e95c0f27f680fa8453d67d9ea6fd132979083810c754677a0ce16e988b"},
+    {"path":"tests/browser_test.part05.py","bytes":94,"sha256":"aefe2cb037183d112131ee57f0ce24d9109ff17495fc601db5f579849ab94a22"},
+    {"path":"tests/contract.test.mjs","bytes":1466,"sha256":"859135c0cc495ca5e1256d56743edb9a54de14c75e30781baf1b153dcc998322"},
+    {"path":"tests/core.test.mjs","bytes":3902,"sha256":"3c79458778346fac2caae7e4d099c369a0a440134c48db7b8513000ce15bca05"}
+  ]
 }
