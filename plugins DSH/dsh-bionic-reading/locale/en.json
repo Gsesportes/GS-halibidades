@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Reading focus",
+    "description": "Adds adjustable visual fixation points to completed assistant text, with a separate reasoning option.",
+    "detail": "docs/DETAIL.md"
+  }
+}
