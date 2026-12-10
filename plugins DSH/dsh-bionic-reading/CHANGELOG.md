@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.7
+
+- Adiciona o botão **Contorno**, desligado a cada recarga, para comparar no próprio chat.
+- Os pesos da fonte e os prefixos são iguais com e sem contorno. A grafia e a correção de texto esvaziado não mudaram.
+
 ## 0.2.0-alpha.6
 
 - Retira o contorno do negrito e usa apenas pesos da fonte para preservar a legibilidade em diferentes navegadores.

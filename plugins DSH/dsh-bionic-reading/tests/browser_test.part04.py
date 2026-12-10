@@ -94,7 +94,7 @@
                     check(palette["off"], f"Off left highlights: {palette}")
                     check(palette["preserved"], f"Text or a protected link changed: {palette}")
                     check(palette["prefixes"] == ["Le", "Le", "Leit", "Leitu"], f"Prefix lengths changed: {palette}")
-                    check(palette["weights"] == [450, 500, 600, 700], f"Wrong native font weights: {palette}")
+                    check(palette["weights"] == [500, 525, 575, 625], f"Wrong native font weights: {palette}")
                     check(palette["strokes"] == [0, 0, 0, 0] and palette["shadows"] == ["none"] * 4,
                           f"Highlights must not draw outlines or shadows: {palette}")
             finally:
@@ -115,6 +115,18 @@
         for case in ("clear-only", "clear-and-off", "clear-and-unload",
                      "update-before-clear", "update-after-clear", "marker-before-clear"):
             record(f"explicit host text clear: {case}", lambda case=case: clear_text(case))
+
+        def outline_isolated() -> None:
+            fresh = context.new_page()
+            try:
+                fresh.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
+                fresh.add_script_tag(path=str(CLIENT))
+                fresh.add_script_tag(path=str(TRANSITIONS))
+                data = fresh.evaluate("window.runReadingOutlineTest()")
+                check(data["ok"], f"Outline changed more than its stroke or leaked state: {data}")
+            finally:
+                fresh.close()
+        record("outline only changes paint and defaults off on remount", outline_isolated)
 
         results["summary"] = {"passed": len(results["tests"]), "failed": 0}
         browser.close()

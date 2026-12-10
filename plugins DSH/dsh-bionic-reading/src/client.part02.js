@@ -34,6 +34,7 @@
       }
     }
 
+    const outlineSource = createSource(false)
     const preferencesSource = createSource(readPreferences())
     const preferencesStore = {
       getSnapshot: preferencesSource.getSnapshot,

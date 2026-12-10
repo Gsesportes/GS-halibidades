@@ -113,3 +113,47 @@ window.runReadingClearTest = async function (scenario) {
   return { scenario, hadFocus, expected, after, off, holdersAfter, ok: hadFocus && after === expected
     && off === expected && holdersAfter === (expected === '' ? 0 : 1) && source.isConnected }
 }
+
+window.runReadingOutlineTest = async function () {
+  setupReadingFocusHarness()
+  let control, cleanup
+  const ctx = {
+    effect(setup, label) {
+      if (label === 'gs-reading-focus: styles') cleanup = setup()
+    },
+    locale: { register() {}, bind() { return key => key } },
+    slots: { inject(_name, setup) { setup() }, register(_options, component) { control = component } }
+  }
+  const button = () => control().children.find(x => x.type === 'button').props
+  readingPlugin.apply(ctx)
+  const initiallyOff = button().disabled && !button()['aria-pressed']
+  const paragraph = document.querySelector('#response-p')
+  const original = paragraph.textContent
+  readingApi.preferencesStore.setMode('medium')
+  await readingController.whenIdle()
+  const mark = paragraph.querySelector('[data-gs-reading-fix]')
+  const data = () => {
+    const css = getComputedStyle(mark)
+    const rect = mark.getBoundingClientRect()
+    return { weight: css.fontWeight, stroke: parseFloat(css.webkitTextStrokeWidth),
+      bounds: [rect.x, rect.y, rect.width, rect.height], prefix: mark.textContent }
+  }
+  const before = data()
+  button().onClick()
+  const on = data()
+  const pressed = button()['aria-pressed']
+  button().onClick()
+  const off = data()
+  const offAgain = !button()['aria-pressed']
+  button().onClick()
+  cleanup()
+  readingPlugin.apply(ctx)
+  const reset = !button()['aria-pressed'] && !document.documentElement.hasAttribute('data-gs-reading-outline')
+  cleanup()
+  readingController.dispose()
+  const sameNode = before.prefix === on.prefix && on.prefix === off.prefix && original === paragraph.textContent
+  const ok = initiallyOff && pressed && offAgain && reset && sameNode && before.stroke === 0 && on.stroke > 0
+    && off.stroke === 0 && before.weight === on.weight && before.weight === off.weight
+    && JSON.stringify(before.bounds) === JSON.stringify(on.bounds) && JSON.stringify(before.bounds) === JSON.stringify(off.bounds)
+  return { ok, before, on, off, initiallyOff, pressed, offAgain, reset, sameNode }
+}
