@@ -62,20 +62,21 @@ window.runReadingWeightTest = async function () {
     for (const theme of ['light', 'dark']) {
       document.documentElement.style.colorScheme = theme
       let preserved = true
-      const weights = [], strokes = [], prefixes = []
+      const weights = [], strokes = [], shadows = [], prefixes = []
       for (const mode of ['super-soft', 'soft', 'medium', 'strong']) {
         readingApi.preferencesStore.setMode(mode)
         await readingController.whenIdle()
         const fix = p.querySelector('[data-gs-reading-fix]')
         const style = getComputedStyle(fix)
         weights.push(Number(style.fontWeight))
-        strokes.push(parseFloat(style.webkitTextStrokeWidth) / parseFloat(style.fontSize))
+        strokes.push(parseFloat(style.webkitTextStrokeWidth))
+        shadows.push(style.textShadow)
         prefixes.push(fix.textContent)
         preserved &&= p.textContent === original && link.textContent === originalLink
           && link.querySelector('[data-gs-reading-fix]') === null
       }
       readingApi.preferencesStore.setMode('off')
-      out[theme] = {weights, strokes, prefixes, preserved: preserved && p.textContent === original,
+      out[theme] = {weights, strokes, shadows, prefixes, preserved: preserved && p.textContent === original,
         off: p.querySelector('[data-gs-reading-fix]') === null}
     }
     return out

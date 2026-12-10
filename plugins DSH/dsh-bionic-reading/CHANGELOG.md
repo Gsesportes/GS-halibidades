@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.6
+
+- Retira o contorno do negrito e usa apenas pesos da fonte para preservar a legibilidade em diferentes navegadores.
+- Os modos, os comprimentos dos trechos destacados e a correção de textos esvaziados foram mantidos.
+
 ## 0.2.0-alpha.5
 
 - Corrige o trecho antigo que podia permanecer ou reaparecer depois de o chat esvaziar um nó já destacado.

@@ -1,6 +1,6 @@
 {
   "name": "dsh-bionic-reading",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "description": "Experimental reading-focus points for completed assistant text in the DeepSeek Harness web interface.",
   "license": "MIT",
   "author": "Genesis Sports",

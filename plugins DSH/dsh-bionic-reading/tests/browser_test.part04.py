@@ -94,9 +94,9 @@
                     check(palette["off"], f"Off left highlights: {palette}")
                     check(palette["preserved"], f"Text or a protected link changed: {palette}")
                     check(palette["prefixes"] == ["Le", "Le", "Leit", "Leitu"], f"Prefix lengths changed: {palette}")
-                    check(palette["weights"] == [500, 525, 575, 625], f"Wrong font weights: {palette}")
-                    check(all(abs(a - b) < 0.0001 for a, b in zip(palette["strokes"], [.018, .021, .027, .033], strict=True)),
-                          f"Stroke weights do not match selected reference levels: {palette}")
+                    check(palette["weights"] == [450, 500, 600, 700], f"Wrong native font weights: {palette}")
+                    check(palette["strokes"] == [0, 0, 0, 0] and palette["shadows"] == ["none"] * 4,
+                          f"Highlights must not draw outlines or shadows: {palette}")
             finally:
                 fresh.close()
         record("mode typography in light and dark palettes", weights_follow_mode)
