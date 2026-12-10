@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+validation-output/
+.DS_Store
