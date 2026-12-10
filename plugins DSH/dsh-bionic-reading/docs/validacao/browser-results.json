@@ -1,28 +1,162 @@
 {
   "tests": [
-    {"name":"observer stays disconnected while off","status":"passed","duration_ms":1.947},
-    {"name":"scope and protected content","status":"passed","duration_ms":185.387},
-    {"name":"preserves React-owned text node","status":"passed","duration_ms":4.21},
-    {"name":"react text update","status":"passed","duration_ms":56.187},
-    {"name":"technical token exclusions","status":"passed","duration_ms":4.326},
-    {"name":"selection and rich copy","status":"passed","duration_ms":2.126},
-    {"name":"long word wrapping","status":"passed","duration_ms":4.11},
-    {"name":"unrelated compositor mutations do not rescan history","status":"passed","duration_ms":230.369},
-    {"name":"marker addition and removal","status":"passed","duration_ms":255.927},
-    {"name":"separate reasoning preference","status":"passed","duration_ms":100.384},
-    {"name":"direct mode selection and chunked restyle","status":"passed","duration_ms":50.43},
-    {"name":"source removal and reinsertion","status":"passed","duration_ms":177.718},
-    {"name":"detached subtree cleanup","status":"passed","duration_ms":183.039},
-    {"name":"5000-word batching and DOM count","status":"passed","duration_ms":507.673},
-    {"name":"5000-word incremental mode change","status":"passed","duration_ms":1069.224},
-    {"name":"off mode and unload cleanup","status":"passed","duration_ms":60.527},
-    {"name":"controller reload without duplicate holders","status":"passed","duration_ms":382.495},
-    {"name":"plugin slot, control and style lifecycle","status":"passed","duration_ms":4.437}
+    {
+      "name": "observer stays disconnected while off",
+      "status": "passed",
+      "duration_ms": 1.947
+    },
+    {
+      "name": "scope and protected content",
+      "status": "passed",
+      "duration_ms": 185.387
+    },
+    {
+      "name": "preserves React-owned text node",
+      "status": "passed",
+      "duration_ms": 4.21
+    },
+    {
+      "name": "react text update",
+      "status": "passed",
+      "duration_ms": 56.187
+    },
+    {
+      "name": "technical token exclusions",
+      "status": "passed",
+      "duration_ms": 4.326
+    },
+    {
+      "name": "selection and rich copy",
+      "status": "passed",
+      "duration_ms": 2.126
+    },
+    {
+      "name": "long word wrapping",
+      "status": "passed",
+      "duration_ms": 4.11
+    },
+    {
+      "name": "unrelated compositor mutations do not rescan history",
+      "status": "passed",
+      "duration_ms": 230.369
+    },
+    {
+      "name": "marker addition and removal",
+      "status": "passed",
+      "duration_ms": 255.927
+    },
+    {
+      "name": "separate reasoning preference",
+      "status": "passed",
+      "duration_ms": 100.384
+    },
+    {
+      "name": "direct mode selection and chunked restyle",
+      "status": "passed",
+      "duration_ms": 50.43
+    },
+    {
+      "name": "source removal and reinsertion",
+      "status": "passed",
+      "duration_ms": 177.718
+    },
+    {
+      "name": "detached subtree cleanup",
+      "status": "passed",
+      "duration_ms": 183.039
+    },
+    {
+      "name": "5000-word batching and DOM count",
+      "status": "passed",
+      "duration_ms": 507.673
+    },
+    {
+      "name": "5000-word incremental mode change",
+      "status": "passed",
+      "duration_ms": 1069.224
+    },
+    {
+      "name": "off mode and unload cleanup",
+      "status": "passed",
+      "duration_ms": 60.527
+    },
+    {
+      "name": "controller reload without duplicate holders",
+      "status": "passed",
+      "duration_ms": 382.495
+    },
+    {
+      "name": "plugin slot, control and style lifecycle",
+      "status": "passed",
+      "duration_ms": 4.437
+    }
   ],
   "metrics": {
-    "composer_mutations": {"mutationBatches":20,"rootScans":0,"scannedNodes":0,"transformedSources":0,"rebuiltSources":0,"restoredSources":0,"renderChunks":0,"restyledWords":0,"conflicts":0,"unrelatedMutations":20,"maxPumpMs":0,"observerActive":true,"records":3,"queuedScans":0,"queuedBuilds":0,"queuedRestyles":0,"mode":"soft","includeReasoning":false},
-    "scale_5000_words": {"mutationBatches":1,"rootScans":1,"scannedNodes":1,"transformedSources":1,"rebuiltSources":0,"restoredSources":0,"renderChunks":125,"restyledWords":0,"conflicts":0,"unrelatedMutations":0,"maxPumpMs":3.900000000023283,"observerActive":true,"records":4,"queuedScans":0,"queuedBuilds":0,"queuedRestyles":0,"mode":"strong","includeReasoning":false,"fixation_spans":5000,"holders":1},
-    "restyle_5000_words": {"mutationBatches":0,"rootScans":0,"scannedNodes":0,"transformedSources":0,"rebuiltSources":0,"restoredSources":0,"renderChunks":0,"restyledWords":5007,"conflicts":0,"unrelatedMutations":0,"maxPumpMs":5,"observerActive":true,"records":4,"queuedScans":0,"queuedBuilds":0,"queuedRestyles":0,"mode":"medium","includeReasoning":false}
+    "composer_mutations": {
+      "mutationBatches": 20,
+      "rootScans": 0,
+      "scannedNodes": 0,
+      "transformedSources": 0,
+      "rebuiltSources": 0,
+      "restoredSources": 0,
+      "renderChunks": 0,
+      "restyledWords": 0,
+      "conflicts": 0,
+      "unrelatedMutations": 20,
+      "maxPumpMs": 0,
+      "observerActive": true,
+      "records": 3,
+      "queuedScans": 0,
+      "queuedBuilds": 0,
+      "queuedRestyles": 0,
+      "mode": "soft",
+      "includeReasoning": false
+    },
+    "scale_5000_words": {
+      "mutationBatches": 1,
+      "rootScans": 1,
+      "scannedNodes": 1,
+      "transformedSources": 1,
+      "rebuiltSources": 0,
+      "restoredSources": 0,
+      "renderChunks": 125,
+      "restyledWords": 0,
+      "conflicts": 0,
+      "unrelatedMutations": 0,
+      "maxPumpMs": 3.900000000023283,
+      "observerActive": true,
+      "records": 4,
+      "queuedScans": 0,
+      "queuedBuilds": 0,
+      "queuedRestyles": 0,
+      "mode": "strong",
+      "includeReasoning": false,
+      "fixation_spans": 5000,
+      "holders": 1
+    },
+    "restyle_5000_words": {
+      "mutationBatches": 0,
+      "rootScans": 0,
+      "scannedNodes": 0,
+      "transformedSources": 0,
+      "rebuiltSources": 0,
+      "restoredSources": 0,
+      "renderChunks": 0,
+      "restyledWords": 5007,
+      "conflicts": 0,
+      "unrelatedMutations": 0,
+      "maxPumpMs": 5,
+      "observerActive": true,
+      "records": 4,
+      "queuedScans": 0,
+      "queuedBuilds": 0,
+      "queuedRestyles": 0,
+      "mode": "medium",
+      "includeReasoning": false
+    }
   },
-  "summary": {"passed":18,"failed":0}
+  "summary": {
+    "passed": 18,
+    "failed": 0
+  }
 }
