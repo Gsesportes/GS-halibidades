@@ -3,3 +3,4 @@ node_modules/
 validation-output/
 .DS_Store
 client.js
+tests/browser_test.py

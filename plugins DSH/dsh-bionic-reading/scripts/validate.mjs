@@ -11,6 +11,7 @@ const required = [
   'docs/MIGRATION.md', 'docs/VALIDATION.md', 'docs/preview.svg',
   'docs/revisoes/REVISAO-CONSOLIDADA-R1-R2.md',
   'scripts/build-client.mjs',
+  'tests/browser_test.part01.py', 'tests/browser_test.part02.py', 'tests/browser_test.part03.py', 'tests/browser_test.part04.py', 'tests/browser_test.part05.py',
   'src/client.part01.js', 'src/client.part02.js', 'src/client.part03.js', 'src/client.part04.js',
   'src/client.part05.js', 'src/client.part06.js', 'src/client.part07.js', 'src/client.part08.js',
   'tests/core.test.mjs', 'tests/contract.test.mjs', 'tests/browser_test.py', 'tests/browser-harness.html'

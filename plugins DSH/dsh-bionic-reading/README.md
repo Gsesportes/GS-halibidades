@@ -35,8 +35,7 @@ A opção **Raciocínio** permite aplicar o mesmo efeito ao raciocínio concluí
 
 ## Código e empacotamento
 
-O código completo desta candidata está nesta pasta do repositório. Para gerar o
-pacote instalável localmente:
+O código completo desta candidata está nesta pasta do repositório. Os arquivos grandes gerados (`client.js` e `tests/browser_test.py`) são montados de partes verificadas pelo comando de build. Para gerar o pacote instalável localmente:
 
 ```bash
 npm run build

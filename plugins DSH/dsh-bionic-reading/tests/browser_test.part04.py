@@ -1,0 +1,87 @@
+            wait_idle(page)
+            snapshot = page.evaluate("window.readingController.snapshot()")
+            check(snapshot["observerActive"] is False, "Observer stayed active after off")
+            check(page.locator("[data-gs-reading-holder]").count() == 0, "Holders remained after off")
+            check(page.locator("#response-p").inner_text() == "Conteúdo atualizado pelo React permanece legível.", "Off restoration changed response")
+            page.evaluate("window.readingController.dispose()")
+            check(page.locator("[data-gs-reading-holder]").count() == 0, "Dispose left holders")
+        record("off mode and unload cleanup", off_and_dispose)
+
+        def reload_without_duplicates() -> None:
+            page.evaluate("""
+              () => {
+                window.readingController2 = window.readingApi.createDomController()
+                window.readingApi.preferencesStore.setMode('soft')
+              }
+            """)
+            page.evaluate("timeout => window.readingController2.whenIdle(timeout)", 10000)
+            page.wait_for_timeout(40)
+            check(page.locator("#response-p [data-gs-reading-holder]").count() == 1, "Reload produced duplicate holders")
+            page.evaluate("window.readingController2.dispose()")
+            check(page.locator("[data-gs-reading-holder]").count() == 0, "Reload cleanup left holders")
+            page.evaluate("window.readingApi.preferencesStore.setMode('off')")
+        record("controller reload without duplicate holders", reload_without_duplicates)
+
+        def plugin_lifecycle() -> None:
+            data = page.evaluate("""
+              () => {
+                const disposers = []
+                const registered = []
+                const ctx = {
+                  effect(setup) {
+                    const dispose = setup()
+                    if (typeof dispose === 'function') disposers.push(dispose)
+                    return () => { if (typeof dispose === 'function') dispose() }
+                  },
+                  locale: {
+                    register() { return () => {} },
+                    bind() { return key => key }
+                  },
+                  slots: {
+                    inject(_key, setup) {
+                      const dispose = setup()
+                      if (typeof dispose === 'function') disposers.push(dispose)
+                      return () => { if (typeof dispose === 'function') dispose() }
+                    },
+                    register(options, component) {
+                      registered.push({ options, component })
+                      return () => {}
+                    }
+                  }
+                }
+                window.readingPlugin.apply(ctx)
+                const entry = registered[0]
+                const rendered = entry.component()
+                const styleCount = document.querySelectorAll('style[data-plugin="dsh-bionic-reading"]').length
+                const selectPresent = JSON.stringify(rendered).includes('select')
+                for (const dispose of disposers.reverse()) dispose()
+                return {
+                  styleCount,
+                  styleAfterCleanup: document.querySelectorAll('style[data-plugin="dsh-bionic-reading"]').length,
+                  slotId: entry.options.id,
+                  selectPresent
+                }
+              }
+            """)
+            check(data["styleCount"] == 1, f"Plugin style was not installed once: {data}")
+            check(data["styleAfterCleanup"] == 0, f"Plugin style was not removed: {data}")
+            check(data["slotId"] == "gs-reading-focus", f"Unexpected dock slot id: {data}")
+            check(data["selectPresent"], f"Direct select control was not rendered: {data}")
+        record("plugin slot, control and style lifecycle", plugin_lifecycle)
+
+        results["summary"] = {"passed": len(results["tests"]), "failed": 0}
+        browser.close()
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(results, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        error = {"summary": {"passed": 0, "failed": 1}, "error": f"{type(exc).__name__}: {exc}"}
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(json.dumps(error, ensure_ascii=False, indent=2), encoding="utf-8")
