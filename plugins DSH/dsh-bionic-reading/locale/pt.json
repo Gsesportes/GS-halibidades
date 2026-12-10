@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Foco de leitura",
+    "description": "Adiciona pontos visuais de fixação ao texto concluído do agente, com intensidade ajustável e opção separada para o raciocínio.",
+    "detail": "docs/DETAIL.md"
+  }
+}
