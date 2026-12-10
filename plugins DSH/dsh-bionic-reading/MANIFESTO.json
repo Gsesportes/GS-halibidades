@@ -1,0 +1,15 @@
+{
+  "plugin": "dsh-bionic-reading",
+  "nome_exibido": "Foco de leitura",
+  "versao": "0.2.0-alpha.1",
+  "estado": "candidata experimental",
+  "data_publicacao": "2026-12-10",
+  "compatibilidade_dsh": ">=0.2.2-rc.1 <0.2.3-0",
+  "empacotamento": "npm run build && npm pack",
+  "gerados": {
+    "client.js": {"sha256":"4d0889d02f70c3ab7b85540ad0437906764f2f2ed52892bb210859a86599f071","partes":8},
+    "tests/browser_test.py": {"sha256":"0edd1378810c1845ee80e448b2b74772f40e859b71c40e0a573f95ed670f5dac","partes":5}
+  },
+  "arquivos_fonte": 36,
+  "observacao": "Os hashes completos dos arquivos-fonte foram gerados no pacote local de atualização; os dois arquivos grandes são reconstruídos por scripts/build-client.mjs e verificados antes dos testes e do empacotamento."
+}
