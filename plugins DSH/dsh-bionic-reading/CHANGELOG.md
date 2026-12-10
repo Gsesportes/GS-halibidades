@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.3
+
+- Diferencia o peso do destaque entre Suave (500), Médio (650) e Forte (850), sem mudar a extensão do prefixo.
+- Reforça visualmente o Forte em fontes que oferecem uma única variante de negrito. O Suave continua legível sem parecer tão pesado quanto antes.
+
 ## 0.2.0-alpha.2 — 2026-12-10
 
 - Preserva o texto mais recente ao trocar intensidade, desligar ou descarregar o plugin durante uma renderização pendente.

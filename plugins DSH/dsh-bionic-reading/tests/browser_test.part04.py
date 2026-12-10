@@ -83,6 +83,24 @@
         for case in ("append-switch", "update-switch", "update-off", "update-unload", "same-turn-switch"):
             record(f"pending render: {case}", lambda case=case: transition(case))
 
+        def weights_follow_mode() -> None:
+            fresh = context.new_page()
+            try:
+                fresh.set_content(HARNESS.read_text(encoding="utf-8"), wait_until="load")
+                fresh.add_script_tag(path=str(CLIENT))
+                fresh.add_script_tag(path=str(TRANSITIONS))
+                data = fresh.evaluate("window.runReadingWeightTest")
+                for palette in data.values():
+                    check(palette["off"], f"Off left highlights: {palette}")
+                    check(palette["preserved"], f"Text or a protected link changed: {palette}")
+                    check(palette["prefixes"] == ["Le", "Leit", "Leitu"], f"Prefix lengths changed: {palette}")
+                    check(palette["weights"] == [500, 650, 850], f"Wrong font weights: {palette}")
+                    check(0 < palette["strokes"][0] < palette["strokes"][2] and palette["strokes"][1] == 0,
+                          f"Contrast fallback did not distinguish the modes: {palette}")
+            finally:
+                fresh.close()
+        record("mode typography in light and dark palettes", weights_follow_mode)
+
         results["summary"] = {"passed": len(results["tests"]), "failed": 0}
         browser.close()
 

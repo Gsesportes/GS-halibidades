@@ -42,3 +42,45 @@ window.runReadingTransition = async function (scenario) {
   readingController.dispose()
   return { ok, queued, visible, prefix }
 }
+
+window.runReadingWeightTest = async function () {
+  setupReadingFocusHarness()
+  let unmountStyle
+  readingPlugin.apply({
+    effect(setup, label) {
+      if (label === 'gs-reading-focus: styles') unmountStyle = setup()
+    },
+    locale: { register() {}, bind() { return key => key } },
+    slots: { inject() {} }
+  })
+  const p = document.querySelector('#response-p')
+  const link = document.querySelector('#link')
+  const original = p.textContent
+  const originalLink = link.textContent
+  const out = {}
+  try {
+    for (const theme of ['light', 'dark']) {
+      document.documentElement.style.colorScheme = theme
+      let preserved = true
+      const weights = [], strokes = [], prefixes = []
+      for (const mode of ['soft', 'medium', 'strong']) {
+        readingApi.preferencesStore.setMode(mode)
+        await readingController.whenIdle()
+        const fix = p.querySelector('[data-gs-reading-fix]')
+        const style = getComputedStyle(fix)
+        weights.push(Number(style.fontWeight))
+        strokes.push(parseFloat(style.webkitTextStrokeWidth))
+        prefixes.push(fix.textContent)
+        preserved &&= p.textContent === original && link.textContent === originalLink
+          && link.querySelector('[data-gs-reading-fix]') === null
+      }
+      readingApi.preferencesStore.setMode('off')
+      out[theme] = {weights, strokes, prefixes, preserved: preserved && p.textContent === original,
+        off: p.querySelector('[data-gs-reading-fix]') === null}
+    }
+    return out
+  } finally {
+    readingController.dispose()
+    unmountStyle?.()
+  }
+}

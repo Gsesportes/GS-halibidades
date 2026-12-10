@@ -5,7 +5,7 @@
 
 Plugin experimental para adicionar **pontos visuais de fixação** ao texto concluído do agente no DeepSeek Harness (DSH).
 
-A versão `0.2.0-alpha.2` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. O motor preserva os nós de texto controlados pelo React, processa apenas conteúdo afetado e divide trabalhos grandes entre vários quadros.
+A versão `0.2.0-alpha.3` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. A intensidade também controla a espessura: Suave usa um peso mais discreto; Médio aplica negrito moderado; Forte usa negrito mais pesado e um traço fino na cor do texto, inclusive em fontes com apenas uma variante de negrito. O motor preserva os nós de texto controlados pelo React e divide trabalhos grandes entre vários quadros.
 
 ## O que mudou
 
@@ -43,7 +43,7 @@ npm run validate:core
 npm pack
 ```
 
-O comando cria `dsh-bionic-reading-0.2.0-alpha.2.tgz`.
+O comando cria `dsh-bionic-reading-0.2.0-alpha.3.tgz`.
 
 ## Instalação da candidata
 
@@ -53,7 +53,7 @@ O comando cria `dsh-bionic-reading-0.2.0-alpha.2.tgz`.
 2. Informe o caminho completo:
 
 ```text
-file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.2.tgz
+file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.3.tgz
 ```
 
 3. Ative o plugin.
