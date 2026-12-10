@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Comparação entre texto normal e três intensidades de foco de leitura</title>
+  <desc id="desc">Quatro cartões mostram o mesmo texto nos modos desligado, suave, médio e forte.</desc>
+  <rect width="960" height="420" rx="24" fill="#f4f6fa"/>
+  <style>
+    .card{fill:white;stroke:#d9deea;stroke-width:1}.title{font:700 18px Arial,sans-serif;fill:#172033}.body{font:16px Arial,sans-serif;fill:#273247}.bold{font-weight:700}.hint{font:13px Arial,sans-serif;fill:#657089}
+  </style>
+  <g transform="translate(30 30)">
+    <rect class="card" width="435" height="165" rx="16"/>
+    <text class="title" x="22" y="36">Desligado</text>
+    <text class="body" x="22" y="76">Ler com calma ajuda a entender melhor.</text>
+    <text class="hint" x="22" y="128">Texto normal, sem pontos de fixação.</text>
+  </g>
+  <g transform="translate(495 30)">
+    <rect class="card" width="435" height="165" rx="16"/>
+    <text class="title" x="22" y="36">Suave</text>
+    <text class="body" x="22" y="76"><tspan>Ler com </tspan><tspan class="bold">ca</tspan><tspan>lma </tspan><tspan class="bold">aj</tspan><tspan>uda a </tspan><tspan class="bold">en</tspan><tspan>tender </tspan><tspan class="bold">me</tspan><tspan>lhor.</tspan></text>
+    <text class="hint" x="22" y="128">Palavras curtas permanecem normais.</text>
+  </g>
+  <g transform="translate(30 225)">
+    <rect class="card" width="435" height="165" rx="16"/>
+    <text class="title" x="22" y="36">Médio</text>
+    <text class="body" x="22" y="76"><tspan>Ler com </tspan><tspan class="bold">cal</tspan><tspan>ma </tspan><tspan class="bold">aju</tspan><tspan>da a </tspan><tspan class="bold">ente</tspan><tspan>nder </tspan><tspan class="bold">mel</tspan><tspan>hor.</tspan></text>
+    <text class="hint" x="22" y="128">Destaque aproximado de 50%.</text>
+  </g>
+  <g transform="translate(495 225)">
+    <rect class="card" width="435" height="165" rx="16"/>
+    <text class="title" x="22" y="36">Forte</text>
+    <text class="body" x="22" y="76"><tspan>Ler com </tspan><tspan class="bold">calm</tspan><tspan>a </tspan><tspan class="bold">ajud</tspan><tspan>a a </tspan><tspan class="bold">enten</tspan><tspan>der </tspan><tspan class="bold">melh</tspan><tspan>or.</tspan></text>
+    <text class="hint" x="22" y="128">Maior contraste visual.</text>
+  </g>
+</svg>
