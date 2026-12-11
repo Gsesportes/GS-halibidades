@@ -12,7 +12,7 @@ A faixa inclui o ambiente registrado do usuário e exclui qualquer prévia da s�
 
 | Dependência | Uso | Tipo de risco |
 |---|---|---|
-| `conversation.composer.dock` | Controle visual | Baixo; slot oficial |
+| `conversation.session.header.utilities` | Controle visual | Baixo; slot oficial |
 | `data-chat-flow-kind` | Diferenciar agente e usuário | Médio; contrato de DOM |
 | `data-text-interaction-source` | Detectar texto concluído | Médio; contrato de DOM |
 | Marcadores de raciocínio | Preferência separada | Médio; contrato de DOM |

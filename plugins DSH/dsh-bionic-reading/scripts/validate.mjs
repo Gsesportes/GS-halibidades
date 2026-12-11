@@ -21,7 +21,7 @@ for (const path of required) await access(resolve(root, path))
 
 const pkg = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'))
 if (pkg.name !== 'dsh-bionic-reading') throw new Error('Unexpected package name')
-if (pkg.version !== '0.2.0-alpha.8') throw new Error('Unexpected package version')
+if (pkg.version !== '0.2.0-alpha.9') throw new Error('Unexpected package version')
 if (pkg.engines?.dsh !== '>=0.2.2-rc.1 <0.2.3-0') throw new Error('Unexpected DSH compatibility range')
 if (pkg.dsh?.client?.platform !== 'web' || pkg.dsh?.client?.immediately !== true) {
   throw new Error('The DSH Client must load immediately on the web platform')
@@ -33,8 +33,8 @@ execFileSync(process.execPath, ['--check', resolve(root, 'index.js')], { stdio: 
 const client = await readFile(resolve(root, 'client.js'), 'utf8')
 const expectations = [
   ["id: 'dsh-bionic-reading'", 'Client module id does not match package name'],
-  ["const PLUGIN_VERSION = '0.2.0-alpha.8'", 'Client version does not match package version'],
-  ['conversation.composer.dock', 'Composer dock registration is missing'],
+  ["const PLUGIN_VERSION = '0.2.0-alpha.9'", 'Client version does not match package version'],
+  ['conversation.session.header.utilities', 'Conversation header utilities registration is missing'],
   ['data-chat-flow-kind', 'Assistant/user scope contract is missing'],
   ['data-text-interaction-source', 'Completion marker contract is missing'],
   ['attributeFilter', 'Attribute transition observation is missing'],

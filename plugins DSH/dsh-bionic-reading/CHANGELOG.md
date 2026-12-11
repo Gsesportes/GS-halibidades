@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.9
+
+- Move o seletor do compositor para o cabeçalho da conversa, antes de Side quando o Sidenote está ativo.
+- Mantém os modos, a opção Raciocínio, as preferências e a leitura sem contorno.
+
 ## 0.2.0-alpha.8
 
 - Remove definitivamente o contorno e o botão de diagnóstico depois de o teste no navegador de uso confirmar a causa do problema visual.

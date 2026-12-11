@@ -9,7 +9,7 @@ Aplicar pontos visuais de fixação sem alterar o texto persistido, sem interfer
 - `index.js`: metade Host vazia; não existe estado de servidor.
 - `client.js`: módulo do navegador carregado pelo `window.__ModuleLoader__`.
 - `cordis.patch.yml`: insere uma única linha do plugin.
-- `conversation.composer.dock`: espaço oficial usado pelo controle.
+- `conversation.session.header.utilities`: espaço oficial da barra superior usado pelo controle, antes de Side.
 
 ## Contratos de DOM usados
 

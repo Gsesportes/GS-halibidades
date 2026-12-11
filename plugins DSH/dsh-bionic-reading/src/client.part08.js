@@ -1,9 +1,9 @@
         }, 'gs-reading-focus: assistant presentation')
 
-        ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({
-          name: 'conversation.composer.dock',
+        ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
+          name: 'conversation.session.header.utilities',
           id: 'gs-reading-focus',
-          order: 60,
+          order: 9,
           locale: NS
         }, ReadingFocusControl))
       }

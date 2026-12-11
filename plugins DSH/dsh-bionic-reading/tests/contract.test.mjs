@@ -30,6 +30,11 @@ test('does not add an outline, text shadow or diagnostic button', () => {
   assert.doesNotMatch(client, /text-stroke|text-shadow|gsrf_outline/)
 })
 
+test('registers only the header utilities slot, before Side', () => {
+  assert.match(client, /name: 'conversation\.session\.header\.utilities',\s*id: 'gs-reading-focus',\s*order: 9/)
+  assert.doesNotMatch(client, /conversation\.composer\.dock/)
+})
+
 test('uses direct mode selection rather than a cycle-only button', () => {
   assert.match(client, /createElement\('select'|h\('select'/)
   assert.doesNotMatch(client, /\.cycle\s*\(/)

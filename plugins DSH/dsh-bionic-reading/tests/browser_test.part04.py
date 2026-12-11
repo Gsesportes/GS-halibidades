@@ -59,13 +59,17 @@
                   styleCount,
                   styleAfterCleanup: document.querySelectorAll('style[data-plugin="dsh-bionic-reading"]').length,
                   slotId: entry.options.id,
+                  slotName: entry.options.name,
+                  slotOrder: entry.options.order,
                   selectPresent
                 }
               }
             """)
             check(data["styleCount"] == 1, f"Plugin style was not installed once: {data}")
             check(data["styleAfterCleanup"] == 0, f"Plugin style was not removed: {data}")
-            check(data["slotId"] == "gs-reading-focus", f"Unexpected dock slot id: {data}")
+            check(data["slotId"] == "gs-reading-focus", f"Unexpected header slot id: {data}")
+            check(data["slotName"] == "conversation.session.header.utilities" and data["slotOrder"] == 9,
+                  f"Control must be in the header just before Side: {data}")
             check(data["selectPresent"], f"Direct select control was not rendered: {data}")
         record("plugin slot, control and style lifecycle", plugin_lifecycle)
 
