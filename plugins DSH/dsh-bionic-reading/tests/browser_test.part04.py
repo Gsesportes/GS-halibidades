@@ -53,7 +53,11 @@
                 const entry = registered[0]
                 const rendered = entry.component()
                 const styleCount = document.querySelectorAll('style[data-plugin="dsh-bionic-reading"]').length
-                const selectPresent = JSON.stringify(rendered).includes('select')
+                const [trigger, panel] = rendered.children
+                const menuModes = panel.children.filter(child => child.type === 'button').length
+                const menuPresent = rendered.type === 'details' && trigger.type === 'summary'
+                  && trigger.children[0].type === 'svg' && menuModes === 5
+                  && panel.children.some(child => child.type === 'label' && child.children[0].type === 'input')
                 for (const dispose of disposers.reverse()) dispose()
                 return {
                   styleCount,
@@ -61,7 +65,7 @@
                   slotId: entry.options.id,
                   slotName: entry.options.name,
                   slotOrder: entry.options.order,
-                  selectPresent
+                  menuPresent
                 }
               }
             """)
@@ -70,7 +74,7 @@
             check(data["slotId"] == "gs-reading-focus", f"Unexpected header slot id: {data}")
             check(data["slotName"] == "conversation.session.header.utilities" and data["slotOrder"] == 9,
                   f"Control must be in the header just before Side: {data}")
-            check(data["selectPresent"], f"Direct select control was not rendered: {data}")
+            check(data["menuPresent"], f"Book trigger, levels or reasoning toggle missing: {data}")
         record("plugin slot, control and style lifecycle", plugin_lifecycle)
 
         def transition(case: str) -> None:

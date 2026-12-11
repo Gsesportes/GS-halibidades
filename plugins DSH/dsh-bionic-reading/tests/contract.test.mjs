@@ -35,8 +35,10 @@ test('registers only the header utilities slot, before Side', () => {
   assert.doesNotMatch(client, /conversation\.composer\.dock/)
 })
 
-test('uses direct mode selection rather than a cycle-only button', () => {
-  assert.match(client, /createElement\('select'|h\('select'/)
+test('uses a book trigger and exposes each mode directly', () => {
+  assert.match(client, /h\('details',/)
+  assert.match(client, /h\('summary',/)
+  assert.match(client, /MODES\.map\(mode => h\('button'/)
   assert.doesNotMatch(client, /\.cycle\s*\(/)
 })
 

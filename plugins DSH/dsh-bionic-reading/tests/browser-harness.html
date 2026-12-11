@@ -35,7 +35,9 @@
     window.setupReadingFocusHarness = function () {
       const ReactStub = {
         createElement(type, props, ...children) { return { type, props: props || {}, children } },
-        useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot() }
+        useSyncExternalStore(_subscribe, getSnapshot) { return getSnapshot() },
+        useRef(value) { return { current: value } },
+        useEffect() {}
       }
       const plugin = window.__readingRegistration.factory(id => {
         if (id !== 'react') throw new Error('Unexpected module: ' + id)

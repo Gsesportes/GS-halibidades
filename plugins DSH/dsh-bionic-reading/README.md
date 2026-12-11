@@ -5,7 +5,7 @@
 
 Plugin experimental para adicionar **pontos visuais de fixação** ao texto concluído do agente no DeepSeek Harness (DSH).
 
-A versão `0.2.0-alpha.9` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. Se um trecho for esvaziado no chat, o destaque é removido sem trazer o texto antigo de volta. As quatro opções de destaque usam apenas o negrito da fonte, sem contorno. Em fontes com poucas variantes de negrito, duas opções vizinhas podem parecer semelhantes. O motor preserva os nós de texto controlados pelo React e divide trabalhos grandes entre vários quadros.
+A versão `0.2.0-alpha.10` preserva o texto mais recente ao mudar a intensidade, desligar ou descarregar o plugin enquanto um destaque ainda está sendo preparado. Se um trecho for esvaziado no chat, o destaque é removido sem trazer o texto antigo de volta. As quatro opções de destaque usam apenas o negrito da fonte, sem contorno. Em fontes com poucas variantes de negrito, duas opções vizinhas podem parecer semelhantes. O motor preserva os nós de texto controlados pelo React e divide trabalhos grandes entre vários quadros.
 
 ## O que mudou
 
@@ -24,7 +24,7 @@ A versão `0.2.0-alpha.9` preserva o texto mais recente ao mudar a intensidade, 
 
 ## Modos
 
-O controle aparece no canto superior direito da conversa, imediatamente antes de **Side** quando o Sidenote está ativo (espaço oficial `conversation.session.header.utilities`).
+O botão com ícone de **livro e nível atual** aparece no canto superior direito da conversa, imediatamente antes de **Side** quando o Sidenote está ativo (espaço oficial `conversation.session.header.utilities`). Clique nele para escolher o nível ou acessar a opção Raciocínio.
 
 - **Desligado** — texto sem destaque.
 - **Super suave** — nível 6, peso 500, aproximadamente 35% do início da palavra.
@@ -46,7 +46,7 @@ npm run validate:core
 npm pack
 ```
 
-O comando cria `dsh-bionic-reading-0.2.0-alpha.9.tgz`.
+O comando cria `dsh-bionic-reading-0.2.0-alpha.10.tgz`.
 
 ## Instalação da candidata
 
@@ -56,7 +56,7 @@ O comando cria `dsh-bionic-reading-0.2.0-alpha.9.tgz`.
 2. Informe o caminho completo:
 
 ```text
-file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.9.tgz
+file:C:\caminho\dsh-bionic-reading-0.2.0-alpha.10.tgz
 ```
 
 3. Ative o plugin.

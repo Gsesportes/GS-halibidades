@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.2.0-alpha.10
+
+- Aplica o rascunho 02: botão com livro e nível atual no cabeçalho, antes de Side.
+- O menu mantém os cinco níveis e a opção Raciocínio. A aparência da resposta e as preferências continuam iguais.
+
 ## 0.2.0-alpha.9
 
 - Move o seletor do compositor para o cabeçalho da conversa, antes de Side quando o Sidenote está ativo.

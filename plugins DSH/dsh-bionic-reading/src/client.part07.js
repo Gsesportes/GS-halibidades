@@ -122,29 +122,60 @@
     }
 
     function createControl(t) {
+      const icon = (className, size, path) => h('svg', {
+        className, width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round',
+        strokeLinejoin: 'round', 'aria-hidden': true, focusable: false
+      }, h('path', { d: path }))
       return function ReadingFocusControl() {
         const preferences = useSource(preferencesSource)
-        return h('div', {
-          className: 'gsrf_control',
-          'data-mode': preferences.mode,
-          'aria-label': t('control'),
-          title: t('label')
-        },
-        h('span', { className: 'gsrf_label', 'aria-hidden': true }, t('label')),
-        h('select', {
-          className: 'gsrf_select',
-          value: preferences.mode,
-          'aria-label': t('intensity'),
-          onChange: event => preferencesStore.setMode(event.currentTarget.value)
-        }, MODES.map(mode => h('option', { key: mode, value: mode }, t(`mode.${mode}`)))),
-        h('label', { className: 'gsrf_scope', title: t('reasoning') },
-          h('input', {
-            type: 'checkbox',
-            checked: preferences.includeReasoning,
-            'aria-label': t('reasoning'),
-            onChange: event => preferencesStore.setIncludeReasoning(event.currentTarget.checked)
-          }),
-          h('span', { className: 'gsrf_scopeText', 'aria-hidden': true }, t('scopeShort'))))
+        const details = React.useRef(null)
+        function close(focus) {
+          const control = details.current
+          if (!control?.open) return
+          control.open = false
+          if (focus) control.querySelector('summary')?.focus()
+        }
+        React.useEffect(() => {
+          const control = details.current
+          if (control === null) return undefined
+          const doc = control.ownerDocument
+          const outside = event => {
+            if (control.open && !control.contains(event.target)) close(false)
+          }
+          const escape = event => {
+            if (control.open && event.key === 'Escape') {
+              event.preventDefault()
+              event.stopPropagation()
+              close(true)
+            }
+          }
+          doc.addEventListener('pointerdown', outside, true)
+          control.addEventListener('keydown', escape)
+          return () => {
+            doc.removeEventListener('pointerdown', outside, true)
+            control.removeEventListener('keydown', escape)
+          }
+        }, [])
+        const label = t(`mode.${preferences.mode}`)
+        return h('details', { ref: details, className: 'gsrf_control', 'data-mode': preferences.mode },
+          h('summary', {
+            className: 'gsrf_trigger', title: t('label'), 'aria-label': `${t('label')}: ${label}`
+          },
+          icon('gsrf_icon', 16, 'M12 6v14m-8-1V5c3.2-.9 5.6-.4 8 1 2.4-1.4 4.8-1.9 8-1v14c-3.2-.9-5.6-.4-8 1-2.4-1.4-4.8-1.9-8-1Z'),
+          h('span', { className: 'gsrf_current' }, label),
+          icon('gsrf_chevron', 12, 'm7 10 5 5 5-5')),
+          h('div', { className: 'gsrf_panel', role: 'group', 'aria-label': t('intensity') },
+            ...MODES.map(mode => h('button', {
+              key: mode, type: 'button', className: 'gsrf_option', 'aria-pressed': preferences.mode === mode,
+              onClick: () => { preferencesStore.setMode(mode); close(true) }
+            }, t(`mode.${mode}`), h('span', { className: 'gsrf_check', 'aria-hidden': true }, preferences.mode === mode ? '✓' : ''))),
+            h('label', { className: 'gsrf_scope', title: t('reasoning') },
+              h('input', {
+                type: 'checkbox', checked: preferences.includeReasoning, 'aria-label': t('reasoning'),
+                onChange: event => preferencesStore.setIncludeReasoning(event.currentTarget.checked)
+              }),
+              h('span', { 'aria-hidden': true }, t('scopeShort')))))
       }
     }
 
