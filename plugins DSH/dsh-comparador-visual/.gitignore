@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+*.tgz
+Comparador-GS-portatil.html
+*.log
+.env
+.env.*
+.npmrc

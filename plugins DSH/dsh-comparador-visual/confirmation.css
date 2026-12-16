@@ -1,0 +1,25 @@
+[data-gs-confirm]{box-sizing:border-box;height:calc(100% - 52px);max-width:900px;margin:auto;padding:0 clamp(12px,3vw,24px);background:white;color:#1a253e;font:15px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:light}
+[data-gs-confirm][hidden]{display:none}
+[data-gs-confirm]:not([hidden]){display:flex;flex-direction:column}
+[data-gs-proof]{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 2px 14px}
+[data-gs-proof] h2{font:650 20px/1.25 system-ui;margin:0 0 8px;color:#202744}
+[data-gs-proof] p{color:#525c76;font:14px/1.5 system-ui;margin:0 0 16px}
+[data-gs-proof] pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:14px/1.55 system-ui;margin:0 0 14px;background:#f5f6fb;color:#222f4c;border:1px solid #dfe2ee;padding:14px;border-radius:10px}
+[data-gs-proof] summary{font:550 13px/1.6 system-ui;cursor:pointer;color:#4d42ac}
+[data-gs-proof] details pre{font:12px/1.5 monospace;margin:8px 0 0}
+/* O conteúdo rola separadamente: mesmo um recibo longo não empurra o aviso para fora do painel. */
+[data-gs-submit]{flex:none;max-height:80%;overflow:auto;border-top:1px solid #e3e5ef;padding:12px 2px}
+[data-gs-submit] [role=status]{font:600 14px/1.4 system-ui}
+[data-gs-submit] [role=status]:not(:empty){padding:12px 14px;border-radius:10px;margin:0;background:#f0efff;color:#423897}
+[data-gs-submit] [role=status] small{display:block;font:400 13px/1.5 system-ui;margin-top:3px}
+[data-gs-submit] [data-result=ok]:not(:empty){color:#116341;background:#e7f7ee}
+[data-gs-submit] [data-result=error]:not(:empty){color:#922c26;background:#fff0ed}
+[data-gs-submit] [data-result]::before{display:inline-grid;place-content:center;width:18px;height:18px;border-radius:50%;margin-right:8px;color:white;font:700 12px/1 system-ui;vertical-align:1px}
+[data-gs-submit] [data-result=ok]::before{content:'✓';background:#167049}
+[data-gs-submit] [data-result=error]::before{content:'!';background:#ac3c34}
+[data-gs-submit] [role=group]{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+[data-gs-submit] [role=status]:not(:empty) + [role=group]:not(:empty){margin-top:12px}
+[data-gs-submit] button{min-height:38px;max-width:100%;white-space:normal}
+[data-gs-submit] button:disabled{cursor:wait!important}
+[data-gs-submit] button:first-child:disabled{opacity:.65}
+[data-gs-submit] button:last-child{min-width:min(100%,150px)}

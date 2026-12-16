@@ -1,6 +1,6 @@
 {
   "colecao": "GS-halibidades",
-  "data": "2026-12-10",
+  "data": "2026-12-16",
   "plugins_dsh_publicados": [
     {
       "nome": "dsh-bionic-reading",
@@ -11,6 +11,16 @@
       "manifesto": "plugins DSH/dsh-bionic-reading/MANIFESTO.json",
       "compatibilidade_dsh": ">=0.2.2-rc.1 <0.2.3-0",
       "empacotamento": "npm pack na pasta do plugin"
+    },
+    {
+      "nome": "@genesis/dsh-comparador-visual",
+      "nome_exibido": "Comparador GS",
+      "versao": "2.0.0-alpha.6",
+      "estado": "candidata experimental",
+      "pasta": "plugins DSH/dsh-comparador-visual",
+      "manifesto": "plugins DSH/dsh-comparador-visual/MANIFESTO.json",
+      "compatibilidade_dsh": "0.2.2-rc.5",
+      "empacotamento": "node build.mjs && node build.mjs --check && npm pack --offline --ignore-scripts"
     }
   ],
   "observacao": "O manifesto.json original continua sendo o inventário detalhado do snapshot inicial das cinco skills, publicado em 2026-12-07."

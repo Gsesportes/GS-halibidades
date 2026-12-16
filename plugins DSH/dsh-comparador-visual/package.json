@@ -1,0 +1,75 @@
+{
+  "name": "@genesis/dsh-comparador-visual",
+  "version": "2.0.0-alpha.6",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "dsh": "0.2.2-rc.5",
+    "node": ">=24.9.0"
+  },
+  "description": "Comparador GS — comparar referências e propostas e registrar decisões com conferência humana.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "contract.js",
+    "host.js",
+    "durability.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "3.19.0",
+    "zod": "4.6.6 || 4.6.7"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "build:portable": "node build.mjs --portable",
+    "test": "node --test --test-concurrency=1 host.test.mjs sdk.test.mjs",
+    "test:browser": "node build.mjs --portable && node ui.test.mjs && node edges.test.mjs && node bridge.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "visual-review"
+  ],
+  "devDependencies": {
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
+    "@deepseek-ai/schemastery": "3.19.0",
+    "zod": "4.6.7",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "playwright": "1.64.0-alpha-1790635538000"
+  },
+  "author": "Genesis Sports",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gsesportes/GS-halibidades.git",
+    "directory": "plugins DSH/dsh-comparador-visual"
+  }
+}

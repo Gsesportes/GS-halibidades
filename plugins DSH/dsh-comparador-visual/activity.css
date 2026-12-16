@@ -1,0 +1,8 @@
+/* Não há fração de trabalho conhecida até o Host confirmar o recibo. */
+[data-gs-activity]{height:5px;width:100%;margin:10px 0 0;overflow:hidden;border-radius:6px;background:#dedaf9}
+[data-gs-activity]::before{display:block;content:"";height:100%;width:42%;border-radius:inherit;background:#5945c9;animation:gs-activity-sweep 1.25s ease-in-out infinite alternate}
+@keyframes gs-activity-sweep{from{transform:translateX(0)}to{transform:translateX(138%)}}
+@media(prefers-reduced-motion:reduce){
+  [data-gs-activity]::before{animation:none;width:100%;background:repeating-linear-gradient(115deg,#5945c9 0 6px,transparent 6px 10px)}
+}
+@media(forced-colors:active){[data-gs-activity]{outline:1px solid CanvasText}[data-gs-activity]::before{background:Highlight;forced-color-adjust:none}}

@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "templateVersion": "2.0",
+  "id": "exemplos_gs",
+  "documentId": "gs_public_examples_2",
+  "title": "Comparador GS · exemplos",
+  "description": "Exemplos fictícios. Use Arquivo para iniciar ou importar seu projeto.",
+  "revision": 1,
+  "updatedAt": "2000-01-01T00:00:00.000Z",
+  "demo": true,
+  "themes": [
+    {
+      "id": "cartazes",
+      "title": "Cartazes",
+      "items": [
+        {
+          "id": "oficina",
+          "title": "Em qual cartaz é mais fácil localizar o horário?",
+          "navTitle": "Cartaz da oficina",
+          "goal": "Compare a hierarquia do título, da data e do horário. Selecione uma opção ou combine duas ideias.",
+          "constraints": "Usar o mesmo conteúdo da oficina fictícia.",
+          "criteria": [
+            "Clareza",
+            "Contraste",
+            "Leitura da data"
+          ],
+          "reference": {
+            "id": "cartaz_0",
+            "title": "Cartão inicial",
+            "version": "v1",
+            "nature": "concept",
+            "source": "Exemplo vetorial original do Comparador GS",
+            "summary": "Título e informações sobre fundo claro.",
+            "changes": [],
+            "preserved": [
+              "Nome, data, horário e local da oficina."
+            ],
+            "evidence": "Estudo de composição, sem inscrição ou link ativo.",
+            "media": {
+              "type": "image",
+              "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22740%22%20viewBox%3D%220%200%20960%20740%22%3E%3Crect%20width%3D%22960%22%20height%3D%22740%22%20fill%3D%22%23fafafc%22%2F%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%23253252%22%3E%3Cpath%20d%3D%22M65%20110H895M65%20610H895%22%20stroke%3D%22%23253252%22%20opacity%3D%22.25%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%2213%22%20fill%3D%22%234f46af%22%2F%3E%3Ctext%20x%3D%22112%22%20y%3D%2276%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%3EOFICINAS%20DE%20DESIGN%3C%2Ftext%3E%3Ctext%20x%3D%22894%22%20y%3D%2276%22%20text-anchor%3D%22end%22%20font-size%3D%2223%22%3E01%20%2F%2004%3C%2Ftext%3E%0A%20%3Ctext%20x%3D%2265%22%20y%3D%22198%22%20fill%3D%22%234f46af%22%20font-weight%3D%22700%22%20font-size%3D%2235%22%3E18%20MAI%3C%2Ftext%3E%0A%20%3Cg%20transform%3D%22translate(65%2C298)%22%3E%3Ctext%20font-size%3D%2268%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2%22%3ECor%20e%20contraste%3C%2Ftext%3E%3Ctext%20y%3D%2260%22%20font-size%3D%2231%22%3EOficina%20pr%C3%A1tica%20%E2%80%A2%2014h%20%C3%A0s%2016h%3C%2Ftext%3E%3Ctext%20y%3D%22112%22%20font-size%3D%2230%22%3EAudit%C3%B3rio%20central%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22487%22%20width%3D%22325%22%20height%3D%2278%22%20rx%3D%2239%22%20fill%3D%22%234f46af%22%2F%3E%3Ctext%20x%3D%22227%22%20y%3D%22536%22%20text-anchor%3D%22middle%22%20font-size%3D%2229%22%20fill%3D%22%23fafafc%22%20font-weight%3D%22700%22%3EVer%20programa%C3%A7%C3%A3o%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22670%22%20font-size%3D%2224%22%3EExemplo%20ilustrativo%20%C2%B7%20evento%20fict%C3%ADcio%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+              "width": 960,
+              "height": 740,
+              "caption": "Cartão inicial"
+            }
+          },
+          "options": [
+            {
+              "id": "cartaz_1",
+              "title": "Contraste alto",
+              "version": "v1",
+              "nature": "concept",
+              "source": "Exemplo vetorial original do Comparador GS",
+              "summary": "Fundo escuro com horário e chamada em azul claro.",
+              "changes": [
+                "Fundo escuro com horário e chamada em azul claro."
+              ],
+              "preserved": [
+                "Nome, data, horário e local da oficina."
+              ],
+              "evidence": "Estudo de composição, sem inscrição ou link ativo.",
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22740%22%20viewBox%3D%220%200%20960%20740%22%3E%3Crect%20width%3D%22960%22%20height%3D%22740%22%20fill%3D%22%23172640%22%2F%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%23ffffff%22%3E%3Cpath%20d%3D%22M65%20110H895M65%20610H895%22%20stroke%3D%22%23ffffff%22%20opacity%3D%22.25%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%2213%22%20fill%3D%22%23b8e9ff%22%2F%3E%3Ctext%20x%3D%22112%22%20y%3D%2276%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%3EOFICINAS%20DE%20DESIGN%3C%2Ftext%3E%3Ctext%20x%3D%22894%22%20y%3D%2276%22%20text-anchor%3D%22end%22%20font-size%3D%2223%22%3E01%20%2F%2004%3C%2Ftext%3E%0A%20%3Ctext%20x%3D%2265%22%20y%3D%22198%22%20fill%3D%22%23b8e9ff%22%20font-weight%3D%22700%22%20font-size%3D%2235%22%3E18%20MAI%3C%2Ftext%3E%0A%20%3Cg%20transform%3D%22translate(65%2C298)%22%3E%3Ctext%20font-size%3D%2268%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2%22%3ECor%20e%20contraste%3C%2Ftext%3E%3Ctext%20y%3D%2260%22%20font-size%3D%2231%22%3EOficina%20pr%C3%A1tica%20%E2%80%A2%2014h%20%C3%A0s%2016h%3C%2Ftext%3E%3Ctext%20y%3D%22112%22%20font-size%3D%2230%22%3EAudit%C3%B3rio%20central%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22487%22%20width%3D%22325%22%20height%3D%2278%22%20rx%3D%2239%22%20fill%3D%22%23b8e9ff%22%2F%3E%3Ctext%20x%3D%22227%22%20y%3D%22536%22%20text-anchor%3D%22middle%22%20font-size%3D%2229%22%20fill%3D%22%23172640%22%20font-weight%3D%22700%22%3EVer%20programa%C3%A7%C3%A3o%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22670%22%20font-size%3D%2224%22%3EExemplo%20ilustrativo%20%C2%B7%20evento%20fict%C3%ADcio%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                "width": 960,
+                "height": 740,
+                "caption": "Contraste alto"
+              }
+            },
+            {
+              "id": "cartaz_2",
+              "title": "Data em destaque",
+              "version": "v1",
+              "nature": "concept",
+              "source": "Exemplo vetorial original do Comparador GS",
+              "summary": "Mês e dia juntos em um bloco de cor quente.",
+              "changes": [
+                "Mês e dia juntos em um bloco de cor quente."
+              ],
+              "preserved": [
+                "Nome, data, horário e local da oficina."
+              ],
+              "evidence": "Estudo de composição, sem inscrição ou link ativo.",
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22740%22%20viewBox%3D%220%200%20960%20740%22%3E%3Crect%20width%3D%22960%22%20height%3D%22740%22%20fill%3D%22%23fff8ef%22%2F%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%2345282f%22%3E%3Cpath%20d%3D%22M65%20110H895M65%20610H895%22%20stroke%3D%22%2345282f%22%20opacity%3D%22.25%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%2213%22%20fill%3D%22%23983e28%22%2F%3E%3Ctext%20x%3D%22112%22%20y%3D%2276%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%3EOFICINAS%20DE%20DESIGN%3C%2Ftext%3E%3Ctext%20x%3D%22894%22%20y%3D%2276%22%20text-anchor%3D%22end%22%20font-size%3D%2223%22%3E01%20%2F%2004%3C%2Ftext%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22172%22%20width%3D%22175%22%20height%3D%22182%22%20rx%3D%2220%22%20fill%3D%22%23983e28%22%2F%3E%3Cg%20fill%3D%22%23fff8ef%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22152%22%20y%3D%22275%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%3E18%3C%2Ftext%3E%3Ctext%20x%3D%22152%22%20y%3D%22320%22%20font-size%3D%2231%22%20letter-spacing%3D%224%22%3EMAI%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Cg%20transform%3D%22translate(280%2C243)%22%3E%3Ctext%20font-size%3D%2268%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2%22%3ECor%20e%20contraste%3C%2Ftext%3E%3Ctext%20y%3D%2260%22%20font-size%3D%2231%22%3EOficina%20pr%C3%A1tica%20%E2%80%A2%2014h%20%C3%A0s%2016h%3C%2Ftext%3E%3Ctext%20y%3D%22112%22%20font-size%3D%2230%22%3EAudit%C3%B3rio%20central%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22487%22%20width%3D%22325%22%20height%3D%2278%22%20rx%3D%2212%22%20fill%3D%22%23983e28%22%2F%3E%3Ctext%20x%3D%22227%22%20y%3D%22536%22%20text-anchor%3D%22middle%22%20font-size%3D%2229%22%20fill%3D%22%23fff8ef%22%20font-weight%3D%22700%22%3EVer%20programa%C3%A7%C3%A3o%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22670%22%20font-size%3D%2224%22%3EExemplo%20ilustrativo%20%C2%B7%20evento%20fict%C3%ADcio%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                "width": 960,
+                "height": 740,
+                "caption": "Data em destaque"
+              }
+            },
+            {
+              "id": "cartaz_3",
+              "title": "Leitura compacta",
+              "version": "v1",
+              "nature": "concept",
+              "source": "Exemplo vetorial original do Comparador GS",
+              "summary": "Data à esquerda e ação em verde.",
+              "changes": [
+                "Data à esquerda e ação em verde."
+              ],
+              "preserved": [
+                "Nome, data, horário e local da oficina."
+              ],
+              "evidence": "Estudo de composição, sem inscrição ou link ativo.",
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22740%22%20viewBox%3D%220%200%20960%20740%22%3E%3Crect%20width%3D%22960%22%20height%3D%22740%22%20fill%3D%22%23f0f9f6%22%2F%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%23103f3b%22%3E%3Cpath%20d%3D%22M65%20110H895M65%20610H895%22%20stroke%3D%22%23103f3b%22%20opacity%3D%22.25%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%2213%22%20fill%3D%22%2304705e%22%2F%3E%3Ctext%20x%3D%22112%22%20y%3D%2276%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%3EOFICINAS%20DE%20DESIGN%3C%2Ftext%3E%3Ctext%20x%3D%22894%22%20y%3D%2276%22%20text-anchor%3D%22end%22%20font-size%3D%2223%22%3E01%20%2F%2004%3C%2Ftext%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22172%22%20width%3D%22175%22%20height%3D%22182%22%20rx%3D%2220%22%20fill%3D%22%2304705e%22%2F%3E%3Cg%20fill%3D%22%23f0f9f6%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22152%22%20y%3D%22275%22%20font-size%3D%2292%22%20font-weight%3D%22700%22%3E18%3C%2Ftext%3E%3Ctext%20x%3D%22152%22%20y%3D%22320%22%20font-size%3D%2231%22%20letter-spacing%3D%224%22%3EMAI%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Cg%20transform%3D%22translate(280%2C243)%22%3E%3Ctext%20font-size%3D%2268%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2%22%3ECor%20e%20contraste%3C%2Ftext%3E%3Ctext%20y%3D%2260%22%20font-size%3D%2231%22%3EOficina%20pr%C3%A1tica%20%E2%80%A2%2014h%20%C3%A0s%2016h%3C%2Ftext%3E%3Ctext%20y%3D%22112%22%20font-size%3D%2230%22%3EAudit%C3%B3rio%20central%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22487%22%20width%3D%22325%22%20height%3D%2278%22%20rx%3D%2212%22%20fill%3D%22%2304705e%22%2F%3E%3Ctext%20x%3D%22227%22%20y%3D%22536%22%20text-anchor%3D%22middle%22%20font-size%3D%2229%22%20fill%3D%22%23f0f9f6%22%20font-weight%3D%22700%22%3EVer%20programa%C3%A7%C3%A3o%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22670%22%20font-size%3D%2224%22%3EExemplo%20ilustrativo%20%C2%B7%20evento%20fict%C3%ADcio%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                "width": 960,
+                "height": 740,
+                "caption": "Leitura compacta"
+              }
+            },
+            {
+              "id": "cartaz_4",
+              "title": "Tom sobre tom",
+              "version": "v1",
+              "nature": "concept",
+              "source": "Exemplo vetorial original do Comparador GS",
+              "summary": "Título e ação com dois tons de violeta.",
+              "changes": [
+                "Título e ação com dois tons de violeta."
+              ],
+              "preserved": [
+                "Nome, data, horário e local da oficina."
+              ],
+              "evidence": "Estudo de composição, sem inscrição ou link ativo.",
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22960%22%20height%3D%22740%22%20viewBox%3D%220%200%20960%20740%22%3E%3Crect%20width%3D%22960%22%20height%3D%22740%22%20fill%3D%22%23eeedff%22%2F%3E%3Cg%20font-family%3D%22Arial%2C%20sans-serif%22%20fill%3D%22%23272056%22%3E%3Cpath%20d%3D%22M65%20110H895M65%20610H895%22%20stroke%3D%22%23272056%22%20opacity%3D%22.25%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2266%22%20r%3D%2213%22%20fill%3D%22%235443aa%22%2F%3E%3Ctext%20x%3D%22112%22%20y%3D%2276%22%20font-size%3D%2225%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%3EOFICINAS%20DE%20DESIGN%3C%2Ftext%3E%3Ctext%20x%3D%22894%22%20y%3D%2276%22%20text-anchor%3D%22end%22%20font-size%3D%2223%22%3E01%20%2F%2004%3C%2Ftext%3E%0A%20%3Ctext%20x%3D%2265%22%20y%3D%22198%22%20fill%3D%22%235443aa%22%20font-weight%3D%22700%22%20font-size%3D%2235%22%3E18%20MAI%3C%2Ftext%3E%0A%20%3Cg%20transform%3D%22translate(65%2C298)%22%3E%3Ctext%20font-size%3D%2268%22%20font-weight%3D%22700%22%20letter-spacing%3D%22-2%22%3ECor%20e%20contraste%3C%2Ftext%3E%3Ctext%20y%3D%2260%22%20font-size%3D%2231%22%3EOficina%20pr%C3%A1tica%20%E2%80%A2%2014h%20%C3%A0s%2016h%3C%2Ftext%3E%3Ctext%20y%3D%22112%22%20font-size%3D%2230%22%3EAudit%C3%B3rio%20central%3C%2Ftext%3E%3C%2Fg%3E%0A%20%3Crect%20x%3D%2265%22%20y%3D%22487%22%20width%3D%22325%22%20height%3D%2278%22%20rx%3D%2239%22%20fill%3D%22%235443aa%22%2F%3E%3Ctext%20x%3D%22227%22%20y%3D%22536%22%20text-anchor%3D%22middle%22%20font-size%3D%2229%22%20fill%3D%22%23eeedff%22%20font-weight%3D%22700%22%3EVer%20programa%C3%A7%C3%A3o%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22670%22%20font-size%3D%2224%22%3EExemplo%20ilustrativo%20%C2%B7%20evento%20fict%C3%ADcio%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+                "width": 960,
+                "height": 740,
+                "caption": "Tom sobre tom"
+              }
+            }
+          ],
+          "revision": 1,
+          "viewport": {
+            "width": 960,
+            "height": 740
+          },
+          "preferredMode": "compare"
+        }
+      ]
+    },
+    {
+      "id": "tema_interfaces",
+      "title": "Interfaces",
+      "items": [
+        {
+          "id": "subtema_tela",
+          "title": "Qual painel facilita acompanhar o treino?",
+          "goal": "A ordem dos exercícios, os dados de cada série e o acesso às ações.",
+          "constraints": "Manter os mesmos exercícios, volumes e ações. Comparar apenas a organização visual. Estes dados são fictícios e não constituem uma prescrição de treino.",
+          "criteria": [
+            "Legibilidade",
+            "Facilidade para encontrar ações",
+            "Uso no celular",
+            "Preservação do conteúdo"
+          ],
+          "revision": 1,
+          "reference": {
+            "id": "ref_tela",
+            "title": "Tela de referência",
+            "version": "v1 · exemplo",
+            "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+            "summary": "Uma tela fictícia com a navegação lateral, informações da turma e exercícios em tabela.",
+            "changes": [],
+            "preserved": [],
+            "rationale": "",
+            "benefits": [],
+            "tradeoffs": [],
+            "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+            "recommended": false,
+            "media": {
+              "type": "html",
+              "content": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\n    :root{--paper:#f4f4ef;--card:#fff;--ink:#243d39;--muted:#61726d;--line:#dce3dc;--accent:#236757;--soft:#e4efe7;--yellow:#f2cb78}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-height:40px;padding:8px 15px}button:hover{background:var(--soft)}button:focus-visible{outline:3px solid #ae6b24;outline-offset:3px}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#194d41}.demo{background:#e8ebe4;color:#435a50;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 24px;text-align:right}.brand{font-size:20px;font-weight:800;letter-spacing:-.8px}.brand span{font-weight:400;color:#6c7c72;margin-left:8px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:white}.avatar{height:34px;width:34px;border-radius:50%;background:#e6ede4;display:grid;place-items:center;font-size:12px;font-weight:700}.muted{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;font-weight:700}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:17px}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}.tag{display:inline-flex;padding:4px 10px;border-radius:50px;background:var(--soft);color:#315e43;font-size:12px;font-weight:600}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pillbar{display:flex;gap:5px}.pillbar button{border-color:transparent;background:transparent;color:var(--muted);font-size:13px}.pillbar button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:700}.section{background:white;border:1px solid var(--line);border-radius:12px}.icon{display:grid;place-items:center;background:var(--soft);border-radius:10px;width:44px;height:44px;flex-shrink:0;font-size:16px;color:var(--accent);font-weight:700}.info{font-size:13px}.notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#263e37;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;max-width:90%;box-shadow:0 3px 14px #0002}.notice[hidden]{display:none}.details{background:#f0f5ef;border-radius:7px;padding:10px;font-size:13px;margin-top:10px}.details[hidden]{display:none}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}th,td{padding:16px 20px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}.mini{font-size:12px}.footer-note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}.tablewrap{overflow:auto}.crumb{font-size:12px;color:var(--muted)}.side{width:160px;flex-shrink:0;padding:26px 18px;background:#f9faf6;border-right:1px solid var(--line)}.side div{margin:0 0 8px;padding:10px 13px;font-size:13px;border-radius:7px}.side .selected{background:#e3ece2;font-weight:600;color:var(--accent)}.layout{display:flex;min-height:500px}.content{padding:26px 28px;flex:1;min-width:0}@media(max-width:600px){.side{display:none}.content{padding:18px}.top{padding:14px 18px}h1{font-size:25px}.demo{padding:6px 18px}.cards{grid-template-columns:1fr!important}.row{flex-wrap:wrap}.cards .exercise{min-height:unset!important}}\n    </style></head><body><div class=\"demo\">Demonstração · dados fictícios</div><header class=\"top\"><div class=\"brand\">exemplo<span>treinos</span></div><div class=\"row\"><span class=\"mini muted\">Professor</span><span class=\"avatar\">EX</span></div></header><div class=\"layout\"><aside class=\"side\"><div>Visão geral</div><div class=\"selected\">Treinos</div><div>Exercícios</div><div>Turmas</div></aside><main class=\"content\"><div class=\"crumb\">Treinos / Semana de exemplo</div><div class=\"row\" style=\"margin:16px 0 24px\"><div class=\"grow\"><h1>Segunda-feira</h1><p class=\"muted info\">Força · 45 minutos</p></div><button data-demo=\"Esta ação é apenas uma demonstração.\">Editar treino</button></div><div class=\"section\" style=\"padding:16px 20px;margin-bottom:18px\"><div class=\"row\"><div class=\"grow\"><h3>Turma das 7h</h3><span class=\"info muted\">6 de 9 vagas ocupadas</span></div><span class=\"tag\">Pronto para aplicar</span></div></div><div class=\"row\" style=\"margin-bottom:12px\"><h2 class=\"grow\">Exercícios</h2><div class=\"pillbar\" role=\"group\" aria-label=\"Nível da turma\"><button aria-pressed=\"false\">Saúde</button><button aria-pressed=\"true\">Fitness</button><button aria-pressed=\"false\">Performance</button></div></div><div class=\"section tablewrap\"><table><thead><tr><th>Exercício</th><th>Séries</th><th>Volume</th><th>Detalhes</th></tr></thead><tbody><tr><td>Agachamento</td><td>3</td><td>10 repetições</td><td><button aria-label=\"Ver detalhes de Agachamento\" data-detail=\"d1\" aria-expanded=\"false\">Detalhes</button></td></tr><tr id=\"d1\" class=\"details\" hidden><td colspan=\"4\">Área de detalhes do exercício. Conteúdo demonstrativo.</td></tr><tr><td>Remada unilateral</td><td>3</td><td>12 repetições</td><td><button aria-label=\"Ver detalhes de Remada unilateral\" data-detail=\"d2\" aria-expanded=\"false\">Detalhes</button></td></tr><tr id=\"d2\" class=\"details\" hidden><td colspan=\"4\">Área de detalhes do exercício. Conteúdo demonstrativo.</td></tr><tr><td>Prancha</td><td>3</td><td>30 segundos</td><td><button aria-label=\"Ver detalhes de Prancha\" data-detail=\"d3\" aria-expanded=\"false\">Detalhes</button></td></tr><tr id=\"d3\" class=\"details\" hidden><td colspan=\"4\">Área de detalhes do exercício. Conteúdo demonstrativo.</td></tr></tbody></table></div><p class=\"footer-note\">Mesmos dados em todas as versões.</p></main></div><div id=\"notice\" class=\"notice\" role=\"status\" hidden></div><script>\n    document.querySelectorAll('.pillbar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pillbar button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');say('Nível '+b.textContent+' selecionado nesta demonstração.')}));\n    function say(t){const n=document.getElementById('notice');n.textContent=t;n.hidden=false;clearTimeout(window.nt);window.nt=setTimeout(()=>n.hidden=true,2800)}\n    document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.demo)));\n    document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.detail);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}));\n    </script></body></html>",
+              "caption": "Tela HTML interativa · dados fictícios",
+              "width": 960,
+              "height": 600
+            },
+            "review": "pending",
+            "feedback": "",
+            "assessments": {}
+          },
+          "options": [
+            {
+              "id": "op_tela_a",
+              "title": "Lista com hierarquia",
+              "version": "v1 · exemplo",
+              "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+              "summary": "Reúne o contexto da aula no topo e dá mais destaque à sequência dos exercícios.",
+              "changes": [
+                "Contexto da aula e situação do treino aparecem juntos no cabeçalho.",
+                "A tabela dá lugar a uma lista com numeração e hierarquia visual.",
+                "Detalhes de cada exercício ficam acessíveis por uma ação própria."
+              ],
+              "preserved": [
+                "Os mesmos três exercícios, séries e volumes.",
+                "Navegação lateral e seleção de nível.",
+                "Ação de editar o treino."
+              ],
+              "rationale": "A hipótese é facilitar a leitura da sequência durante a aula, dando destaque ao nome do exercício e deixando os detalhes como informação secundária.",
+              "benefits": [
+                "Pode tornar a sequência mais fácil de acompanhar.",
+                "Mantém o conteúdo agrupado sem abrir várias telas."
+              ],
+              "tradeoffs": [
+                "A lista pode ocupar mais altura que a tabela.",
+                "A facilidade de uso precisa ser verificada com quem aplica os treinos."
+              ],
+              "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+              "recommended": true,
+              "media": {
+                "type": "html",
+                "content": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\n    :root{--paper:#f4f4ef;--card:#fff;--ink:#243d39;--muted:#61726d;--line:#dce3dc;--accent:#236757;--soft:#e4efe7;--yellow:#f2cb78}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-height:40px;padding:8px 15px}button:hover{background:var(--soft)}button:focus-visible{outline:3px solid #ae6b24;outline-offset:3px}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#194d41}.demo{background:#e8ebe4;color:#435a50;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 24px;text-align:right}.brand{font-size:20px;font-weight:800;letter-spacing:-.8px}.brand span{font-weight:400;color:#6c7c72;margin-left:8px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:white}.avatar{height:34px;width:34px;border-radius:50%;background:#e6ede4;display:grid;place-items:center;font-size:12px;font-weight:700}.muted{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;font-weight:700}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:17px}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}.tag{display:inline-flex;padding:4px 10px;border-radius:50px;background:var(--soft);color:#315e43;font-size:12px;font-weight:600}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pillbar{display:flex;gap:5px}.pillbar button{border-color:transparent;background:transparent;color:var(--muted);font-size:13px}.pillbar button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:700}.section{background:white;border:1px solid var(--line);border-radius:12px}.icon{display:grid;place-items:center;background:var(--soft);border-radius:10px;width:44px;height:44px;flex-shrink:0;font-size:16px;color:var(--accent);font-weight:700}.info{font-size:13px}.notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#263e37;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;max-width:90%;box-shadow:0 3px 14px #0002}.notice[hidden]{display:none}.details{background:#f0f5ef;border-radius:7px;padding:10px;font-size:13px;margin-top:10px}.details[hidden]{display:none}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}th,td{padding:16px 20px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}.mini{font-size:12px}.footer-note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}.tablewrap{overflow:auto}.crumb{font-size:12px;color:var(--muted)}.side{width:160px;flex-shrink:0;padding:26px 18px;background:#f9faf6;border-right:1px solid var(--line)}.side div{margin:0 0 8px;padding:10px 13px;font-size:13px;border-radius:7px}.side .selected{background:#e3ece2;font-weight:600;color:var(--accent)}.layout{display:flex;min-height:500px}.content{padding:26px 28px;flex:1;min-width:0}@media(max-width:600px){.side{display:none}.content{padding:18px}.top{padding:14px 18px}h1{font-size:25px}.demo{padding:6px 18px}.cards{grid-template-columns:1fr!important}.row{flex-wrap:wrap}.cards .exercise{min-height:unset!important}}\n    </style></head><body><div class=\"demo\">Demonstração · dados fictícios</div><header class=\"top\"><div class=\"brand\">exemplo<span>treinos</span></div><div class=\"row\"><span class=\"mini muted\">Professor</span><span class=\"avatar\">EX</span></div></header><div class=\"layout\"><aside class=\"side\"><div>Visão geral</div><div class=\"selected\">Treinos</div><div>Exercícios</div><div>Turmas</div></aside><main class=\"content\"><div class=\"row\"><span class=\"eyebrow grow\">Treino do dia</span><span class=\"tag\">Pronto para aplicar</span></div><div class=\"row\" style=\"margin:12px 0 24px;align-items:flex-end\"><div class=\"grow\"><h1>Segunda-feira</h1><p class=\"muted info\" style=\"margin-top:5px\">Força · 45 minutos · turma das 7h</p></div><button class=\"primary\" data-demo=\"Esta ação é apenas uma demonstração.\">Editar treino</button></div><div class=\"row\" style=\"margin-bottom:16px\"><div class=\"grow row\"><span class=\"avatar\">6/9</span><span class=\"info muted\">vagas ocupadas</span></div><div class=\"pillbar\" role=\"group\" aria-label=\"Nível da turma\"><button aria-pressed=\"false\">Saúde</button><button aria-pressed=\"true\">Fitness</button><button aria-pressed=\"false\">Performance</button></div></div><div class=\"section\" style=\"overflow:hidden\"><div class=\"row\" style=\"padding:17px 20px;border-bottom:1px solid var(--line)\"><span class=\"icon\">01</span><div class=\"grow\"><h3>Agachamento</h3><span class=\"info muted\">3 séries · 10 repetições</span></div><button aria-label=\"Ver detalhes de Agachamento\" data-detail=\"d1\" aria-expanded=\"false\">Detalhes</button></div><div id=\"d1\" class=\"details\" hidden style=\"margin:8px 20px\">Área de detalhes do exercício. Conteúdo demonstrativo.</div><div class=\"row\" style=\"padding:17px 20px;border-bottom:1px solid var(--line)\"><span class=\"icon\">02</span><div class=\"grow\"><h3>Remada unilateral</h3><span class=\"info muted\">3 séries · 12 repetições</span></div><button aria-label=\"Ver detalhes de Remada unilateral\" data-detail=\"d2\" aria-expanded=\"false\">Detalhes</button></div><div id=\"d2\" class=\"details\" hidden style=\"margin:8px 20px\">Área de detalhes do exercício. Conteúdo demonstrativo.</div><div class=\"row\" style=\"padding:17px 20px\"><span class=\"icon\">03</span><div class=\"grow\"><h3>Prancha</h3><span class=\"info muted\">3 séries · 30 segundos</span></div><button aria-label=\"Ver detalhes de Prancha\" data-detail=\"d3\" aria-expanded=\"false\">Detalhes</button></div><div id=\"d3\" class=\"details\" hidden style=\"margin:8px 20px\">Área de detalhes do exercício. Conteúdo demonstrativo.</div></div><p class=\"footer-note\">Mesmos dados em todas as versões.</p></main></div><div id=\"notice\" class=\"notice\" role=\"status\" hidden></div><script>\n    document.querySelectorAll('.pillbar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pillbar button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');say('Nível '+b.textContent+' selecionado nesta demonstração.')}));\n    function say(t){const n=document.getElementById('notice');n.textContent=t;n.hidden=false;clearTimeout(window.nt);window.nt=setTimeout(()=>n.hidden=true,2800)}\n    document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.demo)));\n    document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.detail);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}));\n    </script></body></html>",
+                "caption": "Tela HTML interativa · dados fictícios",
+                "width": 960,
+                "height": 600
+              },
+              "review": "pending",
+              "feedback": "",
+              "assessments": {}
+            },
+            {
+              "id": "op_tela_b",
+              "title": "Exercícios em cartões",
+              "version": "v1 · exemplo",
+              "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+              "summary": "Divide os exercícios em cartões para separar visualmente cada parte da aula.",
+              "changes": [
+                "Cada exercício passa a ocupar um cartão.",
+                "Séries e volume ganham uma área própria em cada cartão.",
+                "A sequência é percorrida por blocos independentes."
+              ],
+              "preserved": [
+                "Conteúdo, exercícios e volumes da referência.",
+                "Navegação lateral, turma e seleção de nível.",
+                "Ação de editar o treino."
+              ],
+              "rationale": "A proposta explora a separação visual por exercício. Pode ajudar a reconhecer cada bloco, mas ocupa mais espaço e precisa ser comparada à lista.",
+              "benefits": [
+                "Separa cada exercício com clareza.",
+                "Cria espaço para incorporar detalhes no futuro."
+              ],
+              "tradeoffs": [
+                "Pode exigir mais rolagem no celular.",
+                "Uma grade nem sempre facilita a leitura da ordem de execução."
+              ],
+              "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+              "recommended": false,
+              "media": {
+                "type": "html",
+                "content": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>\n    :root{--paper:#f4f4ef;--card:#fff;--ink:#243d39;--muted:#61726d;--line:#dce3dc;--accent:#236757;--soft:#e4efe7;--yellow:#f2cb78}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-height:40px;padding:8px 15px}button:hover{background:var(--soft)}button:focus-visible{outline:3px solid #ae6b24;outline-offset:3px}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover{background:#194d41}.demo{background:#e8ebe4;color:#435a50;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 24px;text-align:right}.brand{font-size:20px;font-weight:800;letter-spacing:-.8px}.brand span{font-weight:400;color:#6c7c72;margin-left:8px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:white}.avatar{height:34px;width:34px;border-radius:50%;background:#e6ede4;display:grid;place-items:center;font-size:12px;font-weight:700}.muted{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px;font-weight:700}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:17px}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}.tag{display:inline-flex;padding:4px 10px;border-radius:50px;background:var(--soft);color:#315e43;font-size:12px;font-weight:600}.row{display:flex;gap:12px;align-items:center}.grow{flex:1}.pillbar{display:flex;gap:5px}.pillbar button{border-color:transparent;background:transparent;color:var(--muted);font-size:13px}.pillbar button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:700}.section{background:white;border:1px solid var(--line);border-radius:12px}.icon{display:grid;place-items:center;background:var(--soft);border-radius:10px;width:44px;height:44px;flex-shrink:0;font-size:16px;color:var(--accent);font-weight:700}.info{font-size:13px}.notice{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#263e37;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;max-width:90%;box-shadow:0 3px 14px #0002}.notice[hidden]{display:none}.details{background:#f0f5ef;border-radius:7px;padding:10px;font-size:13px;margin-top:10px}.details[hidden]{display:none}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}th,td{padding:16px 20px;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}.mini{font-size:12px}.footer-note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}.tablewrap{overflow:auto}.crumb{font-size:12px;color:var(--muted)}.side{width:160px;flex-shrink:0;padding:26px 18px;background:#f9faf6;border-right:1px solid var(--line)}.side div{margin:0 0 8px;padding:10px 13px;font-size:13px;border-radius:7px}.side .selected{background:#e3ece2;font-weight:600;color:var(--accent)}.layout{display:flex;min-height:500px}.content{padding:26px 28px;flex:1;min-width:0}@media(max-width:600px){.side{display:none}.content{padding:18px}.top{padding:14px 18px}h1{font-size:25px}.demo{padding:6px 18px}.cards{grid-template-columns:1fr!important}.row{flex-wrap:wrap}.cards .exercise{min-height:unset!important}}\n    </style></head><body><div class=\"demo\">Demonstração · dados fictícios</div><header class=\"top\"><div class=\"brand\">exemplo<span>treinos</span></div><div class=\"row\"><span class=\"mini muted\">Professor</span><span class=\"avatar\">EX</span></div></header><div class=\"layout\"><aside class=\"side\"><div>Visão geral</div><div class=\"selected\">Treinos</div><div>Exercícios</div><div>Turmas</div></aside><main class=\"content\"><div class=\"row\" style=\"margin-bottom:10px\"><span class=\"eyebrow grow\">Treino do dia</span><span class=\"tag\">Pronto para aplicar</span></div><div class=\"row\"><div class=\"grow\"><h1>Segunda-feira</h1><p class=\"muted info\" style=\"margin-top:5px\">Força · 45 minutos · turma das 7h</p></div><button class=\"primary\" data-demo=\"Esta ação é apenas uma demonstração.\">Editar treino</button></div><div class=\"row\" style=\"margin:24px 0 16px\"><span class=\"info muted grow\">6 de 9 vagas ocupadas</span><div class=\"pillbar\" role=\"group\" aria-label=\"Nível da turma\"><button aria-pressed=\"false\">Saúde</button><button aria-pressed=\"true\">Fitness</button><button aria-pressed=\"false\">Performance</button></div></div><div class=\"cards\" style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:12px\"><article class=\"exercise section\" style=\"padding:20px 16px;min-height:235px\"><span class=\"icon\">01</span><h3 style=\"margin:20px 0 10px\">Agachamento</h3><p class=\"info muted\">3 séries</p><p style=\"font-size:21px;font-weight:650;margin-top:6px\">10 <span class=\"info muted\" style=\"font-weight:400\">repetições</span></p><button style=\"margin-top:18px;width:100%\" aria-label=\"Ver detalhes de Agachamento\" data-detail=\"d1\" aria-expanded=\"false\">Detalhes</button><div id=\"d1\" class=\"details\" hidden>Área de detalhes do exercício. Conteúdo demonstrativo.</div></article><article class=\"exercise section\" style=\"padding:20px 16px;min-height:235px\"><span class=\"icon\">02</span><h3 style=\"margin:20px 0 10px\">Remada unilateral</h3><p class=\"info muted\">3 séries</p><p style=\"font-size:21px;font-weight:650;margin-top:6px\">12 <span class=\"info muted\" style=\"font-weight:400\">repetições</span></p><button style=\"margin-top:18px;width:100%\" aria-label=\"Ver detalhes de Remada unilateral\" data-detail=\"d2\" aria-expanded=\"false\">Detalhes</button><div id=\"d2\" class=\"details\" hidden>Área de detalhes do exercício. Conteúdo demonstrativo.</div></article><article class=\"exercise section\" style=\"padding:20px 16px;min-height:235px\"><span class=\"icon\">03</span><h3 style=\"margin:20px 0 10px\">Prancha</h3><p class=\"info muted\">3 séries</p><p style=\"font-size:21px;font-weight:650;margin-top:6px\">30 <span class=\"info muted\" style=\"font-weight:400\">segundos</span></p><button style=\"margin-top:18px;width:100%\" aria-label=\"Ver detalhes de Prancha\" data-detail=\"d3\" aria-expanded=\"false\">Detalhes</button><div id=\"d3\" class=\"details\" hidden>Área de detalhes do exercício. Conteúdo demonstrativo.</div></article></div><p class=\"footer-note\">Mesmos dados em todas as versões.</p></main></div><div id=\"notice\" class=\"notice\" role=\"status\" hidden></div><script>\n    document.querySelectorAll('.pillbar button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pillbar button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');say('Nível '+b.textContent+' selecionado nesta demonstração.')}));\n    function say(t){const n=document.getElementById('notice');n.textContent=t;n.hidden=false;clearTimeout(window.nt);window.nt=setTimeout(()=>n.hidden=true,2800)}\n    document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>say(b.dataset.demo)));\n    document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.detail);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}));\n    </script></body></html>",
+                "caption": "Tela HTML interativa · dados fictícios",
+                "width": 960,
+                "height": 600
+              },
+              "review": "pending",
+              "feedback": "",
+              "assessments": {}
+            }
+          ],
+          "decision": {
+            "mode": "pending",
+            "optionIds": [],
+            "includeReference": false,
+            "combination": "",
+            "notes": "",
+            "reviewedRevision": null,
+            "at": null
+          },
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "navTitle": "Painel de treinos",
+          "preferredMode": "compare"
+        }
+      ]
+    },
+    {
+      "id": "tema_imagens",
+      "title": "Referências visuais",
+      "items": [
+        {
+          "id": "subtema_composicao",
+          "title": "Qual composição destaca melhor a informação?",
+          "goal": "A relação entre título, imagem, texto de apoio e ação principal.",
+          "constraints": "Comparar a composição usando o mesmo quadro. Não cortar nem substituir elementos. Use Sobrepor imagens para observar deslocamentos.",
+          "criteria": [
+            "Hierarquia visual",
+            "Legibilidade",
+            "Proximidade com a referência"
+          ],
+          "revision": 1,
+          "reference": {
+            "id": "ref_composicao",
+            "title": "Composição original",
+            "version": "v1 · exemplo",
+            "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+            "summary": "Diagrama com áreas de título, elemento principal e informações de apoio. As formas representam regiões do layout, não uma arte final.",
+            "changes": [],
+            "preserved": [],
+            "rationale": "",
+            "benefits": [],
+            "tradeoffs": [],
+            "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+            "recommended": false,
+            "media": {
+              "type": "image",
+              "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23f4f4ec%22/%3E%3Cg%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2264%22%20fill%3D%22%23657565%22%20font-size%3D%2213%22%20letter-spacing%3D%222%22%3EESTUDO%20DE%20COMPOSI%C3%87%C3%83O%20%C2%B7%20EXEMPLO%3C/text%3E%3Crect%20x%3D%2280%22%20y%3D%22105%22%20width%3D%22800%22%20height%3D%2280%22%20rx%3D%228%22%20fill%3D%22%23315d53%22/%3E%3Ctext%20x%3D%22110%22%20y%3D%22153%22%20fill%3D%22white%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3ET%C3%ADtulo%20principal%3C/text%3E%3Crect%20x%3D%2280%22%20y%3D%22210%22%20width%3D%22395%22%20height%3D%22250%22%20rx%3D%228%22%20fill%3D%22%23d8e7df%22/%3E%3Crect%20x%3D%22500%22%20y%3D%22210%22%20width%3D%22380%22%20height%3D%2260%22%20rx%3D%228%22%20fill%3D%22%23d7ddd3%22/%3E%3Crect%20x%3D%22500%22%20y%3D%22286%22%20width%3D%22380%22%20height%3D%2276%22%20rx%3D%228%22%20fill%3D%22%23e5e8df%22/%3E%3Crect%20x%3D%22500%22%20y%3D%22380%22%20width%3D%22190%22%20height%3D%2264%22%20rx%3D%228%22%20fill%3D%22%23dfad65%22/%3E%3Ctext%20x%3D%22530%22%20y%3D%22248%22%20fill%3D%22%23315d53%22%20font-size%3D%2218%22%3EInforma%C3%A7%C3%A3o%20de%20apoio%3C/text%3E%3Ctext%20x%3D%22530%22%20y%3D%22329%22%20fill%3D%22%2353685b%22%20font-size%3D%2218%22%3EDescri%C3%A7%C3%A3o%20da%20proposta%3C/text%3E%3Ctext%20x%3D%22530%22%20y%3D%22419%22%20fill%3D%22%23624923%22%20font-size%3D%2217%22%20font-weight%3D%22600%22%3EA%C3%A7%C3%A3o%20principal%3C/text%3E%3Cg%20opacity%3D%22.65%22%20fill%3D%22none%22%20stroke%3D%22%235b8271%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%22246.5%22%20y%3D%22310.0%22%20width%3D%2262%22%20height%3D%2250%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%22290.5%22%20cy%3D%22326.0%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M%20253.5%20350.0%20L%20269.5%20333.0%20L%20281.5%20345.0%20L%20291.5%20337.0%20L%20301.5%20350.0%22/%3E%3C/g%3E%3Ctext%20x%3D%22277.5%22%20y%3D%22391.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%234d7161%22%20font-size%3D%2217%22%3E%C3%81rea%20de%20imagem%3C/text%3E%3Cline%20x1%3D%2280%22%20y1%3D%22502%22%20x2%3D%22880%22%20y2%3D%22502%22%20stroke%3D%22%23d8ded4%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22537%22%20fill%3D%22%23536652%22%20font-size%3D%2216%22%3EMesmos%20elementos%2C%20diferentes%20distribui%C3%A7%C3%B5es.%3C/text%3E%3Ctext%20x%3D%2280%22%20y%3D%22563%22%20fill%3D%22%2372816c%22%20font-size%3D%2213%22%3ECompare%20hierarquia%2C%20equil%C3%ADbrio%20e%20espa%C3%A7o%20para%20o%20conte%C3%BAdo.%3C/text%3E%3C/g%3E%3C/svg%3E",
+              "caption": "Diagrama de composição · mesmos elementos",
+              "width": 960,
+              "height": 600
+            },
+            "review": "pending",
+            "feedback": "",
+            "assessments": {}
+          },
+          "options": [
+            {
+              "id": "op_composicao_a",
+              "title": "Duas colunas",
+              "version": "v1 · exemplo",
+              "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+              "summary": "Organiza o elemento principal e o texto em duas áreas lado a lado.",
+              "changes": [
+                "O título e os textos ocupam uma coluna.",
+                "O elemento principal ganha uma coluna própria."
+              ],
+              "preserved": [
+                "Os mesmos elementos e dimensões do quadro.",
+                "A paleta e o conteúdo do diagrama."
+              ],
+              "rationale": "Explorar uma separação entre mensagem e elemento principal, mantendo ambos visíveis.",
+              "benefits": [
+                "Agrupa conteúdo relacionado."
+              ],
+              "tradeoffs": [
+                "A distribuição precisa ser adaptada a formatos estreitos."
+              ],
+              "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+              "recommended": false,
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23f4f4ec%22/%3E%3Cg%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2264%22%20fill%3D%22%23657565%22%20font-size%3D%2213%22%20letter-spacing%3D%222%22%3EESTUDO%20DE%20COMPOSI%C3%87%C3%83O%20%C2%B7%20EXEMPLO%3C/text%3E%3Crect%20x%3D%2280%22%20y%3D%22105%22%20width%3D%22400%22%20height%3D%22355%22%20rx%3D%228%22%20fill%3D%22%23d8e7df%22/%3E%3Crect%20x%3D%22515%22%20y%3D%22105%22%20width%3D%22365%22%20height%3D%22124%22%20rx%3D%228%22%20fill%3D%22%23315d53%22/%3E%3Ctext%20x%3D%22543%22%20y%3D%22157%22%20fill%3D%22white%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3ET%C3%ADtulo%3C/text%3E%3Ctext%20x%3D%22543%22%20y%3D%22190%22%20fill%3D%22white%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3Eprincipal%3C/text%3E%3Crect%20x%3D%22515%22%20y%3D%22251%22%20width%3D%22365%22%20height%3D%2256%22%20rx%3D%228%22%20fill%3D%22%23d7ddd3%22/%3E%3Crect%20x%3D%22515%22%20y%3D%22324%22%20width%3D%22365%22%20height%3D%2257%22%20rx%3D%228%22%20fill%3D%22%23e5e8df%22/%3E%3Crect%20x%3D%22515%22%20y%3D%22399%22%20width%3D%22365%22%20height%3D%2261%22%20rx%3D%228%22%20fill%3D%22%23dfad65%22/%3E%3Ctext%20x%3D%22540%22%20y%3D%22286%22%20fill%3D%22%23315d53%22%20font-size%3D%2218%22%3EInforma%C3%A7%C3%A3o%20de%20apoio%3C/text%3E%3Ctext%20x%3D%22540%22%20y%3D%22359%22%20fill%3D%22%2353685b%22%20font-size%3D%2218%22%3EDescri%C3%A7%C3%A3o%20da%20proposta%3C/text%3E%3Ctext%20x%3D%22540%22%20y%3D%22437%22%20fill%3D%22%23624923%22%20font-size%3D%2217%22%20font-weight%3D%22600%22%3EA%C3%A7%C3%A3o%20principal%3C/text%3E%3Cg%20opacity%3D%22.65%22%20fill%3D%22none%22%20stroke%3D%22%235b8271%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%22249.0%22%20y%3D%22257.5%22%20width%3D%2262%22%20height%3D%2250%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%22293.0%22%20cy%3D%22273.5%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M%20256.0%20297.5%20L%20272.0%20280.5%20L%20284.0%20292.5%20L%20294.0%20284.5%20L%20304.0%20297.5%22/%3E%3C/g%3E%3Ctext%20x%3D%22280.0%22%20y%3D%22338.5%22%20text-anchor%3D%22middle%22%20fill%3D%22%234d7161%22%20font-size%3D%2217%22%3E%C3%81rea%20de%20imagem%3C/text%3E%3Cline%20x1%3D%2280%22%20y1%3D%22502%22%20x2%3D%22880%22%20y2%3D%22502%22%20stroke%3D%22%23d8ded4%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22537%22%20fill%3D%22%23536652%22%20font-size%3D%2216%22%3EMesmos%20elementos%2C%20diferentes%20distribui%C3%A7%C3%B5es.%3C/text%3E%3Ctext%20x%3D%2280%22%20y%3D%22563%22%20fill%3D%22%2372816c%22%20font-size%3D%2213%22%3ECompare%20hierarquia%2C%20equil%C3%ADbrio%20e%20espa%C3%A7o%20para%20o%20conte%C3%BAdo.%3C/text%3E%3C/g%3E%3C/svg%3E",
+                "caption": "Diagrama de composição · mesmos elementos",
+                "width": 960,
+                "height": 600
+              },
+              "review": "pending",
+              "feedback": "",
+              "assessments": {}
+            },
+            {
+              "id": "op_composicao_b",
+              "title": "Destaque com faixa inferior",
+              "version": "v1 · exemplo",
+              "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+              "summary": "Mantém um elemento dominante e concentra as informações de apoio na base.",
+              "changes": [
+                "O apoio passa para uma faixa horizontal.",
+                "O elemento principal concentra mais área no topo."
+              ],
+              "preserved": [
+                "Os mesmos elementos, proporção e cores."
+              ],
+              "rationale": "Testar uma leitura que começa no elemento principal e termina nas informações de apoio.",
+              "benefits": [
+                "Pode destacar a mensagem principal."
+              ],
+              "tradeoffs": [
+                "A faixa inferior limita a altura disponível para os textos."
+              ],
+              "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+              "recommended": false,
+              "media": {
+                "type": "image",
+                "content": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22960%22%20height%3D%22600%22%20viewBox%3D%220%200%20960%20600%22%3E%3Crect%20width%3D%22960%22%20height%3D%22600%22%20fill%3D%22%23f4f4ec%22/%3E%3Cg%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%3E%3Ctext%20x%3D%2280%22%20y%3D%2264%22%20fill%3D%22%23657565%22%20font-size%3D%2213%22%20letter-spacing%3D%222%22%3EESTUDO%20DE%20COMPOSI%C3%87%C3%83O%20%C2%B7%20EXEMPLO%3C/text%3E%3Crect%20x%3D%2280%22%20y%3D%22105%22%20width%3D%22505%22%20height%3D%22250%22%20rx%3D%228%22%20fill%3D%22%23d8e7df%22/%3E%3Crect%20x%3D%22610%22%20y%3D%22105%22%20width%3D%22270%22%20height%3D%22250%22%20rx%3D%228%22%20fill%3D%22%23315d53%22/%3E%3Ctext%20x%3D%22636%22%20y%3D%22203%22%20fill%3D%22white%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3ET%C3%ADtulo%3C/text%3E%3Ctext%20x%3D%22636%22%20y%3D%22237%22%20fill%3D%22white%22%20font-size%3D%2225%22%20font-weight%3D%22600%22%3Eprincipal%3C/text%3E%3Crect%20x%3D%2280%22%20y%3D%22380%22%20width%3D%22280%22%20height%3D%2280%22%20rx%3D%228%22%20fill%3D%22%23d7ddd3%22/%3E%3Crect%20x%3D%22380%22%20y%3D%22380%22%20width%3D%22280%22%20height%3D%2280%22%20rx%3D%228%22%20fill%3D%22%23e5e8df%22/%3E%3Crect%20x%3D%22680%22%20y%3D%22380%22%20width%3D%22200%22%20height%3D%2280%22%20rx%3D%228%22%20fill%3D%22%23dfad65%22/%3E%3Ctext%20x%3D%22106%22%20y%3D%22426%22%20fill%3D%22%23315d53%22%20font-size%3D%2218%22%3EInforma%C3%A7%C3%A3o%20de%20apoio%3C/text%3E%3Ctext%20x%3D%22403%22%20y%3D%22426%22%20fill%3D%22%2353685b%22%20font-size%3D%2218%22%3EDescri%C3%A7%C3%A3o%20da%20proposta%3C/text%3E%3Ctext%20x%3D%22709%22%20y%3D%22426%22%20fill%3D%22%23624923%22%20font-size%3D%2217%22%20font-weight%3D%22600%22%3EA%C3%A7%C3%A3o%20principal%3C/text%3E%3Cg%20opacity%3D%22.65%22%20fill%3D%22none%22%20stroke%3D%22%235b8271%22%20stroke-width%3D%223%22%3E%3Crect%20x%3D%22301.5%22%20y%3D%22205.0%22%20width%3D%2262%22%20height%3D%2250%22%20rx%3D%224%22/%3E%3Ccircle%20cx%3D%22345.5%22%20cy%3D%22221.0%22%20r%3D%225%22/%3E%3Cpath%20d%3D%22M%20308.5%20245.0%20L%20324.5%20228.0%20L%20336.5%20240.0%20L%20346.5%20232.0%20L%20356.5%20245.0%22/%3E%3C/g%3E%3Ctext%20x%3D%22332.5%22%20y%3D%22286.0%22%20text-anchor%3D%22middle%22%20fill%3D%22%234d7161%22%20font-size%3D%2217%22%3E%C3%81rea%20de%20imagem%3C/text%3E%3Cline%20x1%3D%2280%22%20y1%3D%22502%22%20x2%3D%22880%22%20y2%3D%22502%22%20stroke%3D%22%23d8ded4%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22537%22%20fill%3D%22%23536652%22%20font-size%3D%2216%22%3EMesmos%20elementos%2C%20diferentes%20distribui%C3%A7%C3%B5es.%3C/text%3E%3Ctext%20x%3D%2280%22%20y%3D%22563%22%20fill%3D%22%2372816c%22%20font-size%3D%2213%22%3ECompare%20hierarquia%2C%20equil%C3%ADbrio%20e%20espa%C3%A7o%20para%20o%20conte%C3%BAdo.%3C/text%3E%3C/g%3E%3C/svg%3E",
+                "caption": "Diagrama de composição · mesmos elementos",
+                "width": 960,
+                "height": 600
+              },
+              "review": "pending",
+              "feedback": "",
+              "assessments": {}
+            }
+          ],
+          "decision": {
+            "mode": "pending",
+            "optionIds": [],
+            "includeReference": false,
+            "combination": "",
+            "notes": "",
+            "reviewedRevision": null,
+            "at": null
+          },
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "navTitle": "Composição de imagem"
+        }
+      ]
+    },
+    {
+      "id": "tema_3d",
+      "title": "Modelos 3D",
+      "items": [
+        {
+          "id": "subtema_volume",
+          "title": "Como ajustar as proporções do veículo?",
+          "goal": "O volume do veículo, as rodas e o aerofólio, mantendo o mesmo ângulo.",
+          "constraints": "Manter câmera e iluminação equivalentes. Esta cena serve apenas como exemplo de incorporação de 3D em HTML. Não representa a Garagem nem modelos aprovados do projeto.",
+          "criteria": [
+            "Silhueta",
+            "Proporção",
+            "Preservação do original",
+            "Coerência da alteração"
+          ],
+          "revision": 1,
+          "reference": {
+            "id": "ref_3d",
+            "title": "Veículo geométrico original",
+            "version": "v1 · exemplo",
+            "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+            "summary": "Objeto geométrico de demonstração. Não é um personagem, veículo ou recurso oficial do seu jogo.",
+            "changes": [],
+            "preserved": [],
+            "rationale": "",
+            "benefits": [],
+            "tradeoffs": [],
+            "evidence": "Exemplo para explorar o comparador. Não testado com usuários nem integrado a um sistema real.",
+            "recommended": false,
+            "media": {
+              "type": "html",
+              "content": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eef0e9;color:#29413b;font-family:'Segoe UI',Arial,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.caption{position:absolute;top:24px;left:28px;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#617169;font-weight:600}.caption h1{font-size:23px;letter-spacing:-.5px;margin:6px 0}.caption p{font-size:12px;color:#65736b;margin:0;max-width:480px}.legend{position:absolute;top:24px;right:25px;border:1px solid #d1d9ce;border-radius:30px;padding:6px 10px;font-size:11px;background:#f8faf4;color:#526653}.bottom{position:absolute;left:0;right:0;bottom:20px;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}.controls{display:flex;gap:6px;padding:6px;background:#ffffffd9;border:1px solid #d4dbd0;border-radius:12px;pointer-events:auto}.controls button{font:600 12px 'Segoe UI',Arial,sans-serif;border:0;background:transparent;border-radius:7px;min-width:42px;min-height:38px;padding:8px 12px;color:#2a4c40;cursor:pointer}.controls button:hover{background:#e4ece0}.controls button:active{background:#d3e1cf}.controls button:focus-visible{outline:3px solid #a57636;outline-offset:2px}.hint{font-size:11px;color:#5b6b61;background:#eef0e9ba;padding:3px 8px;border-radius:20px;pointer-events:none}.fallback{position:absolute;inset:0;padding:35px;display:grid;place-content:center;text-align:center;background:#eef0e9}.fallback[hidden]{display:none}.fallback h2{font-size:22px;margin:10px}.fallback p{max-width:420px;font-size:14px;line-height:1.6} @media(max-width:500px){.caption{left:16px;top:16px}.caption h1{font-size:20px}.caption p{max-width:270px;font-size:10px}.legend{display:none}.controls{gap:0}.controls button{min-width:34px;padding:8px}.hint{font-size:10px}.bottom{bottom:12px}}</style></head><body><canvas id=\"scene\" aria-label=\"Prévia 3D interativa de um veículo geométrico de demonstração\" tabindex=\"0\"></canvas><div class=\"caption\"><span class=\"eyebrow\">Estudo de volume · 3D interativo</span><h1>Pequeno veículo, novas proporções.</h1><p>Exemplo geométrico · não é modelo do projeto</p></div><span class=\"legend\">Mesma câmera e iluminação</span><div class=\"bottom\"><div class=\"controls\" role=\"group\" aria-label=\"Controles de câmera 3D\"><button id=\"left\" aria-label=\"Girar para a esquerda\">↶</button><button id=\"right\" aria-label=\"Girar para a direita\">↷</button><button id=\"zoomin\" aria-label=\"Aproximar câmera\">+</button><button id=\"zoomout\" aria-label=\"Afastar câmera\">−</button><button id=\"spin\" aria-pressed=\"false\">Girar</button><button id=\"reset\">Reiniciar</button></div><span class=\"hint\">Arraste para girar · use os botões para aproximar · setas no teclado</span></div><div class=\"fallback\" id=\"fallback\" hidden><h2>Prévia 3D indisponível</h2><p>Este navegador não conseguiu iniciar o WebGL, o recurso que desenha objetos em 3D. Abra este arquivo em outro navegador com aceleração gráfica disponível.</p></div><script>\n    (()=>{'use strict';const canvas=document.getElementById('scene');function fail(){document.getElementById('fallback').hidden=false;canvas.tabIndex=-1;document.querySelectorAll('.controls button').forEach(b=>b.disabled=true)}try{const VARIANT=0;const gl=canvas.getContext('webgl',{antialias:true,alpha:false});if(!gl){fail();return}\n    const vs='attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;uniform mat4 uMatrix;varying mediump vec3 vColor;void main(){vec3 light=normalize(vec3(-.5,1.2,1.1));float shade=.40+.60*max(dot(normalize(aNor),light),0.0);vColor=aCol*shade;gl_Position=uMatrix*vec4(aPos,1.0);}';\n    const fs='precision mediump float;varying mediump vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}';\n    function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}\n    const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);\n    const data=[];function vertex(p,n,c){data.push(...p,...n,...c)}function tri(a,b,c,n,col){vertex(a,n,col);vertex(b,n,col);vertex(c,n,col)}function quad(a,b,c,d,n,col){tri(a,b,c,n,col);tri(a,c,d,n,col)}\n    function box(x,y,z,w,h,d,col){const X=w/2,Y=h/2,Z=d/2;const p=[[x-X,y-Y,z-Z],[x+X,y-Y,z-Z],[x+X,y+Y,z-Z],[x-X,y+Y,z-Z],[x-X,y-Y,z+Z],[x+X,y-Y,z+Z],[x+X,y+Y,z+Z],[x-X,y+Y,z+Z]];[[[0,3,2,1],[0,0,-1]],[[4,5,6,7],[0,0,1]],[[0,4,7,3],[-1,0,0]],[[1,2,6,5],[1,0,0]],[[3,7,6,2],[0,1,0]],[[0,1,5,4],[0,-1,0]]].forEach(([ix,n])=>quad(...ix.map(i=>p[i]),n,col))}\n    function cyl(x,y,z,r,length,col){const n=28;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2;const ya=Math.cos(a)*r,za=Math.sin(a)*r,yb=Math.cos(b)*r,zb=Math.sin(b)*r;quad([x-length/2,y+ya,z+za],[x+length/2,y+ya,z+za],[x+length/2,y+yb,z+zb],[x-length/2,y+yb,z+zb],[0,Math.cos((a+b)/2),Math.sin((a+b)/2)],col);tri([x+length/2,y,z],[x+length/2,y+yb,z+zb],[x+length/2,y+ya,z+za],[1,0,0],col);tri([x-length/2,y,z],[x-length/2,y+ya,z+za],[x-length/2,y+yb,z+zb],[-1,0,0],col)}}\n    function disk(y,r,col){for(let i=0;i<72;i++){const a=i/72*Math.PI*2,b=(i+1)/72*Math.PI*2;tri([0,y,0],[Math.cos(a)*r,y,Math.sin(a)*r],[Math.cos(b)*r,y,Math.sin(b)*r],[0,1,0],col)}}\n    const blue=[.27,.51,.59],red=[.78,.34,.22],tire=[.16,.21,.20],rim=[.88,.79,.61],glass=[.35,.58,.61];disk(.005,2.4,[.86,.89,.83]);disk(.009,1.28,[.77,.82,.74]);box(0,.53,0,1.05,.34,1.9,red);box(0,.43,0,.9,.2,1.7,[.34,.43,.37]);box(0,.92,-.16,.83,.51,.87,red);box(0,1.2,-.16,.91,.09,.95,blue);box(0,.98,.284,.70,.3,.018,glass);box(0,.98,-.604,.70,.3,.018,glass);box(.423,.98,-.17,.017,.29,.67,glass);box(-.423,.98,-.17,.017,.29,.67,glass);box(0,.72,.72,.86,.045,.45,blue);box(0,.47,.98,1.0,.12,.08,rim);box(0,.48,-.98,1.0,.12,.08,rim);box(-.34,.61,.962,.17,.12,.04,[1,.87,.47]);box(.34,.61,.962,.17,.12,.04,[1,.87,.47]);\n    const radius=VARIANT?.31:.255,wy=radius+.02;[-.59,.59].forEach(x=>[-.65,.65].forEach(z=>{cyl(x,wy,z,radius,.21,tire);cyl(x+Math.sign(x)*.115,wy,z,radius*.51,.025,rim);cyl(x+Math.sign(x)*.135,wy,z,radius*.18,.026,blue)}));if(VARIANT){box(-.37,.86,-.87,.06,.34,.06,tire);box(.37,.86,-.87,.06,.34,.06,tire);box(0,1.04,-.87,1.30,.075,.29,blue)}\n    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);['aPos','aNor','aCol'].forEach((name,i)=>{const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,36,i*12)});const um=gl.getUniformLocation(program,'uMatrix');gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.933,.941,.914,1);\n    function mul(a,b){const out=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)out[c*4+r]+=a[k*4+r]*b[c*4+k];return out}function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}\n    function look(eye,target){const z=norm(eye.map((x,i)=>x-target[i])),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}function perspective(aspect){const f=1/Math.tan(.60/2),n=.1,far=40;return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,(2*far*n)/(n-far),0])}\n    let az=.68,el=.43,distance=5.4,spin=false,drag=false,px=0,py=0,frame=0,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)');function draw(t){frame=0;if(spin&&!document.hidden){if(last)az+=(t-last)*.00028;last=t}else last=0;const ratio=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const eye=[distance*Math.sin(az)*Math.cos(el),distance*Math.sin(el)+.45,distance*Math.cos(az)*Math.cos(el)];gl.uniformMatrix4fv(um,false,mul(perspective(w/h),look(eye,[0,.52,0])));gl.drawArrays(gl.TRIANGLES,0,data.length/9);if(spin&&!document.hidden)requestDraw()}function requestDraw(){if(!frame)frame=requestAnimationFrame(draw)}function stopSpin(){spin=false;last=0;document.getElementById('spin').textContent='Girar';document.getElementById('spin').setAttribute('aria-pressed','false')}\n    canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);stopSpin()});canvas.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-px)*.01;el=Math.max(.1,Math.min(1.35,el+(e.clientY-py)*.007));px=e.clientX;py=e.clientY;requestDraw()});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(3.1,Math.min(9,distance+Math.sign(e.deltaY)*.28));requestDraw()},{passive:false});\n    document.getElementById('left').onclick=()=>{az-=.3;requestDraw()};document.getElementById('right').onclick=()=>{az+=.3;requestDraw()};document.getElementById('zoomin').onclick=()=>{distance=Math.max(3.1,distance-.4);requestDraw()};document.getElementById('zoomout').onclick=()=>{distance=Math.min(9,distance+.4);requestDraw()};document.getElementById('spin').onclick=()=>{spin=!spin;last=0;document.getElementById('spin').textContent=spin?'Pausar':'Girar';document.getElementById('spin').setAttribute('aria-pressed',String(spin));requestDraw()};document.getElementById('reset').onclick=()=>{az=.68;el=.43;distance=5.4;stopSpin();requestDraw()};canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')az-=.2;if(e.key==='ArrowRight')az+=.2;if(e.key==='ArrowUp')el=Math.min(1.35,el+.1);if(e.key==='ArrowDown')el=Math.max(.1,el-.1);if(e.key==='+')distance=Math.max(3.1,distance-.4);if(e.key==='-')distance=Math.min(9,distance+.4);requestDraw()});new ResizeObserver(requestDraw).observe(canvas);document.addEventListener('visibilitychange',()=>{last=0;requestDraw()});reduce.addEventListener('change',()=>{if(reduce.matches)stopSpin();requestDraw()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stopSpin();if(frame)cancelAnimationFrame(frame);frame=0;fail()});requestDraw();\n    }catch(error){fail()}})();</script></body></html>",
+              "caption": "Prévia 3D real · arraste para girar",
+              "width": 960,
+              "height": 600
+            },
+            "review": "pending",
+            "feedback": "",
+            "assessments": {}
+          },
+          "options": [
+            {
+              "id": "op_3d_a",
+              "title": "Rodas maiores e aerofólio",
+              "version": "v1 · exemplo",
+              "source": "Demonstração criada para este modelo. Não representa um projeto existente.",
+              "summary": "Altera o diâmetro das rodas e acrescenta um aerofólio ao mesmo veículo geométrico.",
+              "changes": [
+                "Rodas com diâmetro maior.",
+                "Aerofólio na parte traseira."
+              ],
+              "preserved": [
+                "Carroceria, cores e iluminação.",
+                "Câmera inicial e controles de visualização."
+              ],
+              "rationale": "Mostrar como duas alterações de volume podem ser analisadas mantendo o restante do objeto como base.",
+              "benefits": [
+                "Mudanças localizadas facilitam identificar a diferença."
+              ],
+              "tradeoffs": [
+                "Não demonstra física, colisão nem comportamento no jogo.",
+                "As câmeras podem ser movidas independentemente; use Reiniciar para voltar ao enquadramento inicial."
+              ],
+              "evidence": "Prévia geométrica em WebGL, sem recursos externos. A interação serve apenas para inspeção visual; não comprova integração em jogo.",
+              "recommended": false,
+              "media": {
+                "type": "html",
+                "content": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#eef0e9;color:#29413b;font-family:'Segoe UI',Arial,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.caption{position:absolute;top:24px;left:28px;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#617169;font-weight:600}.caption h1{font-size:23px;letter-spacing:-.5px;margin:6px 0}.caption p{font-size:12px;color:#65736b;margin:0;max-width:480px}.legend{position:absolute;top:24px;right:25px;border:1px solid #d1d9ce;border-radius:30px;padding:6px 10px;font-size:11px;background:#f8faf4;color:#526653}.bottom{position:absolute;left:0;right:0;bottom:20px;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}.controls{display:flex;gap:6px;padding:6px;background:#ffffffd9;border:1px solid #d4dbd0;border-radius:12px;pointer-events:auto}.controls button{font:600 12px 'Segoe UI',Arial,sans-serif;border:0;background:transparent;border-radius:7px;min-width:42px;min-height:38px;padding:8px 12px;color:#2a4c40;cursor:pointer}.controls button:hover{background:#e4ece0}.controls button:active{background:#d3e1cf}.controls button:focus-visible{outline:3px solid #a57636;outline-offset:2px}.hint{font-size:11px;color:#5b6b61;background:#eef0e9ba;padding:3px 8px;border-radius:20px;pointer-events:none}.fallback{position:absolute;inset:0;padding:35px;display:grid;place-content:center;text-align:center;background:#eef0e9}.fallback[hidden]{display:none}.fallback h2{font-size:22px;margin:10px}.fallback p{max-width:420px;font-size:14px;line-height:1.6} @media(max-width:500px){.caption{left:16px;top:16px}.caption h1{font-size:20px}.caption p{max-width:270px;font-size:10px}.legend{display:none}.controls{gap:0}.controls button{min-width:34px;padding:8px}.hint{font-size:10px}.bottom{bottom:12px}}</style></head><body><canvas id=\"scene\" aria-label=\"Prévia 3D interativa de um veículo geométrico de demonstração\" tabindex=\"0\"></canvas><div class=\"caption\"><span class=\"eyebrow\">Estudo de volume · 3D interativo</span><h1>Pequeno veículo, novas proporções.</h1><p>Exemplo geométrico · não é modelo do projeto</p></div><span class=\"legend\">Mesma câmera e iluminação</span><div class=\"bottom\"><div class=\"controls\" role=\"group\" aria-label=\"Controles de câmera 3D\"><button id=\"left\" aria-label=\"Girar para a esquerda\">↶</button><button id=\"right\" aria-label=\"Girar para a direita\">↷</button><button id=\"zoomin\" aria-label=\"Aproximar câmera\">+</button><button id=\"zoomout\" aria-label=\"Afastar câmera\">−</button><button id=\"spin\" aria-pressed=\"false\">Girar</button><button id=\"reset\">Reiniciar</button></div><span class=\"hint\">Arraste para girar · use os botões para aproximar · setas no teclado</span></div><div class=\"fallback\" id=\"fallback\" hidden><h2>Prévia 3D indisponível</h2><p>Este navegador não conseguiu iniciar o WebGL, o recurso que desenha objetos em 3D. Abra este arquivo em outro navegador com aceleração gráfica disponível.</p></div><script>\n    (()=>{'use strict';const canvas=document.getElementById('scene');function fail(){document.getElementById('fallback').hidden=false;canvas.tabIndex=-1;document.querySelectorAll('.controls button').forEach(b=>b.disabled=true)}try{const VARIANT=1;const gl=canvas.getContext('webgl',{antialias:true,alpha:false});if(!gl){fail();return}\n    const vs='attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;uniform mat4 uMatrix;varying mediump vec3 vColor;void main(){vec3 light=normalize(vec3(-.5,1.2,1.1));float shade=.40+.60*max(dot(normalize(aNor),light),0.0);vColor=aCol*shade;gl_Position=uMatrix*vec4(aPos,1.0);}';\n    const fs='precision mediump float;varying mediump vec3 vColor;void main(){gl_FragColor=vec4(vColor,1.0);}';\n    function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}\n    const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);\n    const data=[];function vertex(p,n,c){data.push(...p,...n,...c)}function tri(a,b,c,n,col){vertex(a,n,col);vertex(b,n,col);vertex(c,n,col)}function quad(a,b,c,d,n,col){tri(a,b,c,n,col);tri(a,c,d,n,col)}\n    function box(x,y,z,w,h,d,col){const X=w/2,Y=h/2,Z=d/2;const p=[[x-X,y-Y,z-Z],[x+X,y-Y,z-Z],[x+X,y+Y,z-Z],[x-X,y+Y,z-Z],[x-X,y-Y,z+Z],[x+X,y-Y,z+Z],[x+X,y+Y,z+Z],[x-X,y+Y,z+Z]];[[[0,3,2,1],[0,0,-1]],[[4,5,6,7],[0,0,1]],[[0,4,7,3],[-1,0,0]],[[1,2,6,5],[1,0,0]],[[3,7,6,2],[0,1,0]],[[0,1,5,4],[0,-1,0]]].forEach(([ix,n])=>quad(...ix.map(i=>p[i]),n,col))}\n    function cyl(x,y,z,r,length,col){const n=28;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2;const ya=Math.cos(a)*r,za=Math.sin(a)*r,yb=Math.cos(b)*r,zb=Math.sin(b)*r;quad([x-length/2,y+ya,z+za],[x+length/2,y+ya,z+za],[x+length/2,y+yb,z+zb],[x-length/2,y+yb,z+zb],[0,Math.cos((a+b)/2),Math.sin((a+b)/2)],col);tri([x+length/2,y,z],[x+length/2,y+yb,z+zb],[x+length/2,y+ya,z+za],[1,0,0],col);tri([x-length/2,y,z],[x-length/2,y+ya,z+za],[x-length/2,y+yb,z+zb],[-1,0,0],col)}}\n    function disk(y,r,col){for(let i=0;i<72;i++){const a=i/72*Math.PI*2,b=(i+1)/72*Math.PI*2;tri([0,y,0],[Math.cos(a)*r,y,Math.sin(a)*r],[Math.cos(b)*r,y,Math.sin(b)*r],[0,1,0],col)}}\n    const blue=[.27,.51,.59],red=[.78,.34,.22],tire=[.16,.21,.20],rim=[.88,.79,.61],glass=[.35,.58,.61];disk(.005,2.4,[.86,.89,.83]);disk(.009,1.28,[.77,.82,.74]);box(0,.53,0,1.05,.34,1.9,red);box(0,.43,0,.9,.2,1.7,[.34,.43,.37]);box(0,.92,-.16,.83,.51,.87,red);box(0,1.2,-.16,.91,.09,.95,blue);box(0,.98,.284,.70,.3,.018,glass);box(0,.98,-.604,.70,.3,.018,glass);box(.423,.98,-.17,.017,.29,.67,glass);box(-.423,.98,-.17,.017,.29,.67,glass);box(0,.72,.72,.86,.045,.45,blue);box(0,.47,.98,1.0,.12,.08,rim);box(0,.48,-.98,1.0,.12,.08,rim);box(-.34,.61,.962,.17,.12,.04,[1,.87,.47]);box(.34,.61,.962,.17,.12,.04,[1,.87,.47]);\n    const radius=VARIANT?.31:.255,wy=radius+.02;[-.59,.59].forEach(x=>[-.65,.65].forEach(z=>{cyl(x,wy,z,radius,.21,tire);cyl(x+Math.sign(x)*.115,wy,z,radius*.51,.025,rim);cyl(x+Math.sign(x)*.135,wy,z,radius*.18,.026,blue)}));if(VARIANT){box(-.37,.86,-.87,.06,.34,.06,tire);box(.37,.86,-.87,.06,.34,.06,tire);box(0,1.04,-.87,1.30,.075,.29,blue)}\n    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);['aPos','aNor','aCol'].forEach((name,i)=>{const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,36,i*12)});const um=gl.getUniformLocation(program,'uMatrix');gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.933,.941,.914,1);\n    function mul(a,b){const out=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)out[c*4+r]+=a[k*4+r]*b[c*4+k];return out}function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}function dot(a,b){return a.reduce((s,x,i)=>s+x*b[i],0)}\n    function look(eye,target){const z=norm(eye.map((x,i)=>x-target[i])),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}function perspective(aspect){const f=1/Math.tan(.60/2),n=.1,far=40;return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,(2*far*n)/(n-far),0])}\n    let az=.68,el=.43,distance=5.4,spin=false,drag=false,px=0,py=0,frame=0,last=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)');function draw(t){frame=0;if(spin&&!document.hidden){if(last)az+=(t-last)*.00028;last=t}else last=0;const ratio=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const eye=[distance*Math.sin(az)*Math.cos(el),distance*Math.sin(el)+.45,distance*Math.cos(az)*Math.cos(el)];gl.uniformMatrix4fv(um,false,mul(perspective(w/h),look(eye,[0,.52,0])));gl.drawArrays(gl.TRIANGLES,0,data.length/9);if(spin&&!document.hidden)requestDraw()}function requestDraw(){if(!frame)frame=requestAnimationFrame(draw)}function stopSpin(){spin=false;last=0;document.getElementById('spin').textContent='Girar';document.getElementById('spin').setAttribute('aria-pressed','false')}\n    canvas.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId);stopSpin()});canvas.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-px)*.01;el=Math.max(.1,Math.min(1.35,el+(e.clientY-py)*.007));px=e.clientX;py=e.clientY;requestDraw()});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('wheel',e=>{e.preventDefault();distance=Math.max(3.1,Math.min(9,distance+Math.sign(e.deltaY)*.28));requestDraw()},{passive:false});\n    document.getElementById('left').onclick=()=>{az-=.3;requestDraw()};document.getElementById('right').onclick=()=>{az+=.3;requestDraw()};document.getElementById('zoomin').onclick=()=>{distance=Math.max(3.1,distance-.4);requestDraw()};document.getElementById('zoomout').onclick=()=>{distance=Math.min(9,distance+.4);requestDraw()};document.getElementById('spin').onclick=()=>{spin=!spin;last=0;document.getElementById('spin').textContent=spin?'Pausar':'Girar';document.getElementById('spin').setAttribute('aria-pressed',String(spin));requestDraw()};document.getElementById('reset').onclick=()=>{az=.68;el=.43;distance=5.4;stopSpin();requestDraw()};canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')az-=.2;if(e.key==='ArrowRight')az+=.2;if(e.key==='ArrowUp')el=Math.min(1.35,el+.1);if(e.key==='ArrowDown')el=Math.max(.1,el-.1);if(e.key==='+')distance=Math.max(3.1,distance-.4);if(e.key==='-')distance=Math.min(9,distance+.4);requestDraw()});new ResizeObserver(requestDraw).observe(canvas);document.addEventListener('visibilitychange',()=>{last=0;requestDraw()});reduce.addEventListener('change',()=>{if(reduce.matches)stopSpin();requestDraw()});canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stopSpin();if(frame)cancelAnimationFrame(frame);frame=0;fail()});requestDraw();\n    }catch(error){fail()}})();</script></body></html>",
+                "caption": "Prévia 3D real · arraste para girar",
+                "width": 960,
+                "height": 600
+              },
+              "review": "pending",
+              "feedback": "",
+              "assessments": {}
+            }
+          ],
+          "decision": {
+            "mode": "pending",
+            "optionIds": [],
+            "includeReference": false,
+            "combination": "",
+            "notes": "",
+            "reviewedRevision": null,
+            "at": null
+          },
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "navTitle": "Proporções em 3D",
+          "preferredMode": "experiment"
+        }
+      ]
+    }
+  ]
+}

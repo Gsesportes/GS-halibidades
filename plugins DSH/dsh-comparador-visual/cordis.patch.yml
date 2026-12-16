@@ -1,0 +1,3 @@
+- insert:
+    - id: genesis-comparador-visual
+      name: '@genesis/dsh-comparador-visual'

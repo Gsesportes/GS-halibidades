@@ -1,0 +1,112 @@
+import { dirname, isAbsolute } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+
+// Adapter pinned to the JSONL backend of DSH 0.2.2-rc.5. The public
+// SessionStore.flush boolean means "at least one listener", not "a writer".
+// A read handle alone can see append bytes before sync: the JSONL writer's
+// cursor only advances AFTER persistBatch/fsync. Read no further than that
+// exact writer's committed prefix. No projection/cache is a storage witness.
+function jsonlBackend(ctx) {
+  const backend=ctx.get('sessionPersistence');
+  return backend?.name==='session-persistence-jsonl' && typeof backend.identity==='symbol'
+    && typeof backend.tracker?.writers?.get==='function'
+    && typeof backend.requireStoredLog==='function' && typeof backend.stat==='function'
+    && typeof backend.acquireLease==='function' ? backend : undefined;
+}
+
+function isWriter(writer,id) {
+  const cursor=writer?.state?.cursor;
+  return writer?.access==='write' && writer.id===id && writer.header?.id===id
+    && writer.closing===undefined && Number.isSafeInteger(cursor) && cursor>=0;
+}
+// JSONL canonicalizes an omitted delegation depth to 0 on cold reads.
+const comparableHeader=header=>({...header,delegationDepth:header.delegationDepth??0});
+const sameSession=(session,header,firstOwn)=>session.inheritedEventCount===firstOwn
+  && isDeepStrictEqual(comparableHeader(session.header),comparableHeader(header));
+
+/** Native storage proof. Only explicit sends may request a write checkpoint. */
+export function createReceiptDurability(ctx,projection) {
+  const reading=new Map();
+  const current=backend=>jsonlBackend(ctx)?.identity===backend.identity;
+
+  async function fold(backend,id,signal,boundary) {
+    // The backend's validated read path also exposes recoveredTail. Its public
+    // handle can return records salvaged from an incomplete Zstd frame; those
+    // are not durably committed until the native writer repairs the tail.
+    const {meta:header,inheritedEventCount:firstOwn,events,recoveredTail}=await backend.requireStoredLog(id,signal);
+    if (header?.id!==id || !Array.isArray(events) || !Array.isArray(recoveredTail) || !current(backend)) return;
+    const end=Math.min(boundary??events.length,events.length-recoveredTail.length);
+    if (!Number.isSafeInteger(firstOwn) || firstOwn<0 || firstOwn>end) return;
+    let state=projection.init(header,firstOwn);
+    for (let i=firstOwn;i<end;i++) {
+      const event=events[i];
+      if (event.type==='command/run' || event.type==='command/done') state=projection.apply(state,event);
+    }
+    return {header,firstOwn,state};
+  }
+
+  async function readPrefix(backend,id,signal) {
+    const writer=backend.tracker.writers.get(id);
+    if (writer!==undefined) {
+      // A null claim is opening a writer and cannot vouch for any prefix yet.
+      if (!isWriter(writer,id) || writer.state.materialized!==true) return;
+      return fold(backend,id,signal,writer.state.cursor);
+    }
+
+    // Cold conversations have no local writer. Hold the backend's per-session
+    // kernel lease while reading so a writer in another process cannot make
+    // an in-flight append look committed. Do not open a write handle, migrate
+    // the format, repair tails, append events, or dispatch a flush here.
+    const meta=await backend.stat(id,{signal});
+    const path=meta?.location?.path;
+    if (meta?.header?.id!==id || meta.location?.kind!=='jsonl' || typeof path!=='string' || !isAbsolute(path)) return;
+    signal?.throwIfAborted();
+    const lease=await backend.acquireLease(id,undefined,dirname(path));
+    try {
+      if (backend.tracker.writers.get(id)!==undefined) return;
+      const locked=await backend.stat(id,{signal});
+      if (locked?.location?.path!==path || locked.header?.id!==id || !current(backend)) return;
+      return await fold(backend,id,signal);
+    } finally { await lease.release(); }
+  }
+
+  async function readShared(backend,id,signal) {
+    const inFlight=reading.get(id);
+    if (inFlight?.identity===backend.identity && inFlight.signal===signal) return inFlight.promise;
+    const promise=readPrefix(backend,id,signal).catch(()=>undefined);
+    const entry={identity:backend.identity,signal,promise}; reading.set(id,entry);
+    try { return await promise; }
+    finally { if (reading.get(id)===entry) reading.delete(id); }
+  }
+
+  return {
+    canCommit(session) {
+      const writer=jsonlBackend(ctx)?.tracker.writers.get(session.id);
+      return isWriter(writer,session.id) && sameSession(session,writer.header,writer.inheritedEventCount);
+    },
+    async verify(session,receipt,{commit=false,signal}={}) {
+      const backend=jsonlBackend(ctx);
+      if (!backend || receipt.sessionId!==session.id) return false;
+      let result;
+      if (commit) {
+        const writer=backend.tracker.writers.get(session.id);
+        if (!isWriter(writer,session.id) || !sameSession(session,writer.header,writer.inheritedEventCount)
+          || !await ctx.sessions.flush(session) || !current(backend)
+          || writer!==backend.tracker.writers.get(session.id)) return false;
+        result=await readPrefix(backend,session.id,signal);
+      } else result=await readShared(backend,session.id,signal);
+      if (!result || !current(backend) || !sameSession(session,result.header,result.firstOwn)) return false;
+      const {state}=result;
+      const first=Object.hasOwn(state.conflicts,receipt.reviewId)?state.conflicts[receipt.reviewId]:undefined;
+      if (first!==undefined && receipt.round>=first) return false;
+      const key=Object.hasOwn(state.byRequest,receipt.requestId)?state.byRequest[receipt.requestId]:undefined;
+      return key!==undefined && isDeepStrictEqual(state.receipts[key],receipt);
+    },
+    async read(id,{signal}={}) {
+      const backend=jsonlBackend(ctx);
+      if (!backend) return undefined;
+      const result=await readShared(backend,id,signal);
+      return current(backend)?result?.state:undefined;
+    },
+  };
+}

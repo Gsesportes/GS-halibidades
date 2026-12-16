@@ -25,9 +25,9 @@ artificial e plugins selecionados para o DeepSeek Harness (DSH).
 | Plugin | Versão | Estado | Para que serve |
 | --- | --- | --- | --- |
 | [Foco de leitura](plugins%20DSH/dsh-bionic-reading/) | `0.2.0-alpha.1` | Candidata experimental | Adiciona pontos visuais de fixação às respostas concluídas do agente, com intensidades configuráveis. |
+| [Comparador GS](plugins%20DSH/dsh-comparador-visual/) | `2.0.0-alpha.6` | Candidata experimental | Compara botões, telas, imagens e HTML na barra direita. Permite revisar e registrar decisões no chat. |
 
-O plugin inclui código-fonte, testes automatizados, revisões técnicas, instruções para gerar o pacote `.tgz` e um manifesto de integridade próprio. Ele ainda exige validação no ambiente real
-do DSH antes de uso como versão estável.
+Os plugins incluem código-fonte, testes, instruções de empacotamento e manifestos de integridade. São versões experimentais; consulte os requisitos e limites de cada um antes de instalar.
 
 ## Como usar
 
@@ -43,7 +43,7 @@ original.
 
 Uma licença pública geral de reutilização e redistribuição ainda não foi
 definida para toda a coleção. Cada plugin ou skill pode ter uma licença própria;
-preserve os avisos existentes. O plugin Foco de leitura usa licença MIT.
+preserve os avisos existentes. Os plugins Foco de leitura e Comparador GS usam a licença MIT.
 
 ## Integridade
 
