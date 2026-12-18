@@ -21,7 +21,13 @@ try{
   const opening=await read();assert(opening.width>=44&&opening.height>=56);await writeFile(join(out,'setas-laterais.png'),await p.screenshot());
   await p.locator('#evidence summary').click();await scrollTo(345);const mid=await read();console.log('Centro da prévia',mid);assert(!mid.topVisible);const c=await clickStay(next,'C');await writeFile(join(out,'setas-rolagem.png'),await p.screenshot());const d=await clickStay(next,'D');assert(await next.isDisabled());assert(await btn('next','#choices').isDisabled());await clickStay(prev,'C');assert.equal(await p.locator('.original-tile img').getAttribute('src'),ref);
   await scrollTo(715);const deep=await clickStay(prev,'B');console.log('Durante a leitura',deep);assert(await p.locator('#evidence').evaluate(el=>el.open));results.push({opening,mid,c,d,deep});
-  await scrollTo(0);await p.locator('[data-action=focus]').click();await wait(270);assert((await read()).inside);await p.locator('.active-tile [data-action=expand]').click();assert(!await next.isVisible());await p.keyboard.press('Escape');await wait(130);assert(await next.isVisible());await p.locator('[data-action=focus]').click();await p.locator('#mark-switch').click();assert(!await next.isVisible());await p.locator('#mark-switch').click();await wait(130);
+  await scrollTo(0);await p.locator('[data-action=focus]').click();await wait(270);assert((await read()).inside);
+  await p.locator('.active-tile [data-action=expand]').click();await next.waitFor({state:'hidden'});assert(!await next.isVisible());
+  await p.keyboard.press('Escape');await next.waitFor({state:'visible'});assert(await next.isVisible());
+  await p.locator('[data-action=focus]').click();await p.locator('#mark-switch').click();
+  // A posição/visibilidade das setas é atualizada no próximo quadro de animação.
+  await next.waitFor({state:'hidden'});assert(!await next.isVisible());
+  await p.locator('#mark-switch').click();await next.waitFor({state:'visible'});
   await p.setViewportSize({width:390,height:844});await scrollTo(625);const mobile=await clickStay(next,'C');assert(!mobile.topVisible);console.log('Celular',mobile);await writeFile(join(out,'setas-celular.png'),await p.screenshot());const mobileBack=await clickStay(prev,'B');results.push({mobile,mobileBack});
   await p.setViewportSize({width:1366,height:768});await scrollTo(0);for(const id of ['subtema_composicao','botao','subtema_tela']){
     await p.locator(`[data-action=go-item][data-id=${id}]`).click();await wait(160);await scrollTo(100);const res=await clickStay(next,'B');results.push({id,res});await clickStay(prev,'A');

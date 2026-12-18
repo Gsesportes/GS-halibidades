@@ -7,28 +7,41 @@ function CompareGlyph({size=22}){
     h('rect',{x:13,y:5,width:5,height:14,rx:1.3,fill:'white'}));
 }
 const fill='width:100%;height:100%;min-width:0;min-height:0;border:0;display:block;box-sizing:border-box';
-function mountWorkspace(container,sessionId){
+function mountWorkspace(container,sessionId,{hidden=false}={}){
   const store=draftStore('gs-dsh:workspace:1:'+JSON.stringify(sessionId));
   const frame=node('iframe','',fill);frame.title='Comparador GS · projeto local';
   frame.setAttribute('sandbox','allow-scripts allow-downloads allow-forms');frame.referrerPolicy='no-referrer';
+  let concealed=!!hidden,disposed=false;
+  const publishVisibility=()=>{if(!disposed)frame.contentWindow?.postMessage({gs:'workspace-visibility',visible:!concealed},'*')};
+  frame.addEventListener('load',publishVisibility);
   async function receive(event){
     if(!frame.contentWindow||event.source!==frame.contentWindow||event.origin!=='null')return;
-    const m=event.data,port=event.ports[0];if(!port||m?.gs!=='local-project-v1')return;
+    const m=event.data;
+    if(m?.gs==='workspace-ready'){publishVisibility();return}
+    const port=event.ports[0];if(!port||m?.gs!=='local-project-v1')return;
     try{
       if(m.suffix!==''&&m.suffix!==':anterior')throw Error();
       if(m.op==='read')port.postMessage({ok:true,value:await store.read(m.suffix)});
       else if(m.op==='write'&&m.doc?.documentId===starter.documentId&&m.doc.schemaVersion===1&&Array.isArray(m.doc.themes)){
         await store.write(m.doc,m.suffix);port.postMessage({ok:true});
+      }else if(m.op==='advance'&&m.suffix===''&&m.doc?.documentId===starter.documentId&&m.doc.schemaVersion===1&&Array.isArray(m.doc.themes)&&m.previous?.documentId===starter.documentId&&m.previous.schemaVersion===1&&Array.isArray(m.previous.themes)){
+        await store.advance(m.doc,m.previous);port.postMessage({ok:true});
       }else throw Error();
-    }catch{port.postMessage({ok:false})}finally{port.close()}
+    }catch(e){port.postMessage({ok:false,reason:e?.message||'Não foi possível acessar o rascunho local.'})}finally{port.close()}
   }
   window.addEventListener('message',receive);
   frame.srcdoc=panelSource(starter,'gs-sidebar');container.append(frame);
-  return ()=>{window.removeEventListener('message',receive);frame.remove()};
+  const dispose=()=>{disposed=true;window.removeEventListener('message',receive);frame.removeEventListener('load',publishVisibility);frame.remove()};
+  dispose.setHidden=value=>{concealed=!!value;publishVisibility()};
+  return dispose;
 }
 function LocalWorkspace({sessionId,hidden}){
-  const ref=React.useRef(null);
-  React.useEffect(()=>mountWorkspace(ref.current,sessionId),[sessionId]);
+  const ref=React.useRef(null),workspace=React.useRef(null);
+  React.useEffect(()=>{
+    const mounted=mountWorkspace(ref.current,sessionId,{hidden});workspace.current=mounted;
+    return ()=>{workspace.current=null;mounted()};
+  },[sessionId]);
+  React.useEffect(()=>workspace.current?.setHidden(hidden),[hidden]);
   return h('div',{ref,style:{height:'100%',width:'100%',minHeight:0,display:hidden?'none':'block'}});
 }
 function LinkedReview({sessionId,params,call,onReturn}){
@@ -36,7 +49,7 @@ function LinkedReview({sessionId,params,call,onReturn}){
   const {id,project,seq}=params;
   React.useEffect(()=>{
     const abort=new AbortController();const card={id,seq,project:{id:project}};
-    setMessage(null);openPanel({sessionId,card},call,abort.signal,{container:target.current,onReturn})
+    setMessage(null);openPanel({sessionId,card},call,abort.signal,{container:target.current,onReturn,onOpening:()=>setMessage('')})
       .then(()=>{if(!abort.signal.aborted)setMessage('')})
       .catch(e=>{if(!abort.signal.aborted)setMessage(e.message)});
     return ()=>abort.abort();
@@ -52,9 +65,13 @@ function ComparisonTab({sessionId,useTabInfo,call}){
   const onReturn=React.useCallback(()=>setReturned(navigation),[navigation]);
   const params=navigation?.params;
   const linked=navigation!==returned&&validKey(params?.project)&&wireId(params?.id)&&Number.isSafeInteger(params?.seq);
+  const [localSession,setLocalSession]=React.useState(null);
+  React.useEffect(()=>{if(!linked&&wireId(sessionId))setLocalSession(sessionId)},[linked,sessionId]);
   if(!wireId(sessionId))return h('p',null,'Abra uma conversa para iniciar uma comparação.');
   return h('div',{'data-gs-sidebar':'true',style:{width:'100%',height:'100%',minWidth:0,minHeight:0,overflow:'hidden'}},
-    h(LocalWorkspace,{key:sessionId,sessionId,hidden:linked}),
+    // Do not boot an invisible second comparator while opening a chat review.
+    // Keep controls/drafts when switching back, but suspend executable previews while hidden.
+    !linked||localSession===sessionId?h(LocalWorkspace,{key:sessionId,sessionId,hidden:linked}):null,
     linked?h(LinkedReview,{key:JSON.stringify([sessionId,params.id,params.seq]),sessionId,params,call,onReturn}):null);
 }
 function registerSidebar(scope,call){

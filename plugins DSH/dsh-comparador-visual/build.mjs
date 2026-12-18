@@ -3,9 +3,11 @@ import {join} from 'node:path';import assert from 'node:assert/strict';import {S
 const base=import.meta.dirname;
 const read=name=>readFile(join(base,name),'utf8').replaceAll('\r','');
 const safe=d=>JSON.stringify(d,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+const updates=read('updates.js').replace(/^export /gm,'');
 const src=['core','parts','drafts','side-storage','state','board','view','rounds','review','app'].map(f=>read(f+'.js')).join('\n');
-new Script(`(()=>{'use strict';\n${src}\n})();`);
-assert(!src.toLowerCase().includes('</script>'));
+const appSrc=updates+'\n'+src;
+new Script(`(()=>{'use strict';\n${appSrc}\n})();`);
+assert(!appSrc.toLowerCase().includes('</script>'));
 const activityCSS=read('activity.css');
 const css=read('base.css')+read('v2.css')+activityCSS;
 const page=`<!doctype html>
@@ -17,7 +19,7 @@ const page=`<!doctype html>
 __GS_DATA__
 </script>
 <!-- COMPARADOR:DADOS:FIM -->
-<script>(()=>{'use strict';\n${src}\n})();</script></body></html>`;
+<script>(()=>{'use strict';\n${appSrc}\n})();</script></body></html>`;
 const examples=JSON.parse(read('examples.json'));
 const {buttonDoc}=new Function(read('parts.js')+';return {buttonDoc}')();
 const vp={width:280,height:200};
@@ -33,6 +35,6 @@ if(process.argv.includes('--portable'))put(join(base,'Comparador-GS-portatil.htm
 console.log('Comparador GS: '+Buffer.byteLength(generated)+' bytes · '+examples.themes.length+' temas.');
 if(!process.argv.includes('--portable')){
   const start={...examples,documentId:'gs4-sidebar-local',title:'Meu comparador',updatedAt:'2000-01-01T00:00:00.000Z',themes:[examples.themes[1],examples.themes[0],...examples.themes.slice(2)]};
-  const client=`window.__ModuleLoader__.load({id:'@genesis/dsh-comparador-visual',factory(require){\n'use strict';\nconst React=require('react');\nconst panelCSS=${JSON.stringify(activityCSS+read('confirmation.css'))};\nconst template=${JSON.stringify(page)};\n${read('drafts.js')}\n${read('contract.js').replace(/^export /gm,'')}\nconst starter=${safe(start)};\n${read('confirmation.js')}\n${read('sidebar.js')}\n${read('client-entry.js')}\nreturn client;\n}});\n`;
+  const client=`window.__ModuleLoader__.load({id:'@genesis/dsh-comparador-visual',factory(require){\n'use strict';\nconst React=require('react');\nconst panelCSS=${JSON.stringify(activityCSS+read('confirmation.css'))};\nconst template=${JSON.stringify(page)};\n${read('drafts.js')}\n${read('contract.js').replace(/^export /gm,'')}\n${updates}\nconst starter=${safe(start)};\n${read('confirmation.js')}\n${read('sidebar.js')}\n${read('client-entry.js')}\nreturn client;\n}});\n`;
   new Script(client);put(join(base,'client.js'),client);
 }

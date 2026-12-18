@@ -1,6 +1,6 @@
 {
   "colecao": "GS-halibidades",
-  "data": "2026-12-16",
+  "data": "2026-12-18",
   "plugins_dsh_publicados": [
     {
       "nome": "dsh-bionic-reading",
@@ -15,7 +15,7 @@
     {
       "nome": "@genesis/dsh-comparador-visual",
       "nome_exibido": "Comparador GS",
-      "versao": "2.0.0-alpha.6",
+      "versao": "2.0.0-alpha.8",
       "estado": "candidata experimental",
       "pasta": "plugins DSH/dsh-comparador-visual",
       "manifesto": "plugins DSH/dsh-comparador-visual/MANIFESTO.json",
