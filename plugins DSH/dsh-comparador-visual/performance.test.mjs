@@ -80,12 +80,32 @@ function sideHarness(){
   return {render(navigation,sessionId='session'){cursor=0;const v=c.render({sessionId,useTabInfo:()=>({tab:{navigation}}),call:()=>{}});return {v,local:v.children.filter(x=>x?.tag===c.Local),linked:v.children.filter(x=>x?.tag===c.Linked)}},flush(){while(effects.length)effects.shift()()}};
 }
 
-test('Aba linked inicial não monta um segundo comparador invisível; área local visitada fica preservada',()=>{
+test('Aba linked inicial não monta segundo comparador; área local visitada conserva controles para suspensão das prévias',()=>{
   const h=sideHarness(),linked={params:{project:'project',id:'card',seq:3}};
   let x=h.render(linked);assert.equal(x.local.length,0);assert.equal(x.linked.length,1);h.flush();
   x=h.render(null);assert.equal(x.local.length,1);assert.equal(x.local[0].props.hidden,false);h.flush();
   x=h.render(linked);assert.equal(x.local.length,1);assert.equal(x.local[0].props.hidden,true);h.flush();
   x=h.render(linked,'another-session');assert.equal(x.local.length,0,'Não inicializar local de outra conversa enquanto oculto');
+});
+
+test('Área manual comunica visibilidade no handshake e encaminha avanço atômico pelo canal validado',async()=>{
+  const published=[],advances=[],listeners=new Map(),frameListeners=new Map();let removed=false;
+  const frame={contentWindow:{postMessage:m=>published.push(m)},setAttribute(){},addEventListener:(n,f)=>frameListeners.set(n,f),removeEventListener:n=>frameListeners.delete(n),remove(){removed=true}};
+  const store={async read(){return null},async write(){},async advance(next,previous){advances.push([next,previous])}};
+  const env={React:{},h:()=>{},node:()=>frame,draftStore:()=>store,panelSource:()=>'<html></html>',starter:{documentId:'manual'},window:{addEventListener:(n,f)=>listeners.set(n,f),removeEventListener:n=>listeners.delete(n)}};
+  runInNewContext(readFileSync(new URL('./sidebar.js',import.meta.url),'utf8')+'\nthis.mount=mountWorkspace;',env);
+  const dispose=env.mount({append(){}},'session',{hidden:true});
+  frameListeners.get('load')();assert.equal(published.at(-1).visible,false);
+  const receive=listeners.get('message');
+  await receive({source:{},origin:'null',data:{gs:'workspace-ready'},ports:[]});assert.equal(published.length,1);
+  await receive({source:frame.contentWindow,origin:'null',data:{gs:'workspace-ready'},ports:[]});assert.equal(published.length,2);assert.equal(published.at(-1).visible,false);
+  dispose.setHidden(false);assert.equal(published.at(-1).visible,true);
+  const doc={documentId:'manual',schemaVersion:1,themes:[]},previous={...doc,revision:1},replies=[];
+  await receive({source:frame.contentWindow,origin:'null',data:{gs:'local-project-v1',op:'advance',suffix:'',doc,previous},ports:[{postMessage:m=>replies.push(m),close(){}}]});
+  assert.equal(advances.length,1);assert.equal(advances[0][0],doc);assert.equal(advances[0][1],previous);assert.equal(replies[0].ok,true);
+  await receive({source:frame.contentWindow,origin:'null',data:{gs:'local-project-v1',op:'advance',suffix:'',doc,previous:{...previous,documentId:'other'}},ports:[{postMessage:m=>replies.push(m),close(){}}]});
+  assert.equal(advances.length,1);assert.equal(replies.at(-1).ok,false);
+  dispose();dispose.setHidden(true);assert.equal(removed,true);assert.equal(listeners.size,0);assert.equal(frameListeners.size,0);assert.equal(published.length,3);
 });
 
 class Element{
@@ -98,15 +118,21 @@ class Element{
   close(){this.open=false}
   focus(){}
 }
-function clientHarness({saved=null,legacy=null}={}){
-  const body=new Element('body'),head=new Element('head');let reads=0,legacyReads=0;const listeners=new Set(),writes=[],writeSuffixes=[];
+function clientHarness({saved=null,legacy=null,read=null}={}){
+  const body=new Element('body'),head=new Element('head');let reads=0,legacyReads=0;const listeners=new Set(),writes=[],writeSuffixes=[],advances=[],readSignals=[];
+  function createElement(tag){
+    const el=new Element(tag);
+    if(tag==='iframe')el.contentWindow={postMessage(m){if(m.gs==='flush')queueMicrotask(()=>{for(const receive of listeners)receive({source:el.contentWindow,data:{gs:'flushed'}})})}};
+    return el;
+  }
   const env={React:{createElement:()=>{}},PACKAGE:'test',invocation:{parameters:[]},template:'<html><head></head><body>__GS_DATA__</body></html>',fill:'',panelCSS:'',
-    document:{body,head,createElement:tag=>new Element(tag)},window:{addEventListener:(name,fn)=>listeners.add(fn),removeEventListener:(name,fn)=>listeners.delete(fn)},
-    draftStore:()=>({async read(){reads++;return saved},async write(doc,suffix=''){writes.push(doc);writeSuffixes.push(suffix)}}),findLinkedLegacy:async request=>{legacyReads++;assert.equal(request.sessionId,'session');assert.equal(request.project,'project');return legacy},confirmationView:()=>({confirm:Object.assign(new Element('section'),{hidden:true}),back:new Element('button'),submit:new Element('button')}),
+    document:{body,head,createElement},window:{addEventListener:(name,fn)=>listeners.add(fn),removeEventListener:(name,fn)=>listeners.delete(fn)},
+    draftStore:()=>({async read(suffix='',signal){reads++;readSignals.push(signal);return read?read(suffix,signal):saved},async write(doc,suffix=''){writes.push(doc);writeSuffixes.push(suffix)},async advance(doc,previous){advances.push([doc,previous]);writes.push(previous,doc);writeSuffixes.push(':anterior','')}}),findLinkedLegacy:async request=>{legacyReads++;assert.equal(request.sessionId,'session');assert.equal(request.project,'project');return legacy},confirmationView:()=>({confirm:Object.assign(new Element('section'),{hidden:true}),back:new Element('button'),submit:new Element('button')}),
     setTimeout,clearTimeout,AbortController,AbortSignal,mergeDocumentReview,validKey:()=>true,wireId:()=>true};
   runInNewContext(readFileSync(new URL('./client-entry.js',import.meta.url),'utf8')+'\nthis.open=openPanel;this.selectDraft=selectLinkedDraft;this.draftKey=linkedDraftKey;this.envelope=draftEnvelope;',env);
-  return {env,body,reads:()=>reads,legacyReads:()=>legacyReads,writes,writeSuffixes,listeners};
+  return {env,body,reads:()=>reads,legacyReads:()=>legacyReads,writes,writeSuffixes,advances,readSignals,listeners};
 }
+const nextTask=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('Estrutura da comparação aparece antes da resposta remota, sem carregar iframe em espera',async()=>{
   const f=clientHarness(),abort=new AbortController();let resolve;
@@ -117,13 +143,35 @@ test('Estrutura da comparação aparece antes da resposta remota, sem carregar i
   assert.equal(f.reads(),0);
   resolve({ok:true,round:0,doc:{id:'project',documentId:'project',title:'Teste',themes:[]}});await pending;
   assert.equal(f.body.children[0].children.filter(x=>x.tag==='iframe').length,1);assert.equal(f.reads(),1);assert.equal(f.legacyReads(),1,'Primeira abertura procura também o projeto nas chaves antigas');
-  abort.abort();assert.equal(f.body.children.length,0);assert.equal(f.listeners.size,0);
+  abort.abort();await nextTask();assert.equal(f.body.children.length,0);assert.equal(f.listeners.size,0);
 });
 
 test('Fechar durante a abertura não monta uma prévia atrasada nem perde controles',async()=>{
   const f=clientHarness();let resolve;const pending=f.env.open({sessionId:'session',card:{id:'card',seq:3,project:{id:'project'}}},()=>new Promise(r=>resolve=r),new AbortController().signal);
+  await nextTask();
   f.body.children[0].children[0].children[1].onclick();assert.equal(f.body.children.length,0);
-  resolve({ok:true,round:0,doc:{id:'project',title:'Teste'}});await pending;assert.equal(f.body.children.length,0);assert.equal(f.reads(),0);
+  resolve({ok:true,round:0,doc:{id:'project',title:'Teste'}});await pending;assert.equal(f.body.children.length,0);assert.equal(f.legacyReads(),0);assert.equal(f.writes.length,0);
+});
+
+test('Abertura inicia leitura remota e rascunho em paralelo, mas só monta depois das duas confirmações',async()=>{
+  let releaseLocal,releaseRemote,remoteSignal;
+  const f=clientHarness({read:()=>new Promise(resolve=>releaseLocal=resolve)}),abort=new AbortController();
+  const pending=f.env.open({sessionId:'session',card:{id:'card',seq:3,project:{id:'project'}}},(request,signal)=>{remoteSignal=signal;return new Promise(resolve=>releaseRemote=resolve)},abort.signal);
+  await nextTask();assert.equal(typeof releaseLocal,'function','A leitura local não deve esperar o remoto');assert.equal(typeof releaseRemote,'function');assert.equal(f.readSignals[0],remoteSignal);
+  releaseLocal(null);await nextTask();assert.equal(f.body.children[0].children.some(el=>el.tag==='iframe'),false,'O rascunho local não autoriza montar sem o Host');
+  releaseRemote({ok:true,round:0,doc:{id:'project',documentId:'project',title:'Teste',themes:[]}});await pending;
+  assert.equal(f.body.children[0].children.filter(el=>el.tag==='iframe').length,1);
+  abort.abort();await nextTask();assert.equal(f.body.children.length,0);
+});
+
+test('Fechar a abertura aborta o sinal compartilhado pelas duas leituras pendentes',async()=>{
+  const signals=[];
+  const pendingRead=signal=>{signals.push(signal);return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(Error('Leitura cancelada')),{once:true}))};
+  const f=clientHarness({read:(_,signal)=>pendingRead(signal)});
+  const pending=f.env.open({sessionId:'session',card:{id:'card',seq:3,project:{id:'project'}}},(_,signal)=>pendingRead(signal),new AbortController().signal);
+  await nextTask();assert.equal(signals.length,2);
+  f.body.children[0].children[0].children[1].onclick();await pending;
+  assert(signals.every(signal=>signal.aborted));assert.equal(f.body.children.length,0);assert.equal(f.writes.length,0);
 });
 
 function projectDoc(){
@@ -164,10 +212,11 @@ test('Primeira abertura no cartão novo recupera legado do cartão anterior e cr
   const f=clientHarness({legacy}),abort=new AbortController();
   await f.env.open({sessionId:'session',card:{id:'new-card',seq:9,project:{id:'project'}}},async()=>({ok:true,round:1,doc:next}),abort.signal);
   assert.equal(f.legacyReads(),1);assert.equal(f.writes.length,2);assert.deepEqual(f.writeSuffixes,[':anterior','']);
+  assert.equal(f.advances.length,1,'Cabeça e recuperação devem avançar numa chamada atômica');
   assert.equal(f.writes[0],legacy,'A cópia anterior completa precisa permanecer recuperável');
   const saved=f.writes[1];assert.equal(saved.cardId,'new-card');assert.equal(saved.seq,9);assert.equal(saved.format,'gs-draft/3');assert.equal(saved.hasPrevious,true);
   assert.equal(saved.doc.themes[0].items[0].decision.mode,'option');
   assert.equal(saved.doc.themes[0].items[1].options[0].feedback,'Manter este detalhe');
   assert.equal(saved.doc.themes[0].items[1].options.length,2);assert.equal(legacy.cardId,'old-card');
-  abort.abort();
+  abort.abort();await nextTask();
 });

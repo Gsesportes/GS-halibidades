@@ -4,9 +4,9 @@ function receiptData(){
     questions:allItems().map(({theme,item:i})=>{
       const d=i.decision;
       return {id:i.id,theme:theme.title,title:i.title,revision:i.revision,status:statusLabel(i),confirmed:isDecided(i),favorite:i.favoriteId||null,
-        decision:{mode:d.mode,optionIds:d.optionIds,includeReference:d.includeReference,combination:d.combination,notes:d.notes,reviewedRevision:d.reviewedRevision},
+        decision:{mode:d.mode,optionIds:d.optionIds,includeReference:d.includeReference,combination:d.combination,notes:d.notes,reviewedRevision:d.reviewedRevision,invalidated:!!d.invalidated},
         options:candidates(i).map(c=>({id:c.id,title:c.title,version:c.version,nature:nature(c),review:c.review,note:c.feedback,points:c.marks||[],criteria:Object.fromEntries(i.criteria.filter(k=>c.assessments[k]&&c.assessments[k]!=='unknown').map(k=>[k,c.assessments[k]]))})),
-        rounds:(i.rounds||[]).map(r=>({id:r.id,kind:r.kind,instruction:r.instruction,count:r.count,revision:r.revision,sources:r.sources,answers:r.answers,pending:outstanding(r)&&r.revision+r.answers.length===i.revision,cancelled:!!r.cancelled}))};
+        rounds:(i.rounds||[]).map(r=>({id:r.id,kind:r.kind,instruction:r.instruction,count:r.count,revision:r.revision,...(r.requestRevision===undefined?{}:{requestRevision:r.requestRevision}),sources:r.sources,answers:r.answers,pending:outstanding(r)&&!roundStale(i,r),cancelled:!!r.cancelled,invalidated:!!r.invalidated}))};
     })};
 }
 function questionLines(q){
@@ -51,7 +51,7 @@ No DSH, consulte primeiro comparador_obter para receber o projeto e sua revisão
 No arquivo portátil ou na área local, prefira um JSON gs-update/2 com project, expectedRevision e operations. Operações disponíveis: update_project, add_question, update_question, remove_question, add_option, update_option, remove_option e replace_reference. A exclusão deve ser explícita; ausência no arquivo não é exclusão. A revisão é calculada pelo comparador. Respostas a pedidos locais usam gs-response/2, conforme o pedido exportado. Não entregue um novo HTML contendo só os itens solicitados como se fosse a comparação completa. Um HTML/JSON do mesmo projeto é mesclado por ID e conserva os itens omitidos e a revisão humana local. Mudar a referência exige replace_reference explícito.
 Agrupe por tema e formule uma pergunta concreta por subtema. Descreva em goal o que observar. Use IDs estáveis e únicos. Preserve decisões, preferências, pedidos, anotações e opções anteriores. Não envie avaliações nem aprovação em nome do usuário. Uma alteração no conteúdo aprovado exige nova conferência; itens independentes conservam suas decisões. Tipos de prévia: HTML autocontido ou imagem incorporada; identifique captura, reconstrução, protótipo, simulação ou conceito e registre fontes e limitações. As escolhas visuais não concedem, por si, autorização para implementação, geração paga, publicação ou acesso a contas; siga as autorizações já dadas na conversa.`;
 function showHelp(){
-  openModal('Como usar o Comparador GS','Uma pergunta por vez.',`<div class="guide"><h3>Escolher a visualização</h3><p><b>Rápido</b> mostra até 4 alternativas e a referência em tamanho real. <b>Comparação</b> mantém o original fixo. <b>Inspeção</b> permite arrastar, ampliar, dividir e sobrepor duas imagens. <b>Experimentação</b> dá a tela inteira a uma versão por vez.</p><p>Use ← e → para alternar. Esc sai da ampliação ou da marcação. 1:1 mostra o tamanho nativo; Ajustar enquadra a prévia. Clique em Marcar e depois na posição da imagem ou página. Os pontos não acompanham a rolagem interna.</p><h3>Preferir não é aprovar</h3><p>A estrela é independente. Escolha uma proposta ou mantenha a referência. Pedir ajustes ou combinar deixa a decisão em aberto. Alterar o conteúdo exige nova conferência. Os comentários ficam no rascunho.</p><h3>Nova composição</h3><p>Selecione as fontes e descreva o que quer aproveitar. O exemplo de botões tem uma receita para testes locais. Nos outros casos, envie o pedido ao agente e inclua a resposta como alternativa. As rodadas anteriores ficam acessíveis.</p><h3>Salvar e compartilhar</h3><p>O rascunho pertence a este navegador. Baixe o HTML para transportar tudo, ou JSON para editá-lo. O recibo contém as decisões, não as mídias. Só abra documentos e links de origem confiável.</p></div>`,btn('copy-guide','Copiar instrução para o agente','copy')+btn('close-modal','Entendi','check','primary'));
+  openModal('Como usar o Comparador GS','Uma pergunta por vez.',`<div class="guide"><h3>Escolher a visualização</h3><p><b>Rápido</b> mostra até 4 alternativas e a referência em tamanho real. <b>Comparação</b> mantém o original fixo. <b>Inspeção</b> permite arrastar, ampliar, dividir e sobrepor duas imagens. <b>Experimentação</b> dá a tela inteira a uma versão por vez.</p><p>Use ← e → para alternar. Esc sai da ampliação ou da marcação. 1:1 mostra o tamanho nativo; Ajustar enquadra a prévia. Clique em Marcar e depois na posição da imagem ou página. Os pontos não acompanham a rolagem interna.</p><h3>Preferir não é aprovar</h3><p>A estrela é independente. Escolha uma proposta ou mantenha a referência. Pedir ajustes na escolhida reabre a decisão. Solicitar novas variações ou combinações preserva a escolha atual enquanto você avalia outras propostas. Alterar o conteúdo exige nova conferência. Os comentários ficam no rascunho.</p><h3>Nova composição</h3><p>Selecione as fontes e descreva o que quer aproveitar. O exemplo de botões tem uma receita para testes locais. Nos outros casos, envie o pedido ao agente e inclua a resposta como alternativa. As rodadas anteriores ficam acessíveis.</p><h3>Salvar e compartilhar</h3><p>O rascunho pertence a este navegador. Baixe o HTML para transportar tudo, ou JSON para editá-lo. O recibo contém as decisões, não as mídias. Só abra documentos e links de origem confiável.</p></div>`,btn('copy-guide','Copiar instrução para o agente','copy')+btn('close-modal','Entendi','check','primary'));
 }
 function showFiles(){
   openModal('Arquivo e cópias','Guarde a revisão completa ou compartilhe só as decisões.',`<div class="file-grid">
@@ -86,11 +86,10 @@ function importConflict(){return Error('A comparação mudou enquanto o arquivo 
 function installImport(data,{updating=false}={}){
   if(integrated)return;
   const selected=ui.itemId;
-  clearTimeout(saveTimer);data.documentId=embedded.documentId;state=data;state.templateVersion='2.0';state.updatedAt=now();
-  if(!updating)state.revision++;
-  dirtyExport=true;writing++;lastSave=savingLabel;
+  clearTimeout(saveTimer);state=data;
+  dirtyExport=true;writing++;storageOK=true;lastSave='Rascunho salvo neste navegador';
   if(!updating)resetProjectUI();else if(!allItems().some(({item})=>item.id===selected))ui.itemId=allItems()[0]?.item.id||null;
-  $('#modal').close();renderShell();setSaveLabel();persist();
+  $('#modal').close();renderShell();setSaveLabel();
 }
 function confirmImport(prepared,{updating=false,title='Abrir projeto',body='',button='Abrir projeto'}={}){
   if(integrated)return;
@@ -102,10 +101,11 @@ function confirmImport(prepared,{updating=false,title='Abrir projeto',body='',bu
     if(state!==source||state.revision!==revision)throw importConflict();
     applying=true;
     try{
-      await store.write(copy(state),':anterior').catch(()=>{throw Error('Não foi possível guardar a cópia de retorno. Baixe seu projeto antes de importar.')});
-      if(state!==source||state.revision!==revision)throw importConflict();
       if(modalSubmit!==apply||$('#dialog-form')!==form||!$('#modal').open)return;
-      installImport(prepared,{updating});toast(updating?'Comparação atualizada. Os outros itens e registros foram preservados.':'Projeto aberto. A cópia anterior está disponível em Arquivo.');
+      const next=copy(prepared);next.documentId=embedded.documentId;next.templateVersion='2.0';next.updatedAt=now();
+      if(!updating)next.revision++;
+      await commitLocalDocument(next,copy(state));
+      installImport(next,{updating});toast(updating?'Comparação atualizada. Os outros itens e registros foram preservados.':'Projeto aberto. A cópia anterior está disponível em Arquivo.');
     }finally{applying=false}
   };
   modalSubmit=apply;

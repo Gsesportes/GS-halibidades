@@ -27,8 +27,10 @@ function startRound(kind){
     if(sources.length<(mix?2:1))throw Error(mix?'Escolha pelo menos duas fontes diferentes.':'Escolha uma fonte.');
     if(!instruction)throw Error('Descreva o ajuste a solicitar.');
     if(i.options.length+(here?output.length:count)>100)throw Error('Limite de alternativas atingido.');
-    const r={id:uid('rodada'),kind,count:here?output.length:count,sources,instruction,revision:i.revision,at:now(),answers:[],cancelled:false,local:!!here};
-    i.rounds??=[];i.rounds.push(r);i.decision={...defaultDecision(),notes:i.decision.notes};
+    const r={id:uid('rodada'),kind,count:here?output.length:count,sources,instruction,revision:i.revision,at:now(),answers:[],cancelled:false,invalidated:false,local:!!here};
+    // Pedir mais opções não revoga a escolha atual. Ela continua visível até
+    // uma alteração relevante ou uma nova decisão explícita do usuário.
+    i.rounds??=[];i.rounds.push(r);
     if(!here){changed();$('#modal').close();refresh();return showRequest(r)}
     const next=output.map((parts,k)=>({...defaultCandidate(),title:`${mix?'Combinação':'Variação'} ${i.rounds.length}${output.length>1?' · '+(k+1):''}`,nature:'prototype',parts,version:'Teste local',source:'Componente GS · rodada '+i.rounds.length,summary:instruction,media:{type:'html',content:buttonDoc(parts),caption:'Teste local de componente',...i.viewport}}));
     appendAnswers(i,r,next);
@@ -39,19 +41,20 @@ function startRound(kind){
 function bindResponse(i,id,options){
   const r=i.rounds?.find(x=>x.id===id);
   if(!r||!outstanding(r)||!options.length||options.length>r.count-r.answers.length)throw Error('Resposta não corresponde às vagas desta rodada.');
-  if(i.revision!==r.revision+r.answers.length)throw Error('O conteúdo mudou. Confira a revisão e abra uma nova rodada.');
+  if(roundStale(i,r))throw Error('O conteúdo mudou. Confira a revisão e abra uma nova rodada.');
   for(const c of options){c.roundId=r.id;r.answers.push(c.id)}
 }
 function appendAnswers(i,r,answers){
-  const test=copy(i);bindResponse(test,r.id,answers);test.options.push(...answers);test.revision+=answers.length;
+  const previous=copy(state),test=copy(i);bindResponse(test,r.id,answers);test.options.push(...answers);test.revision+=answers.length;
   const modified={...state,themes:state.themes.map(t=>({...t,items:t.items.map(q=>q===i?test:q)}))};
-  const validated=validate(modified).themes.flatMap(t=>t.items).find(q=>q.id===i.id);
+  const validated=validate(mergeDocumentReview(previous,modified)).themes.flatMap(t=>t.items).find(q=>q.id===i.id);
   Object.assign(i,validated);ui.optionByItem[i.id]=answers[0].id;changed();$('#modal').close();goItem(i.id,answers[0].id);toast('Nova proposta para avaliar. As anteriores foram preservadas.');
 }
 function requestData(i,r){
-  return {format:'gs-request/2',project:state.id,question:i.id,title:i.title,request:r.id,revision:r.revision,kind:r.kind,count:r.count-r.answers.length,instruction:r.instruction,goal:i.goal,criteria:i.criteria,constraints:i.constraints,
+  const requestRevision=r.requestRevision??r.revision;
+  return {format:'gs-request/2',project:state.id,question:i.id,title:i.title,request:r.id,revision:requestRevision,kind:r.kind,count:r.count-r.answers.length,instruction:r.instruction,goal:i.goal,criteria:i.criteria,constraints:i.constraints,
     sources:r.sources.map(s=>{const c=byId(i,s.id);return {...s,title:c.title,version:c.version,summary:c.summary,changes:c.changes,note:c.feedback,marks:c.marks||[]}}),
-    response:{format:'gs-response/2',project:state.id,question:i.id,request:r.id,revision:r.revision,options:[{title:'Nome da nova versão',summary:'Descreva o que mudou.',media:{type:'html',content:'HTML autocontido'}}]}};
+    response:{format:'gs-response/2',project:state.id,question:i.id,request:r.id,revision:requestRevision,options:[{title:'Nome da nova versão',summary:'Descreva o que mudou.',media:{type:'html',content:'HTML autocontido'}}]}};
 }
 function showRequest(r){
   const i=current().item,packet=requestData(i,r);
@@ -63,7 +66,7 @@ async function importReply(file){
   try{
     if(file.size>48*1024*1024)throw Error('Arquivo excede 48 MB.');
     const data=JSON.parse(await file.text()),i=current().item,r=i.rounds?.find(r=>r.id===data.request);
-    if(data?.format!=='gs-response/2'||data.project!==state.id||data.question!==i.id||!r||r.revision!==data.revision||!outstanding(r)||!Array.isArray(data.options)||!data.options.length||data.options.length>r.count-r.answers.length)throw Error('Confira o projeto, a pergunta, o número e a revisão do pedido.');
+    if(data?.format!=='gs-response/2'||data.project!==state.id||data.question!==i.id||!r||(r.requestRevision??r.revision)!==data.revision||roundStale(i,r)||!outstanding(r)||!Array.isArray(data.options)||!data.options.length||data.options.length>r.count-r.answers.length)throw Error('Confira o projeto, a pergunta, o número e a revisão do pedido.');
     const options=data.options.map(o=>{
       if(!text(o.title).trim()||!['html','image'].includes(o.media?.type)||!text(o.media.content).trim()||o.media.type==='image'&&!safeImage(o.media.content))throw Error('Cada proposta deve conter título e uma imagem ou HTML.');
       const c=defaultCandidate();for(const key of ['title','summary','evidence','source','version','rationale','nature'])if(text(o[key]))c[key]=o[key];
@@ -76,7 +79,7 @@ async function importReply(file){
 }
 function renderRounds(i){
   const rows=(i.rounds||[]).map((r,n)=>{
-    const active=outstanding(r),older=r.revision+r.answers.length!==i.revision;
+    const active=outstanding(r),older=roundStale(i,r);
     return `<article><div class="line"><strong>Rodada ${n+1} · ${r.kind==='combine'?'Combinação':'Variação'}</strong><span class="chip ${active?'warn':''}">${r.cancelled?'Encerrada':active?older?'Conteúdo mudou':'Aguardando resposta':'Respondida'} · ${r.answers.length}/${r.count}</span></div><p>${esc(r.instruction)}</p><p class="hint">${r.sources.map(s=>esc(byId(i,s.id).title)+(s.use?' — '+esc(s.use):'')).join(' · ')}</p><div class="tools">${r.answers.map(id=>btn('pick-option',esc(byId(i,id).title),'chevron','compact light',`data-id="${id}"`)).join('')}${active&&!older?btn('request-info','Ver pedido','note','compact',`data-id="${r.id}"`)+(integrated?'':btn('reply-file','Importar resposta','upload','compact')+btn('reply-add','Adicionar manualmente','plus','compact',`data-id="${r.id}"`)):''}${active?btn('end-round','Encerrar pedido','','ghost compact',`data-id="${r.id}"`):''}</div></article>`;
   });
   const archived=[

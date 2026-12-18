@@ -1,7 +1,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import {COMMAND,META,PRESENT,PROPOSE,CONSULT,UPDATE,GET,PACKAGE,cardOf,wireId,validKey} from './contract.js';
-import {applyProjectUpdate,reconcileReview} from './updates.js';
+import {applyProjectUpdate,reconcileReview,DEFAULT_VIEWPORT,assertHistoryBudget,retiredIds} from './updates.js';
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const size=v=>Buffer.byteLength(JSON.stringify(v),'utf8');
 const fail=msg=>{throw Object.assign(new Error(msg),{gs:true})};
@@ -29,8 +29,8 @@ const updateSchema=z.object({project:key,expectedRevision:z.number().int().posit
 const rowKey=key.or(z.string().regex(/^rodada_[A-Za-z0-9_-]{1,80}$/));
 const point=z.object({x:z.number().min(0).max(1),y:z.number().min(0).max(1),text:note,view:z.string().max(80)}).strict();
 const reviewed=z.object({id:key,title,version:title,nature:title,review:z.enum(['pending','liked','adjust','later','rejected']),note,points:z.array(point).max(64),criteria:z.record(title,z.enum(['yes','no','partial']))}).strict();
-const decision=z.object({mode:z.enum(['pending','reference','option','later']),optionIds:z.array(key).max(1),includeReference:z.literal(false),combination:z.literal(''),notes:note,reviewedRevision:z.number().int().positive().nullable()}).strict();
-const round=z.object({id:rowKey,kind:z.enum(['combine','variation']),instruction:note,count:z.number().int().min(1).max(4),revision:z.number().int().positive(),sources:z.array(z.object({id:key,use:note}).strict()).min(1).max(64),answers:z.array(key).max(4),pending:z.boolean(),cancelled:z.boolean()}).strict();
+const decision=z.object({mode:z.enum(['pending','reference','option','later']),optionIds:z.array(key).max(1),includeReference:z.literal(false),combination:z.literal(''),notes:note,reviewedRevision:z.number().int().positive().nullable(),invalidated:z.boolean().optional()}).strict();
+const round=z.object({id:rowKey,kind:z.enum(['combine','variation']),instruction:note,count:z.number().int().min(1).max(4),revision:z.number().int().positive(),requestRevision:z.number().int().positive().optional(),sources:z.array(z.object({id:key,use:note}).strict()).min(1).max(64),answers:z.array(key).max(4),pending:z.boolean(),cancelled:z.boolean(),invalidated:z.boolean().optional()}).strict();
 const packetSchema=z.object({format:z.literal('gs-review/2'),project:key,title,revision:z.number().int().min(1),notice:note,questions:z.array(z.object({id:key,theme:title,title,revision:z.number().int().min(1),status:title,confirmed:z.boolean(),favorite:key.nullable(),decision,options:z.array(reviewed).min(1).max(65),rounds:z.array(round).max(50)}).strict()).max(24)}).strict();
 // JSON Schema descritivo para o modelo. A validação real ocorre no Host, inclusive em chamadas PTC.
 // A projeção aceita somente JSON simples. A validação completa continua no .parse do Host.
@@ -40,7 +40,14 @@ export function schemaFor(spec){
   return JSON.parse(JSON.stringify(raw,(key,value)=>limits.has(key)?undefined:value));
 }
 function checkProject(p){
-  check(size(p)<=bytes,'Divida o projeto ou use prévias menores. Limite: 144 KiB.');
+  const content=structuredClone(p);for(const field of ['review','archivedQuestions','retiredIds'])delete content[field];
+  for(const q of content.questions){
+    for(const field of ['archivedRounds','archivedDecisions','archivedReviews'])delete q[field];
+    for(const c of [q.reference,...q.options])delete c.archivedMarks;
+  }
+  check(size(content)<=bytes,'Divida o conteúdo ativo ou use prévias menores. Limite: 144 KiB; avaliações e histórico possuem cotas separadas.');
+  if(p.review)check(size(p.review)<=96*1024,'A avaliação preservada excede 96 KiB. A última versão foi mantida.');
+  assertHistoryBudget(p);
   check(Array.isArray(p.questions)&&p.questions.length<=24,'Use até 24 perguntas por projeto.');
   const ids=new Set([p.id]);
   const add=id=>{check(validKey(id)&&!ids.has(id)&&!id.startsWith('temaGS_'),'Use identificadores únicos em todo o projeto.');ids.add(id)};
@@ -97,9 +104,11 @@ export function materialize(p,packet){
     };
     const {width,height,theme,...attrs}=q;
     const rounds=(row?.rounds||[]).map(r=>({...r,answers:q.options.filter(o=>o.roundId===r.id).map(c=>c.id)}));
-    t.items.push({...attrs,viewport:{width:width||1280,height:height||800},reference:decorate(q.reference),options:q.options.map(decorate),rounds,favoriteId:row?.favorite||null,decision:row?.decision||{}});
+    const decision=structuredClone(row?.decision||{});
+    if(row?.confirmed===false&&['option','reference'].includes(decision.mode)){decision.invalidated=true;decision.reviewedRevision=null}
+    t.items.push({...attrs,viewport:{width:width||DEFAULT_VIEWPORT.width,height:height||DEFAULT_VIEWPORT.height},reference:decorate(q.reference),options:q.options.map(decorate),rounds,favoriteId:row?.favorite||null,decision});
   }
-  return {schemaVersion:1,templateVersion:'2.0',revision:p.revision||1,title:p.title,id:p.id,documentId:p.id,updatedAt:p.updatedAt||'2026-12-14T00:00:00.000Z',themes,...(p.archivedQuestions?{archivedQuestions:structuredClone(p.archivedQuestions)}:{})};
+  return {schemaVersion:1,templateVersion:'2.0',revision:p.revision||1,title:p.title,id:p.id,documentId:p.id,updatedAt:p.updatedAt||'2026-12-14T00:00:00.000Z',themes,...Object.fromEntries(['archivedQuestions','retiredIds'].filter(key=>p[key]).map(key=>[key,structuredClone(p[key])]))};
 }
 // A snapshot in a new card is derived from an existing human receipt. It is
 // carried forward, never accepted as part of an agent update request.
@@ -120,13 +129,14 @@ export function checkPacket(p,raw){
     check(!r.favorite||ids.includes(r.favorite));
     const d=r.decision;
     check(d.mode==='option'?d.optionIds.length===1&&ids.indexOf(d.optionIds[0])>0:!d.optionIds.length);
-    check(r.confirmed===((d.mode==='option'||d.mode==='reference')&&d.reviewedRevision===r.revision));
+    check(d.reviewedRevision===null||d.reviewedRevision<=r.revision,'A aprovação aponta para uma revisão futura. Confira novamente a comparação.');
+    check(r.confirmed===((d.mode==='option'||d.mode==='reference')&&!d.invalidated&&d.reviewedRevision===r.revision));
     for(const v of r.rounds){
+      check(v.requestRevision===undefined||v.requestRevision<=v.revision,'A revisão original do pedido é inválida.');
       check(!seen.has(v.id)&&v.sources.every(c=>ids.includes(c.id))&&v.instruction.trim());seen.add(v.id);
       if(v.kind==='combine')check(new Set(v.sources.map(s=>s.id)).size>=2);
       const answers=q.options.filter(c=>c.roundId===v.id).map(c=>c.id);check(JSON.stringify(answers)===JSON.stringify(v.answers));
-      check(v.pending===(!v.cancelled&&v.answers.length<v.count&&v.revision+v.answers.length===r.revision));
-      if(v.pending)check(!r.confirmed);
+      check(v.pending===(!v.invalidated&&!v.cancelled&&v.answers.length<v.count&&v.revision+v.answers.length===r.revision));
     }
   }
   return packet;
@@ -136,9 +146,12 @@ export class Host {
   constructor(ctx,events,durability){this.ctx=ctx;this.events=events;this.durability=durability;this.tickets=new Map();this.busy=new Set();this.life=new AbortController()}
   state(session){return this.events.stateOf(session)}
   dispose(){this.life.abort();this.tickets.clear()}
-  async last(session,id){
+  async last(session,id,signal=this.life.signal){
+    const reading=signal===this.life.signal?signal:AbortSignal.any([this.life.signal,signal]);
+    check(!reading.aborted,'Leitura cancelada ao fechar a comparação.');
     const s=this.state(session);check(s.sessionId===session.id&&!Object.hasOwn(s.conflicts,id));
-    const receipt=receiptOf(s,id);if(receipt)check(await this.durability.verify(session,receipt,{signal:this.life.signal}),'A confirmação de gravação está pendente.');return receipt;
+    const receipt=receiptOf(s,id);if(receipt)check(await this.durability.verify(session,receipt,{signal:reading}),'A confirmação de gravação está pendente.');
+    check(!reading.aborted,'Leitura cancelada ao fechar a comparação.');return receipt;
   }
   tools(){
     const presentation=(name,params,description)=>({name,description,parameters:schemaFor(params),isConcurrencySafe:()=>false,
@@ -167,9 +180,11 @@ export class Host {
             check(this.state(session).projects[id]===card,'A comparação mudou durante a leitura. Consulte o projeto novamente.');
             check(receiptOf(this.state(session),id)===receipt,'Uma nova conferência foi registrada. Consulte o projeto novamente.');
             const packet=reviewFor(card,receipt);
-            const req=packet?.questions.find(q=>q.id===data.question)?.rounds.find(r=>r.id===data.request&&r.pending);
-            check(req,'É necessário um pedido registrado pelo usuário.');p=structuredClone(card.project);
+            const req=packet?.questions.find(q=>q.id===data.question)?.rounds.find(r=>r.id===data.request);
+            check(req,'É necessário um pedido registrado pelo usuário.');
+            check(req.pending,'Este pedido existe, mas foi respondido, encerrado ou ficou desatualizado. Reconfira o pedido antes de propor.');p=structuredClone(card.project);
             const q=p.questions.find(q=>q.id===data.question);check(q&&q.revision===req.revision&&data.options.length===req.count,'Envie todas as alternativas solicitadas na mesma resposta e somente uma vez.');
+            const retired=retiredIds(p);check(data.options.every(c=>!retired.has(c.id)),'Este ID já foi excluído. Use um ID novo para a resposta.');
             q.options.push(...data.options.map(c=>({...c,roundId:req.id})));q.revision+=data.options.length;
             p.revision=(card.project.revision||1)+1;
             const carried=reconcileReview(card.project,p,packet).packet;
@@ -209,11 +224,12 @@ export class Host {
     check(card&&card.id===req.cardId&&card.seq===req.seq,'Abra o cartão mais recente desta conversa.');
     check(s.turn===null,'Aguarde o fim do turno para conferir.');check(!Object.hasOwn(s.conflicts,req.project));return {s,card};
   }
-  async exchange(req){
+  async exchange(req,signal=this.life.signal){
     try{
+      check(!signal.aborted,'Operação cancelada antes de iniciar.');
       check(['open','save'].includes(req?.op)&&wireId(req.sessionId)&&wireId(req.cardId)&&validKey(req.project)&&Number.isSafeInteger(req.seq));
       const session=this.ctx.sessions.get(req.sessionId);check(session&&session.id===req.sessionId,'Abra a conversa de origem.');
-      this.live(session,req);const previous=await this.last(session,req.project);const {s,card}=this.live(session,req);
+      this.live(session,req);const previous=await this.last(session,req.project,req.op==='open'?signal:this.life.signal);const {s,card}=this.live(session,req);
       check(receiptOf(s,req.project)===previous||hash(receiptOf(s,req.project))===hash(previous));
       const round=previous?.round||0;
       if(req.op==='open')return {ok:true,round,doc:materialize(card.project,reviewFor(card,previous)),previous:previous?.requestId||null};

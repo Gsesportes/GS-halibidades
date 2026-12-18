@@ -30,22 +30,24 @@ function normalizeReview(i){
   const seen=new Set();
   for(const r of i.rounds){
     if(!r||!safeId(r.id)||seen.has(r.id)||!['combine','variation'].includes(r.kind)||!text(r.instruction)||!Number.isInteger(r.revision)||!Array.isArray(r.sources)||!r.sources.length||!r.sources.every(s=>s&&byId(i,s.id)&&typeof s.use==='string')||!Array.isArray(r.answers)||!r.answers.every(a=>i.options.some(o=>o.id===a)))throw Error('Confira a origem das alternativas na rodada importada.');
-    seen.add(r.id);r.count=Number.isInteger(r.count)?cap(r.count,1,4):1;r.cancelled=!!r.cancelled;
+    if(r.requestRevision!==undefined&&(!Number.isInteger(r.requestRevision)||r.requestRevision<1||r.requestRevision>r.revision))throw Error('A revisão de origem do pedido é inválida.');
+    seen.add(r.id);r.count=Number.isInteger(r.count)?cap(r.count,1,4):1;r.cancelled=!!r.cancelled;r.invalidated=!!r.invalidated;
   }
   for(const key of ['archivedRounds','archivedDecisions','archivedReviews']){
     if(i[key]==null)continue;
-    if(!Array.isArray(i[key])||i[key].length>150||i[key].some(value=>!value||typeof value!=='object'||Array.isArray(value)))throw Error('Histórico arquivado inválido. A cópia anterior foi preservada.');
+    if(!Array.isArray(i[key])||i[key].some(value=>!value||typeof value!=='object'||Array.isArray(value)))throw Error('Histórico arquivado inválido. A cópia anterior foi preservada.');
   }
 }
-const isStale=i=>['reference','option','combine'].includes(i.decision.mode)&&i.decision.reviewedRevision!==i.revision;
+const isStale=i=>['reference','option','combine'].includes(i.decision.mode)&&(i.decision.invalidated===true||i.decision.reviewedRevision!==i.revision);
 const isDecided=i=>['reference','option'].includes(i.decision.mode)&&!isStale(i);
 const outstanding=r=>!r.cancelled&&r.answers.length<r.count;
-const waiting=i=>i.rounds?.some(r=>outstanding(r)&&r.revision+r.answers.length===i.revision);
+const roundStale=(i,r)=>r.invalidated===true||r.revision+r.answers.length!==i.revision;
+const waiting=i=>i.rounds?.some(r=>outstanding(r)&&!roundStale(i,r));
 function statusLabel(i){
   if(isStale(i))return 'Revisar alterações';
   if(isDecided(i))return i.decision.mode==='reference'?'Original mantido':'Aprovada';
   if(i.decision.mode==='later')return 'Adiada';
-  if(i.rounds?.some(r=>outstanding(r)&&r.revision+r.answers.length!==i.revision))return 'Revisar pedido';
+  if(i.rounds?.some(r=>outstanding(r)&&roundStale(i,r)))return 'Revisar pedido';
   if(waiting(i))return 'Aguardando proposta';
   if(i.decision.mode==='combine')return 'Combinação a conferir';
   if(i.options.some(c=>c.review==='adjust'))return 'Ajuste solicitado';
@@ -66,7 +68,7 @@ function match(theme,i){
     case 'adjust':return !isDecided(i)&&(waiting(i)||assessed('adjust'));
     case 'combine':return i.decision.mode==='combine'||i.rounds?.some(r=>r.kind==='combine'&&!r.cancelled);
     case 'later':return i.decision.mode==='later'||assessed('later');
-    case 'stale':return isStale(i)||i.rounds?.some(r=>outstanding(r)&&r.revision+r.answers.length!==i.revision);
+    case 'stale':return isStale(i)||i.rounds?.some(r=>outstanding(r)&&roundStale(i,r));
     case 'rejected':return assessed('rejected');
     default:return true;
   }
@@ -83,7 +85,10 @@ function persist(){
 function changed(content=false){
   if(content&&current())current().item.revision++;
   state.updatedAt=now();state.revision++;dirtyExport=true;writing++;lastSave=savingLabel;setSaveLabel();
-  clearTimeout(saveTimer);if(sideWorkspace)persist();else saveTimer=setTimeout(persist,180);
+  // Entregue o snapshot ao controlador enquanto o quadro ainda está conectado.
+  // O armazenamento serializa as gravações; encerrar a lateral não perde uma
+  // escolha que estava esperando um temporizador de envio.
+  clearTimeout(saveTimer);persist();
 }
 function resetProjectUI(){
   closeExpansion();ui.itemId=allItems()[0]?.item.id||null;
@@ -122,7 +127,7 @@ function setDecision(mode,ids=[],combination='',includeReference=false){
     const c=byId(i,ids[0]);if(!c||c===i.reference)return;
     if(['later','adjust','rejected'].includes(c.review))c.review='liked';
   }
-  i.decision={...i.decision,mode,optionIds:ids,combination,includeReference,reviewedRevision:i.revision,at:now()};
+  i.decision={...i.decision,mode,optionIds:ids,combination,includeReference,reviewedRevision:i.revision,invalidated:false,at:now()};
   if(isDecided(i))for(const r of i.rounds||[])if(outstanding(r))r.cancelled=true;
   changed();refresh();toast(mode==='pending'?'Pergunta reaberta.':mode==='later'?'Adiada para depois.':'Escolha local registrada. Nenhuma implementação autorizada.');
 }

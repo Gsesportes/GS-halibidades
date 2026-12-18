@@ -10,7 +10,7 @@ export class CompareRemote extends TypertRemoteService{
   constructor(ctx,host){super(ctx,SERVICE);this.host=host}
   exchange(request,signal){
     if(this.ctx.invocation?.peer?.principal?.kind!=='owner'||signal.aborted)return {ok:false,reason:'Abra o painel pela conta proprietária.'};
-    return this.host.exchange(request);
+    return this.host.exchange(request,signal);
   }
 }
 const codec=name=>({mode:'strict',typeSymbol:`${PACKAGE}#${name}`,create:()=>z.json()});

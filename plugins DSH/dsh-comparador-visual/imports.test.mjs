@@ -11,7 +11,7 @@ const candidate=(id,title=id)=>({id,title,version:'v1',source:'origem',summary:'
 function project(){return {schemaVersion:1,templateVersion:'2.0',id:'p1',documentId:'doc1',title:'Comparação persistente',description:'Projeto com decisões',revision:7,updatedAt:'2026-12-18T13:00:00.000Z',themes:[{id:'tema1',title:'Interface',items:[{id:'q1',title:'Botão aprovado',goal:'Clareza',constraints:'Manter a ação',criteria:['Clareza'],viewport:{width:300,height:240},revision:3,reference:candidate('ref1'),options:[{...candidate('a'),feedback:'Manter este texto',review:'liked',marks:[{x:.5,y:.5,text:'Ícone legível',view:'100%'}],assessments:{Clareza:'yes'}}],favoriteId:'a',rounds:[],decision:{...pending(),mode:'option',optionIds:['a'],reviewedRevision:3,notes:'Escolha do usuário'}},{id:'q2',title:'Outra pergunta',goal:'Organização',constraints:'',criteria:[],viewport:{width:300,height:240},revision:1,reference:candidate('ref2'),options:[candidate('b')],favoriteId:null,rounds:[],decision:pending()}]}]}}
 
 function fixture({integrated=false}={}){
-  const calls={modals:[],toasts:[],writes:[],rendered:0,persisted:0},dialog={open:false,close(){this.open=false}};
+  const calls={modals:[],toasts:[],writes:[],advances:[],rendered:0,persisted:0},controls=[{disabled:false},{disabled:false}],dialog={open:false,querySelectorAll(){return controls},close(){this.open=false}};
   let form=null,gate=null;
   const win={addEventListener(){}};
   const doc={documentElement:{outerHTML:'<html><head></head><body></body></html>'},querySelector(selector){
@@ -25,18 +25,19 @@ function fixture({integrated=false}={}){
     _modal:(title,subtitle,body,footer)=>{form={};dialog.open=true;calls.modals.push({title,subtitle,body,footer})},
     _toast:text=>calls.toasts.push(text),_render:()=>calls.rendered++,_persist:()=>calls.persisted++,
     _write:async(value,suffix)=>{calls.writes.push({value:structuredClone(value),suffix});if(gate)await gate},
+    _advance:async(next,previous)=>{calls.advances.push({next:structuredClone(next),previous:structuredClone(previous)});if(gate)await gate},
   });
   new Script(sources+`\nopenModal=(...args)=>{modalSubmit=null;_modal(...args)};toast=_toast;renderShell=_render;setSaveLabel=()=>{};persist=_persist;resetProjectUI=()=>{ui.itemId=allItems()[0]?.item.id||null};
-    store={write:_write,read:async()=>null};
+    store={write:_write,advance:_advance,read:async()=>null};
     globalThis.api={reviewImport,reviewUpdate,importJSON,restore,guide:AGENT_GUIDE,archived:archivedQuestionLines,markdown:decisionMarkdown,
       setup(value){state=validate(value);embedded=copy(state);ui.itemId=state.themes[0].items[0].id},
-      get(){return copy(state)},submit(){return modalSubmit?.()},edit(fn){fn(state)},
+      get(){return copy(state)},submit(){return modalSubmit?.()},edit(fn){fn(state)},locked(){return locked},
       dismiss(){modalSubmit=null;document.querySelector('#modal').close()},
       openOther(){openModal('Outro formulário','','','')},setStored(value){store.read=async()=>copy(value)},
       signature:importedChanges};`).runInContext(context);
   context.api.setup(project());
   const api={...context.api,get:()=>structuredClone(context.api.get())};
-  return {api,calls,setGate(value){gate=value}};
+  return {api,calls,controls,setGate(value){gate=value}};
 }
 const file=value=>({name:'atualizacao.json',size:JSON.stringify(value).length,text:async()=>JSON.stringify(value)});
 const patch=(operations,expectedRevision=7)=>({format:'gs-update/2',project:'p1',expectedRevision,operations});
@@ -54,8 +55,8 @@ test('Importa atualização no mesmo projeto, exibe o resumo e só aplica após 
   assert.equal(after.themes[0].items.length,2);
   assert.deepEqual(after.themes[0].items[0],before.themes[0].items[0]);
   assert.deepEqual(after.themes[0].items[1].options.map(x=>x.id),['b','c']);
-  assert.deepEqual(f.calls.writes[0],{value:before,suffix:':anterior'});
-  assert.equal(f.calls.persisted,1);
+  assert.deepEqual(f.calls.advances[0].previous,before);assert.deepEqual(f.calls.advances[0].next,after);
+  assert.equal(f.calls.writes.length,0);assert.equal(f.calls.persisted,0,'atual e anterior foram gravados juntos, sem segunda escrita');
 });
 
 test('HTML/JSON parcial do mesmo ID mescla e conserva itens, original e feedback omitidos',async()=>{
@@ -97,10 +98,10 @@ test('Alterar a mídia aprovada avisa que a decisão precisa de nova conferênci
   assert.equal(item.options[0].marks.length,0);assert.equal(item.options[0].archivedMarks.length,1);
 });
 
-test('Falha ao guardar backup deixa o projeto atual intacto',async()=>{
+test('Falha na gravação transacional deixa o projeto atual intacto',async()=>{
   const f=fixture(),before=f.api.get();await f.api.importJSON(file(patch([add()])));
   let reject;f.setGate(new Promise((_,fail)=>reject=fail));const pending=f.api.submit();reject(Error('Disco indisponível'));
-  await assert.rejects(()=>pending,/cópia de retorno/);assert.deepEqual(f.api.get(),before);assert.equal(f.calls.rendered,0);
+  await assert.rejects(()=>pending,/Disco indisponível/);assert.deepEqual(f.api.get(),before);assert.equal(f.calls.rendered,0);assert.equal(f.api.locked(),false);assert(f.controls.every(c=>!c.disabled));
 });
 
 test('Exclusão explícita mantém a escolha anterior consultável no resumo histórico',async()=>{
@@ -125,20 +126,18 @@ test('Recusa aplicação se o usuário alterar o projeto depois da conferência'
   assert.deepEqual(f.api.get(),newer);assert.equal(f.calls.writes.length,0);
 });
 
-test('Espera assíncrona do backup não sobrescreve edição nova nem fecha outro formulário',async()=>{
+test('Espera do commit mantém estado antigo, bloqueia controles e não duplica aplicação',async()=>{
   const f=fixture();await f.api.importJSON(file(patch([add()])));
   let release;f.setGate(new Promise(resolve=>release=resolve));const pending=f.api.submit();
-  f.api.edit(state=>{state.revision++;state.title='Edição durante backup'});const newer=f.api.get();release();
-  await assert.rejects(()=>pending,/comparação mudou/);assert.deepEqual(f.api.get(),newer);
-  const g=fixture();await g.api.importJSON(file(patch([add()])));
-  let finish;g.setGate(new Promise(resolve=>finish=resolve));const opened=g.api.submit();g.api.openOther();finish();await opened;
-  assert.equal(g.api.get().revision,7);assert.equal(g.calls.modals.at(-1).title,'Outro formulário');assert.equal(g.calls.rendered,0);
+  assert.equal(f.api.get().revision,7);assert.equal(f.api.locked(),true);assert(f.controls.every(c=>c.disabled));
+  await f.api.submit();assert.equal(f.calls.advances.length,1);release();await pending;
+  assert.equal(f.api.get().revision,8);assert.equal(f.api.locked(),false);assert(f.controls.every(c=>!c.disabled));assert.equal(f.calls.rendered,1);
 });
 
 test('Outro ID abre outro projeto somente após confirmação e conserva backup',async()=>{
   const f=fixture(),before=f.api.get(),other=project();other.id='p2';other.title='Outro projeto';
   await f.api.importJSON(file(other));assert.deepEqual(f.api.get(),before);assert.equal(f.calls.modals.at(-1).title,'Abrir outro projeto');
-  await f.api.submit();assert.equal(f.api.get().id,'p2');assert.deepEqual(f.calls.writes[0].value,before);
+  await f.api.submit();assert.equal(f.api.get().id,'p2');assert.deepEqual(f.calls.advances[0].previous,before);
 });
 
 test('Restaurar cópia anterior permite substituição explícita do mesmo projeto',async()=>{

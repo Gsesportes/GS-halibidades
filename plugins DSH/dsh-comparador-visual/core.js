@@ -22,10 +22,13 @@ function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="t
 function btn(action,label,ico='',cls='',extra=''){return `<button type="button" class="btn ${cls}" data-action="${action}" ${label?`aria-label="${esc(label)}"`:""} ${extra}>${ico?icon(ico):''}${label?`<span>${label}</span>`:''}</button>`;}
 function iconBtn(action,label,ico,extra=''){return `<button type="button" class="btn ghost compact icon-btn" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${icon(ico)}</button>`;}
 function field(name,label,value='',type='input',help='',full=false){return `<div class="field ${full?'full':''}"><label for="f-${name}">${label}</label>${type==='textarea'?`<textarea id="f-${name}" name="${name}">${esc(value)}</textarea>`:`<input id="f-${name}" name="${name}" value="${esc(value)}" ${type==='number'?'type="number" min="1" max="3840"':'type="text"'}>`}${help?`<small>${help}</small>`:''}</div>`;}
-const defaultDecision = ()=>({mode:'pending',optionIds:[],includeReference:false,combination:'',notes:'',reviewedRevision:null,at:null});
-const defaultMedia = ()=>({type:'empty',content:'',caption:'',width:960,height:600});
+const defaultDecision = ()=>({mode:'pending',optionIds:[],includeReference:false,combination:'',notes:'',reviewedRevision:null,invalidated:false,at:null});
+const defaultMedia = ()=>({type:'empty',content:'',caption:'',...DEFAULT_VIEWPORT});
+// Arquivos schemaVersion 1 anteriores usavam estas dimensões quando ausentes.
+// Materializá-las preserva o enquadramento já visto; criações novas são explícitas.
+const LEGACY_VIEWPORT=Object.freeze({width:960,height:600});
 const defaultCandidate = (reference=false)=>({id:uid(reference?'ref':'op'),title:reference?'Referência original':'Nova alternativa',version:'v1',source:'',summary:'',changes:[],preserved:[],rationale:'',benefits:[],tradeoffs:[],evidence:'',recommended:false,media:defaultMedia(),review:'pending',feedback:'',assessments:{}});
-const defaultItem = ()=>({id:uid('subtema'),title:'Novo subtema',goal:'',constraints:'',criteria:[],rounds:[],favoriteId:null,revision:1,reference:defaultCandidate(true),options:[],decision:defaultDecision(),viewport:{width:960,height:600}});
+const defaultItem = ()=>({id:uid('subtema'),title:'Novo subtema',goal:'',constraints:'',criteria:[],rounds:[],favoriteId:null,revision:1,reference:defaultCandidate(true),options:[],decision:defaultDecision(),viewport:{...DEFAULT_VIEWPORT}});
 function validate(raw){
  if(!raw||typeof raw!=='object'||raw.schemaVersion!==1||!Array.isArray(raw.themes)) throw Error('Formato inválido. Use um arquivo JSON exportado pelo Comparador GS, versão 1.');
  const data=copy(raw), seen=new Set();
@@ -36,18 +39,20 @@ function validate(raw){
  function candidate(c,ref=false){checkId(c); const d=defaultCandidate(ref);for(const k of ['title','version','source','summary','rationale','evidence','feedback'])c[k]=str(c[k],d[k]);for(const k of ['changes','preserved','benefits','tradeoffs'])c[k]=arr(c[k]);c.recommended=c.recommended===true;c.review=['pending','liked','adjust','rejected','later'].includes(c.review)?c.review:'pending';
  c.assessments=Object.fromEntries(Object.entries(c.assessments||{}).filter(([k,v])=>['unknown','yes','partial','no'].includes(v)));
  if(!c.media||!['empty','html','image','url'].includes(c.media.type))throw Error('Uma prévia está com tipo de mídia inválido.');
- c.media={type:c.media.type,content:str(c.media.content),caption:str(c.media.caption),width:dim(c.media.width,960),height:dim(c.media.height,600)};
+ c.media={type:c.media.type,content:str(c.media.content),caption:str(c.media.caption),width:dim(c.media.width,LEGACY_VIEWPORT.width),height:dim(c.media.height,LEGACY_VIEWPORT.height)};
  if(c.media.type==='url'&&c.media.content&&!safeWeb(c.media.content))throw Error('Use endereço http ou https para a prévia por link.');
  if(c.media.type==='image'&&c.media.content&&!safeImage(c.media.content))throw Error('Uma imagem tem endereço ou formato inválido.');return c;}
  checkId(data);data.documentId=/^[a-zA-Z0-9_.-]{1,96}$/.test(data.documentId||'')?data.documentId:uid('arquivo');data.title=str(data.title,'Meu comparador');data.description=str(data.description);data.revision=Number.isInteger(data.revision)?Math.max(1,data.revision):1;data.updatedAt=str(data.updatedAt,now());data.demo=data.demo===true;
  if(data.themes.length>100)throw Error('O projeto excede 100 temas. Divida em arquivos menores.');
  let total=0;
- data.themes.forEach(t=>{checkId(t);t.title=str(t.title,'Tema');if(!Array.isArray(t.items))throw Error('Um tema está sem a lista de subtemas.');t.items.forEach(i=>{checkId(i);if(++total>1000)throw Error('Use até 1.000 subtemas por arquivo.');i.title=str(i.title,'Subtema');i.goal=str(i.goal);i.constraints=str(i.constraints);i.criteria=arr(i.criteria);i.revision=Number.isInteger(i.revision)?Math.max(1,i.revision):1;i.reference=candidate(i.reference,true);if(!Array.isArray(i.options)||i.options.length>100)throw Error('Cada subtema precisa de uma lista com até 100 alternativas.');i.options=i.options.map(c=>candidate(c));const d=Object.assign(defaultDecision(),i.decision||{});if(!['pending','reference','option','combine','later'].includes(d.mode))throw Error('Um estado de decisão é inválido.');d.optionIds=arr(d.optionIds);if(d.optionIds.some(id=>!i.options.some(o=>o.id===id)))throw Error('Uma decisão aponta para uma alternativa inexistente.');d.includeReference=!!d.includeReference;d.notes=str(d.notes);d.combination=str(d.combination);d.reviewedRevision=Number.isInteger(d.reviewedRevision)?d.reviewedRevision:null;
- if(d.mode==='option'&&d.optionIds.length!==1)throw Error('Uma escolha de alternativa precisa ter exatamente uma opção.');if(d.mode==='combine'&&(new Set(d.optionIds).size+(d.includeReference?1:0)<2||!d.combination.trim()))throw Error('Uma combinação precisa indicar pelo menos duas partes e explicar o que usar.');i.decision=d;normalizeReview(i);i.viewport={width:dim(i.viewport?.width,960),height:dim(i.viewport?.height,600)};});});return data;
+ data.themes.forEach(t=>{checkId(t);t.title=str(t.title,'Tema');if(!Array.isArray(t.items))throw Error('Um tema está sem a lista de subtemas.');t.items.forEach(i=>{checkId(i);if(++total>1000)throw Error('Use até 1.000 subtemas por arquivo.');i.title=str(i.title,'Subtema');i.goal=str(i.goal);i.constraints=str(i.constraints);i.criteria=arr(i.criteria);i.revision=Number.isInteger(i.revision)?Math.max(1,i.revision):1;i.reference=candidate(i.reference,true);if(!Array.isArray(i.options)||i.options.length>100)throw Error('Cada subtema precisa de uma lista com até 100 alternativas.');i.options=i.options.map(c=>candidate(c));const d=Object.assign(defaultDecision(),i.decision||{});if(!['pending','reference','option','combine','later'].includes(d.mode))throw Error('Um estado de decisão é inválido.');d.optionIds=arr(d.optionIds);if(d.optionIds.some(id=>!i.options.some(o=>o.id===id)))throw Error('Uma decisão aponta para uma alternativa inexistente.');d.includeReference=!!d.includeReference;d.notes=str(d.notes);d.combination=str(d.combination);d.reviewedRevision=Number.isInteger(d.reviewedRevision)&&d.reviewedRevision>0?d.reviewedRevision:null;d.invalidated=!!d.invalidated;
+ if(d.reviewedRevision>i.revision||['reference','option','combine'].includes(d.mode)&&d.reviewedRevision!==i.revision)d.invalidated=true;
+ if(d.invalidated)d.reviewedRevision=null;
+ if(d.mode==='option'&&d.optionIds.length!==1)throw Error('Uma escolha de alternativa precisa ter exatamente uma opção.');if(d.mode==='combine'&&(new Set(d.optionIds).size+(d.includeReference?1:0)<2||!d.combination.trim()))throw Error('Uma combinação precisa indicar pelo menos duas partes e explicar o que usar.');i.decision=d;normalizeReview(i);i.viewport={width:dim(i.viewport?.width,LEGACY_VIEWPORT.width),height:dim(i.viewport?.height,LEGACY_VIEWPORT.height)};});});assertHistoryBudget(data);return data;
 }
 function allItems(){return state.themes.flatMap(t=>t.items.map(i=>({theme:t,item:i})));}
 function current(){return allItems().find(x=>x.item.id===ui.itemId)||null;}
-function activeViewport(){const i=current()?.item;return ui.viewportByItem[i?.id]||i?.viewport||{width:960,height:600};}
+function activeViewport(){const i=current()?.item;return ui.viewportByItem[i?.id]||i?.viewport||{...DEFAULT_VIEWPORT};}
 function currentOption(){const i=current()?.item;if(!i||!i.options.length)return null;const id=ui.optionByItem[i.id];return i.options.find(o=>o.id===id)||i.options[0];}
 function decisionText(i){const d=i.decision;if(d.mode==='option')return i.options.find(o=>o.id===d.optionIds[0])?.title||'Opção removida';if(d.mode==='combine')return [...(d.includeReference?['Referência']:[]),...d.optionIds.map(id=>i.options.find(o=>o.id===id)?.title)].join(' + ');return {pending:'Você ainda não escolheu',reference:i.reference.title,later:'Decisão para depois'}[d.mode];}
 function toast(text){const el=$('#toast');el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200);}
@@ -60,9 +65,43 @@ function section(title,html,ico=''){return `<section class="analysis-section"><h
 function openModal(title,subtitle,body,footer='',wide=false){const d=$('#modal');if(d.open)d.close();d.className=wide?'wide':'';modalDraft=null;modalSubmit=null;d.innerHTML=`<form id="dialog-form"><div class="modal-header"><div><h2 id="modal-title">${title}</h2>${subtitle?`<p>${subtitle}</p>`:''}</div>${iconBtn('close-modal','Fechar janela','close')}</div><div class="modal-body">${body}<p class="error-msg" id="modal-error" role="alert" hidden></p></div><div class="modal-footer">${footer||btn('close-modal','Fechar')}</div></form>`;d.showModal();}
 function modalError(message){$('#modal-error').textContent=message;$('#modal-error').hidden=false;$('#modal-error').scrollIntoView({block:'nearest'});}
 function submitFooter(label='Salvar alterações',left=''){return `${left?`<span class="spacer">${left}</span>`:''}${btn('close-modal','Cancelar')}<button class="btn primary" type="submit">${icon('check')}<span>${label}</span></button>`;}
-function editProject(newProject=false){openModal(newProject?'Novo projeto':'Dados do projeto',newProject?'Comece com a mesma estrutura e os seus próprios conteúdos.':'O título aparece no arquivo e nas exportações.',`<div class="form-grid">${field('title','Nome do projeto',newProject?'':state.title,'input','Ex.: Cartazes de uma oficina ou personagens de um jogo.',true)}${field('description','Contexto geral',newProject?'':state.description,'textarea','Qual é o objetivo deste conjunto de comparações?',true)}</div>${newProject?'<div class="notice">Para continuar usando o projeto atual depois, baixe o HTML antes de começar outro.</div>':''}`,submitFooter(newProject?'Criar projeto':'Salvar',newProject?btn('export-html','Baixar projeto atual','download','ghost compact'):''));modalSubmit=async f=>{const title=String(f.get('title')).trim();if(!title)throw Error('Dê um nome ao projeto.');if(newProject){await store.write(state,':anterior').catch(()=>{throw Error('Não foi possível manter uma cópia antes da troca.')});const item=defaultItem();item.title='Primeira comparação';state={schemaVersion:1,templateVersion:'2.0',id:uid('projeto'),documentId:embedded.documentId,title,description:String(f.get('description')),revision:1,updatedAt:now(),demo:false,themes:[{id:uid('tema'),title:'Meu primeiro tema',items:[item]}]};resetProjectUI();ui.search='';}else{state.title=title;state.description=String(f.get('description'));}changed();$('#modal').close();renderShell();toast(newProject?'Projeto criado. Adicione a sua referência.':'Dados atualizados.');};}
+// Trocas do projeto só aparecem na interface depois de atual+anterior gravados.
+async function commitLocalDocument(next,previous){
+ if(locked)throw Error('Aguarde a gravação em andamento.');
+ locked=true;
+ const controls=$$('button,input,textarea,select',$('#modal')).filter(el=>!el.disabled);
+ controls.forEach(el=>el.disabled=true);
+ try{await store.advance(next,previous)}finally{locked=false;controls.forEach(el=>el.disabled=false)}
+}
+function editProject(newProject=false){
+ openModal(newProject?'Novo projeto':'Dados do projeto',newProject?'Comece com a mesma estrutura e os seus próprios conteúdos.':'O título aparece no arquivo e nas exportações.',`<div class="form-grid">${field('title','Nome do projeto',newProject?'':state.title,'input','Ex.: Cartazes de uma oficina ou personagens de um jogo.',true)}${field('description','Contexto geral',newProject?'':state.description,'textarea','Qual é o objetivo deste conjunto de comparações?',true)}</div>${newProject?'<div class="notice">Para continuar usando o projeto atual depois, baixe o HTML antes de começar outro.</div>':''}`,submitFooter(newProject?'Criar projeto':'Salvar',newProject?btn('export-html','Baixar projeto atual','download','ghost compact'):''));
+ modalSubmit=async f=>{
+  const title=String(f.get('title')).trim();if(!title)throw Error('Dê um nome ao projeto.');
+  if(newProject){
+   const item=defaultItem();item.title='Primeira comparação';
+   const next=validate({schemaVersion:1,templateVersion:'2.0',id:uid('projeto'),documentId:embedded.documentId,title,description:String(f.get('description')),revision:1,updatedAt:now(),demo:false,themes:[{id:uid('tema'),title:'Meu primeiro tema',items:[item]}]});
+   await commitLocalDocument(next,copy(state));state=next;dirtyExport=true;storageOK=true;writing++;lastSave='Rascunho salvo neste navegador';resetProjectUI();ui.search='';
+  }else{
+   const description=String(f.get('description'));
+   if(state.title===title&&state.description===description){$('#modal').close();return}
+   state.title=title;state.description=description;changed();
+  }
+  $('#modal').close();renderShell();toast(newProject?'Projeto criado. Adicione a sua referência.':'Dados atualizados.');
+ };
+}
 function editTheme(id=null){const theme=state.themes.find(t=>t.id===id);openModal(theme?'Editar tema':'Adicionar tema','Agrupe comparações relacionadas. Cada tema pode ter vários subtemas.',field('title','Nome do tema',theme?.title||'','input','Ex.: Interface, Personagens, Câmera ou Identidade visual.',true),submitFooter(theme?'Salvar tema':'Criar tema',theme&&!theme.items.length?btn('delete-theme','Excluir tema vazio','trash','ghost compact danger',`data-id="${esc(theme.id)}"`):''));modalSubmit=f=>{const title=String(f.get('title')).trim();if(!title)throw Error('Informe o nome do tema.');if(theme)theme.title=title;else{const item=defaultItem();item.title='Primeira comparação';const t={id:uid('tema'),title,items:[item]};state.themes.push(t);ui.itemId=item.id;ui.page='compare';}changed();$('#modal').close();renderNav();renderView();};}
-function editItem(themeId=null){const existing=themeId?null:current()?.item,theme=themeId?state.themes.find(t=>t.id===themeId):current()?.theme;if(!theme)return;const i=existing||defaultItem();openModal(existing?'Organizar subtema':'Adicionar subtema','Cada subtema concentra uma decisão, uma referência e suas alternativas.',`<div class="form-grid">${field('title','Nome do subtema',existing?i.title:'','input','Ex.: Navegação lateral, Proporção do veículo ou Cores.',true)}${field('navTitle','Rótulo curto no menu',i.navTitle||'')}<div class="field"><label for="initial-mode">Modo inicial</label><select id="initial-mode" name="preferredMode">${selectOptions({auto:'Automático',...modes},i.preferredMode||'auto')}</select></div>${field('goal','O que observar?',i.goal,'textarea','Oriente a comparação em uma frase.',true)}${field('constraints','Limites: manter / pode mudar',i.constraints,'textarea','Ex.: manter conteúdo, botões e identidade; mudar apenas a organização.',true)}${field('criteria','Critérios comuns',i.criteria.join('\n'),'textarea','Um por linha. Ex.: legibilidade, fidelidade à referência, facilidade de uso.',true)}${field('width','Largura interna das prévias',i.viewport.width,'number','Entre 200 e 3.840 pixels.')}${field('height','Altura interna das prévias',i.viewport.height,'number','O mesmo tamanho será usado nas duas colunas.')}</div>`,submitFooter(existing?'Salvar subtema':'Criar subtema',existing?btn('duplicate-item','Duplicar','copy','ghost compact'):''),true);modalSubmit=f=>{const title=String(f.get('title')).trim();if(!title)throw Error('Informe o nome do subtema.');const w=Number(f.get('width')),h=Number(f.get('height'));if(w<200||w>3840||h<200||h>3840)throw Error('Use largura e altura de 200 a 3.840 pixels.');Object.assign(i,{title,navTitle:String(f.get('navTitle')||'').trim(),preferredMode:String(f.get('preferredMode')||'auto'),goal:String(f.get('goal')),constraints:String(f.get('constraints')),criteria:lines(f.get('criteria')),viewport:{width:w,height:h}});if(!existing){theme.items.push(i);ui.itemId=i.id;ui.page='compare';}else i.revision++;delete ui.viewportByItem[i.id];delete ui.modes[i.id];changed();$('#modal').close();renderNav();renderView();};}
+function editItem(themeId=null){const existing=themeId?null:current()?.item,theme=themeId?state.themes.find(t=>t.id===themeId):current()?.theme;if(!theme)return;const i=existing||defaultItem();openModal(existing?'Organizar subtema':'Adicionar subtema','Cada subtema concentra uma decisão, uma referência e suas alternativas.',`<div class="form-grid">${field('title','Nome do subtema',existing?i.title:'','input','Ex.: Navegação lateral, Proporção do veículo ou Cores.',true)}${field('navTitle','Rótulo curto no menu',i.navTitle||'')}<div class="field"><label for="initial-mode">Modo inicial</label><select id="initial-mode" name="preferredMode">${selectOptions({auto:'Automático',...modes},i.preferredMode||'auto')}</select></div>${field('goal','O que observar?',i.goal,'textarea','Oriente a comparação em uma frase.',true)}${field('constraints','Limites: manter / pode mudar',i.constraints,'textarea','Ex.: manter conteúdo, botões e identidade; mudar apenas a organização.',true)}${field('criteria','Critérios comuns',i.criteria.join('\n'),'textarea','Um por linha. Ex.: legibilidade, fidelidade à referência, facilidade de uso.',true)}${field('width','Largura interna das prévias',i.viewport.width,'number','Entre 200 e 3.840 pixels.')}${field('height','Altura interna das prévias',i.viewport.height,'number','O mesmo tamanho será usado nas duas colunas.')}</div>`,submitFooter(existing?'Salvar subtema':'Criar subtema',existing?btn('duplicate-item','Duplicar','copy','ghost compact'):''),true);modalSubmit=f=>{
+ const title=String(f.get('title')).trim();if(!title)throw Error('Informe o nome do subtema.');
+ const w=Number(f.get('width')),h=Number(f.get('height'));if(!Number.isFinite(w)||!Number.isFinite(h)||w<200||w>3840||h<200||h>3840)throw Error('Use largura e altura de 200 a 3.840 pixels.');
+ const previous=state,next=copy(state),targetTheme=next.themes.find(t=>t.id===theme.id),target=existing?targetTheme.items.find(q=>q.id===i.id):copy(i);
+ Object.assign(target,{title,navTitle:String(f.get('navTitle')||'').trim(),preferredMode:String(f.get('preferredMode')||'auto'),goal:String(f.get('goal')),constraints:String(f.get('constraints')),criteria:lines(f.get('criteria')),viewport:{width:w,height:h}});
+ if(existing&&equal(target,i)){$('#modal').close();toast('Nenhuma alteração no subtema.');return}
+ if(existing)target.revision++;else targetTheme.items.push(target);
+ state=validate(mergeDocumentReview(previous,next));
+ if(!existing){ui.itemId=target.id;ui.page='compare'}
+ delete ui.viewportByItem[target.id];delete ui.modes[target.id];changed();$('#modal').close();renderNav();renderView();
+ };}
+
 function editCandidate(reference=false,isNew=false,roundId=null){
  const i=current()?.item;if(!i)return;const original=reference?i.reference:isNew?defaultCandidate():currentOption();if(!original)return;const d=copy(original);
  const typeOptions=[['empty','Sem prévia por enquanto'],['image','Imagem'],['html','HTML — tela ou prévia 3D'],['url','Link de página / prévia externa']];
@@ -75,14 +114,17 @@ function editCandidate(reference=false,isNew=false,roundId=null){
  if(mtype==='image'&&!content)throw Error('Escolha um arquivo de imagem ou informe seu endereço.');
  Object.assign(d,{title,nature:String(f.get('nature')),version:String(f.get('version')).trim(),summary:String(f.get('summary')),source:String(f.get('source')),media:{type:mtype,content,caption:String(f.get('caption')),width:i.viewport.width,height:i.viewport.height}});
  if(!reference){for(const k of ['changes','preserved','benefits','tradeoffs'])d[k]=lines(f.get(k));for(const k of ['rationale','evidence'])d[k]=String(f.get(k));d.recommended=f.get('recommended')==='on';}
- if(isNew && i.options.length>=100)throw Error('Limite de 100 alternativas por pergunta.');
-  if(!isNew && (d.media.content!==original.media.content||d.media.type!==original.media.type)){
-   if(d.marks?.length) d.archivedMarks=[...(d.archivedMarks||[]),...d.marks];d.marks=[];delete d.parts;
-  }
-  if(roundId){d.roundId=roundId;bindResponse(i,roundId,[d]);}
-  if(reference)i.reference=d;else if(isNew)i.options.push(d);else i.options[i.options.findIndex(x=>x.id===d.id)]=d;
- ui.optionByItem[i.id]=reference?currentOption()?.id:d.id;changed(true);$('#modal').close();renderNav();renderView();toast(reference?'Referência atualizada explicitamente.':'Alternativa salva.');};
+ if(isNew&&i.options.length>=100)throw Error('Limite de 100 alternativas por pergunta.');
+ if(!isNew&&!roundId&&equal(d,original)){$('#modal').close();toast('Nenhuma alteração na alternativa.');return}
+ if(!isNew&&(d.media.content!==original.media.content||d.media.type!==original.media.type))delete d.parts;
+ const previous=state,next=copy(state),target=next.themes.flatMap(t=>t.items).find(q=>q.id===i.id);
+ if(roundId){d.roundId=roundId;bindResponse(target,roundId,[d])}
+ if(reference)target.reference=d;else if(isNew)target.options.push(d);else target.options[target.options.findIndex(x=>x.id===d.id)]=d;
+ target.revision++;
+ state=validate(mergeDocumentReview(previous,next));
+ ui.optionByItem[i.id]=reference?currentOption()?.id:d.id;changed();$('#modal').close();renderNav();renderView();toast(reference?'Referência atualizada explicitamente.':'Alternativa salva.');};
 }
+
 function captureMediaDraft(){
  if(!modalDraft)return;const t=modalDraft.mediaType,m=copy(modalDraft.candidate.media);m.type=t;if(t==='html'||t==='url')m.content=$('#f-media-content')?.value||'';if(t==='image'){const url=$('#f-image-url')?.value.trim();if(url)m.content=url;}modalDraft.mediaCache[t]=m;
 }

@@ -1,5 +1,7 @@
 # Comparador GS para DeepSeek Harness — revisão 2.0.0-alpha.7
 
+> **Registro histórico da alpha.7.** A rodada R2 encontrou contraexemplos às garantias gerais e reviu a conclusão de prontidão desta candidata. Consulte `REVISAO-2.0.0-alpha.8.md` para as correções, testes de regressão e limitações atuais. O restante deste arquivo conserva o relato da primeira implementação.
+
 **Data:** 18 de dezembro de 2026.  
 **Escopo:** abrir com menos trabalho repetido e continuar a mesma comparação, preservando itens, escolhas e histórico.  
 **Estado:** implementação e validação de bancada concluídas; candidata experimental preparada para instalação. Não foi instalada na sessão real do usuário.

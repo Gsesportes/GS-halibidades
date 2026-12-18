@@ -23,7 +23,8 @@ function renderShell(){
   <input type="file" id="json-import" accept=".json,application/json,.html,.htm" hidden><input type="file" id="reply-import" accept=".json,application/json" hidden>`;
   $('#project-title').textContent=state.title;$('#nav-search').value=ui.search;setSaveLabel();
   $('#modal').addEventListener('close',()=>{if(!$('#modal').open){$('#modal').innerHTML='';modalSubmit=null;modalDraft=null}});
-  $('#modal').addEventListener('submit',async e=>{e.preventDefault();try{await modalSubmit?.(new FormData(e.target))}catch(err){if($('#modal')?.open)modalError(err.message);else toast(err.message)}});
+  $('#modal').addEventListener('cancel',e=>{if(locked)e.preventDefault()});
+  $('#modal').addEventListener('submit',async e=>{e.preventDefault();if(locked)return;try{await modalSubmit?.(new FormData(e.target))}catch(err){if($('#modal')?.open)modalError(err.message);else toast(err.message)}});
   renderNav();renderView();
 }
 function renderNav(){

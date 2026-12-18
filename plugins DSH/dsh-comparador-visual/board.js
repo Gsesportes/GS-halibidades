@@ -1,5 +1,26 @@
-// Não remontar documentos ao trocar de alternativa, ampliar ou alterar o enquadramento.
-let deck=null,ro=null;
+// Preservar documentos durante a comparação visível. Ocultar a área local suspende
+// os quadros executáveis; controles, formulários e decisões permanecem no comparador.
+let deck=null,ro=null,previewsSuspended=false;
+function suspendedPreview(v){
+  v.plane.innerHTML='<div class="preview-empty"><strong>Prévia pausada</strong><p>Ao voltar, a prévia será reiniciada.</p></div>';
+}
+function suspendPreviews(){
+  previewsSuspended=true;
+  if(edgeFrame){cancelAnimationFrame(edgeFrame);edgeFrame=0}
+  for(const v of deck?.tiles.values()||[]){
+    if(!v.frame)continue;
+    // Removing the iframe destroys timers, media and WebGL contexts inside it.
+    v.frame.remove();v.frame=null;v.loaded=false;v.suspended=true;suspendedPreview(v);
+  }
+}
+function resumePreviews(){
+  const wasSuspended=previewsSuspended;previewsSuspended=false;let restarted=false;
+  for(const v of deck?.tiles.values()||[]){
+    if(!v.suspended||v.el.hidden)continue;
+    mount(v,v.consent);restarted=true;
+  }
+  if(wasSuspended){resizeDeck();if(restarted)toast('Prévias retomadas. A interação dentro delas foi reiniciada.')}
+}
 const pairImages=()=>current()?.item.reference.media.type==='image'&&currentOption()?.media.type==='image';
 const activeMode=()=>deck?.mode;
 function preferred(i){
@@ -45,7 +66,8 @@ function createTile(c){
   return v;
 }
 function mount(v,consent=false){
-  const {c,plane}=v,m=c.media;plane.replaceChildren();v.loaded=false;
+  const {c,plane}=v,m=c.media;plane.replaceChildren();v.loaded=false;v.frame=null;v.img=null;v.suspended=false;v.consent=!!consent;
+  if(previewsSuspended&&m.content&&['html','url'].includes(m.type)){v.suspended=true;suspendedPreview(v);return}
   if(!m.content||m.type==='empty'){
     plane.innerHTML=`<div class="preview-empty">${icon('image')}<strong>${esc(c.summary||'Sem prévia')}</strong>${btn('edit-tile','Adicionar conteúdo','plus','compact',`data-id="${c.id}"`)}</div>`;return;
   }
@@ -87,14 +109,14 @@ function sizeStage(v){
   stage.classList.toggle('draggable',!!img&&(dx>0||dy>0));
 }
 function resizeDeck(){
-  if(!deck)return;
+  if(!deck||previewsSuspended)return;
   for(const tile of deck.tiles.values())if(!tile.el.hidden)sizeStage(tile);
   queueEdges();
 }
 // As duas setas acompanham a janela sem remontar os cartões ou a página.
 let edgeFrame=0;
 function queueEdges(){
-  if(edgeFrame||!deck||!document.getElementById('option-edges'))return;
+  if(edgeFrame||!deck||previewsSuspended||!document.getElementById('option-edges'))return;
   edgeFrame=requestAnimationFrame(()=>{
     edgeFrame=0;
     const nav=$('#option-edges');if(!nav||!deck)return;
@@ -140,7 +162,10 @@ function layout(){
   let visible=[i.reference,...(o?[o]:[])];
   if(mode==='quick'){const start=Math.floor(Math.max(0,i.options.indexOf(o))/4)*4;visible=[i.reference,...i.options.slice(start,start+4)]}
   if(mode==='experiment')visible=[ui.experiment?i.reference:o||i.reference];
-  for(const c of visible)if(!deck.tiles.has(c.id))createTile(c);
+  for(const c of visible){
+    if(!deck.tiles.has(c.id))createTile(c);
+    else{const tile=deck.tiles.get(c.id);if(tile.suspended&&!previewsSuspended)mount(tile,tile.consent)}
+  }
   for(const {el,c} of deck.tiles.values()){
     el.hidden=!visible.includes(c);el.style.order=visible.indexOf(c);el.classList.toggle('active-tile',o===c);el.classList.toggle('original-tile',i.reference===c);
   }

@@ -13,6 +13,9 @@ const humanPacket=packet=>packet.questions.map(row=>{
 const style='border:1px solid #cfd4e0;border-radius:8px;padding:9px 12px;cursor:pointer;font:600 14px system-ui;color:#303255;background:white';
 function node(tag,label='',css=''){const el=document.createElement(tag);el.textContent=label;el.style.cssText=css;return el}
 const linkedDraftKey=request=>'gs-dsh:project:3:'+JSON.stringify([request.sessionId,request.project]);
+// Uma reabertura aguarda o último envio do quadro em encerramento. O controlador
+// sobrevive à desmontagem React apenas até a fila de gravação se confirmar.
+const closingDrafts=new Map();
 function draftEnvelope(doc,request,round,hasPrevious=false){
   return {format:'gs-draft/3',sessionId:request.sessionId,project:request.project,cardId:request.cardId,
     seq:request.seq,round,updatedAt:doc.updatedAt,hasPrevious,doc};
@@ -43,18 +46,54 @@ async function openPanel(ref,call,life,dock=null){
   const openingLabel=node('p','Carregando a comparação salva…');const activity=node('div');
   activity.setAttribute('data-gs-activity','');activity.setAttribute('role','progressbar');activity.setAttribute('aria-label','Abrindo comparação');
   opening.append(openingLabel,activity);head.append(label,close);modal.append(head,opening);
-  let base,store,latestDoc,previousDraft=null,attempt=null,working=false,closing=false,closed=false,waiting=Promise.resolve(),error=false;
+  let base,store,latestDoc,previousDraft=null,attempt=null,working=false,closing=false,closed=false,waiting=Promise.resolve(),error=false,retiring=false,drainResolve,drainTimer;
+  const reading=new AbortController(),draftKey=linkedDraftKey(request);
   const tell=data=>frame.contentWindow?.postMessage(data,'*');
   let slowTimer;
-  const dispose=()=>{if(closed)return;closed=true;clearTimeout(slowTimer);window.removeEventListener('message',receive);life.removeEventListener('abort',done);if(!dock&&modal.open)modal.close();modal.remove()};
+  const dispose=()=>{if(closed)return;closed=true;reading.abort();clearTimeout(slowTimer);clearTimeout(drainTimer);window.removeEventListener('message',receive);life.removeEventListener('abort',retire);if(!dock&&modal.open)modal.close();modal.remove();drainResolve?.()};
   const done=()=>{if(closed)return;dispose();if(dock&&!life.aborted)dock.onReturn()};
+  function recoverClosing(message){
+    clearTimeout(drainTimer);closing=false;error=true;close.disabled=false;close.textContent='Fechar sem salvar';label.textContent=message;label.setAttribute('role','alert');
+    // A edição ainda incerta continua no próprio quadro, disponível para
+    // exportação. Só o usuário pode descartá-la fechando sem salvar.
+    modal.style.cssText=fill+';position:fixed;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);background:white;z-index:2147483647';drainResolve?.();
+  }
+  function retire(){
+    reading.abort();
+    if(closed||retiring)return;
+    if(!frame.isConnected||!base){done();return}
+    retiring=true;closing=true;
+    // React pode remover o alvo assim que sua limpeza retornar. Preserve o
+    // quadro e seu receptor por este curto envio, fora daquele alvo.
+    if(dock){
+      modal.style.cssText+=';position:fixed;left:-10000px;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none';
+      if(typeof document.body.moveBefore==='function')document.body.moveBefore(modal,null);
+      else{
+        // append reinicia iframes em navegadores sem movimentação preservada.
+        // Recrie com o último snapshot já recebido, nunca com a base antiga.
+        frame.srcdoc=panelSource(latestDoc);frame.addEventListener('load',()=>{if(!closed&&closing)tell({gs:'flush'})},{once:true});document.body.append(modal);
+      }
+    }
+    const drained=new Promise(resolve=>{drainResolve=resolve});closingDrafts.set(draftKey,drained);
+    drained.finally(()=>{if(closingDrafts.get(draftKey)===drained)closingDrafts.delete(draftKey)});
+    tell({gs:'flush'});
+    // Um quadro travado não bloqueia toda abertura indefinidamente. Torne a
+    // edição recuperável visível em vez de apagar silenciosamente sua janela.
+    drainTimer=setTimeout(async()=>{
+      await waiting.catch(()=>{});
+      if(!closed)recoverClosing('Encerramento sem confirmação. Esta edição foi mantida na tela; baixe uma cópia antes de fechar.');
+    },5000);
+  }
   async function receive(e){
     if(!frame.contentWindow||e.source!==frame.contentWindow||!modal.isConnected||!e.data)return;
     const m=e.data;
     if(m.gs==='draft'&&m.doc?.id===base.doc.id&&m.doc.documentId===base.doc.id){
       latestDoc=m.doc;waiting=store.write(draftEnvelope(m.doc,request,base.round,!!previousDraft));try{await waiting;error=false;tell({gs:'stored',ok:true,n:m.n})}catch{error=true;tell({gs:'stored',ok:false,n:m.n})}
     }else if(m.gs==='flushed'&&closing){
-      await waiting.catch(()=>{});if(error){closing=false;close.disabled=false;close.textContent='Fechar sem salvar';label.textContent='Não foi possível guardar o rascunho. Baixe o HTML.'}else done();
+      await waiting.catch(()=>{});if(error){
+        closing=false;close.disabled=false;close.textContent='Fechar sem salvar';label.textContent='Não foi possível guardar o rascunho. Baixe o HTML.';
+        if(retiring)recoverClosing('A última edição não foi gravada. Esta janela foi preservada; baixe uma cópia antes de fechar.');
+      }else done();
     }else if(m.gs==='confirm'&&!working&&!closing&&confirm.hidden&&m.packet?.project===base.doc.id){
       const pkt=m.packet;if(!Array.isArray(pkt.questions)||pkt.questions.length!==base.doc.themes.flatMap(t=>t.items).length)return;
       const json=JSON.stringify(pkt);
@@ -63,27 +102,31 @@ async function openPanel(ref,call,life,dock=null){
     }
   }
   close.onclick=done;modal.oncancel=e=>{e.preventDefault();done()};
-  life.addEventListener('abort',done,{once:true});
+  life.addEventListener('abort',retire,{once:true});
   (dock?.container||document.body).append(modal);if(!dock)modal.showModal();dock?.onOpening?.();
   // The shell is visible and can be closed while remote/local reads run.
   // No iframe or starter project is initialized until the actual doc arrives.
   try{
-    base=await call({op:'open',...request});if(closed||life.aborted)return;
-    if(!base?.ok)throw Error(base?.reason||'Abra a comparação na conversa de origem.');
+    await closingDrafts.get(draftKey);if(closed||life.aborted)return;
     store=draftStore(linkedDraftKey(request));
+    const [opened,savedHead]=await Promise.all([call({op:'open',...request},reading.signal),store.read('',reading.signal)]);
+    base=opened;if(closed||life.aborted)return;
+    if(!base?.ok)throw Error(base?.reason||'Abra a comparação na conversa de origem.');
     openingLabel.textContent='Recuperando suas alterações locais…';
-    let saved=await store.read(),migrating=false;
+    let saved=savedHead,migrating=false;
     if(!saved){
       // A first upgraded opening may already be a NEW agent card. Locate the
       // last legacy draft for this project, not only the current card's key.
-      saved=await findLinkedLegacy({...request,round:base.round});migrating=!!saved;
+      saved=await findLinkedLegacy({...request,round:base.round},reading.signal);migrating=!!saved;
     }
     if(closed||life.aborted||dock&&!dock.container?.isConnected){dispose();return}
     const {doc,previous}=selectLinkedDraft(saved,base,request);latestDoc=doc;
-    previousDraft=previous||(saved?.hasPrevious?await store.read(':anterior'):null);
+    previousDraft=previous||(saved?.hasPrevious?await store.read(':anterior',reading.signal):null);
     if(closed||life.aborted||dock&&!dock.container?.isConnected){dispose();return}
-    if(previous){
-      await store.write(previous,':anterior');
+    if(!saved||migrating||saved.seq!==request.seq||saved.round!==base.round){
+      const next=draftEnvelope(doc,request,base.round,!!previousDraft);
+      waiting=previous?store.advance(next,previous):store.write(next);
+      await waiting;
       if(closed||life.aborted){dispose();return}
     }
     if(previousDraft?.doc){
@@ -96,11 +139,7 @@ async function openPanel(ref,call,life,dock=null){
     }
     label.textContent='Comparador GS · '+base.doc.title;
     frame.srcdoc=panelSource(doc);opening.remove();modal.append(frame,confirm);
-    if(!saved||migrating||saved.seq!==request.seq||saved.round!==base.round){
-      waiting=store.write(draftEnvelope(doc,request,base.round,!!previousDraft));
-      waiting.catch(()=>{error=true;if(!closed)label.textContent='Comparador GS · rascunho não salvo; baixe uma cópia'});
-    }
-  }catch(e){dispose();throw e}
+  }catch(e){const cancelled=closed||life.aborted;dispose();if(cancelled)return;throw e}
   back.onclick=()=>{if(working)return;confirm.hidden=true;frame.style.display='block';frame.focus()};
   submit.onclick=async e=>{
     if(!e.isTrusted||!attempt||confirm.hidden||working||life.aborted)return;
@@ -137,7 +176,7 @@ const client={inject:['slots','remote','uiConversation'],async apply(ctx){
   const life=new AbortController();const sheet=node('style',panelCSS);document.head.append(sheet);
   ctx.effect(()=>()=>{life.abort();sheet.remove()});ctx.uiConversation.events.register(turnDefinition);await ctx.remote.$mount(wire);if(life.signal.aborted)return;
   await ctx.inject(['slots','remote',`remote.${SERVICE}`],child=>{
-    const call=async request=>{const signal=AbortSignal.any([life.signal,AbortSignal.timeout(15000)]);try{const response=await child.remote[SERVICE].exchange(request,signal);if(response?.ok)return response.value}catch{}return {ok:false,reason:'Sem confirmação do DSH. Verifique a conexão e a conversa de origem.'}};
+    const call=async(request,readSignal)=>{const signal=AbortSignal.any([life.signal,...(request.op==='open'&&readSignal?[readSignal]:[]),AbortSignal.timeout(15000)]);try{const response=await child.remote[SERVICE].exchange(request,signal);if(response?.ok)return response.value}catch(e){if(readSignal?.aborted)throw readSignal.reason||e}return {ok:false,reason:'Sem confirmação do DSH. Verifique a conexão e a conversa de origem.'}};
     const openSide=registerSidebar(child,call);
     function Launcher({card,sessionId}){
       const [status,setStatus]=React.useState('');const [busy,setBusy]=React.useState(false);

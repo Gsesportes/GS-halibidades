@@ -5,7 +5,7 @@ function duplicateQuestion(){
 }
 const editOnly=new Set(['new-theme','edit-theme','delete-theme','new-item','edit-item','duplicate-item','project','new-project','edit-tile','add-option','reply-file','reply-add','import-json','backup']);
 document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-action]');if(!el||el.disabled)return;
+  const el=e.target.closest('[data-action]');if(!el||el.disabled||locked)return;
   const a=el.dataset.action,id=el.dataset.id,i=current()?.item,o=currentOption(),c=i&&byId(i,id);
   if(integrated&&editOnly.has(a))return;
   try{switch(a){
@@ -59,6 +59,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='nav-search'){ui.search=t.value;renderNav()}if(t.id==='slide')slide(t.value)});
 document.addEventListener('change',async e=>{
+  if(locked)return;
   const t=e.target;
   if(t.id==='nav-filter'){ui.filter=t.value;renderNav()}
   if(t.id==='option-review')setReview(currentOption(),t.value);
@@ -81,7 +82,11 @@ window.addEventListener('pagehide',persist);
 window.addEventListener('beforeunload',e=>{persist();if(!storageOK&&dirtyExport){e.preventDefault();e.returnValue=''}});
 window.addEventListener('hashchange',()=>{if(state&&fromLocation())goItem(ui.itemId)});
 window.addEventListener('message',e=>{
-  if(!integrated||e.source!==parent||!e.data)return;
+  if(e.source!==parent||!e.data)return;
+  if(sideWorkspace&&e.data.gs==='workspace-visibility'){
+    e.data.visible===true?resumePreviews():suspendPreviews();return;
+  }
+  if(!integrated)return;
   if(e.data.gs==='stored')saved(e.data.n,!!e.data.ok);
   if(e.data.gs==='flush'){persist();parent.postMessage({gs:'flushed'},'*')}
 });
@@ -96,6 +101,7 @@ async function boot(){
       }
     }else lastSave='No DSH · conferência antes do envio';
     state.templateVersion='2.0';resetProjectUI();fromLocation();renderShell();
+    if(sideWorkspace)parent.postMessage({gs:'workspace-ready'},'*');
   }catch(e){$('#app').innerHTML=`<section class="empty-view"><h1>Não foi possível abrir o projeto</h1><p>${esc(e.message)}</p><p>Nenhuma decisão foi alterada.</p></section>`;console.error(e)}
 }
 boot();

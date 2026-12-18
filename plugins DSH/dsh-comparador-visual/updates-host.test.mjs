@@ -42,7 +42,7 @@ test('Modificar conteúdo aprovado sinaliza revisão somente na pergunta afetada
  const {doc}=await f.host.exchange({...changed.ref,op:'open'}),[q1,q2]=doc.themes.flatMap(t=>t.items);
  assert.equal(q1.decision.mode,'option');assert.notEqual(q1.decision.reviewedRevision,q1.revision);
  assert.equal(q2.decision.reviewedRevision,q2.revision);assert.equal(q2.decision.optionIds[0],'c');
- assert.equal(q1.archivedReviews[0].candidate,'a');
+ assert.equal(q1.archivedDecisions[0].decision.optionIds[0],'a');assert.equal(q1.archivedReviews,undefined,'avaliação individual vazia não ocupa histórico');
  const r=await get(f);checkPacket(r.project,r.review);assert.equal(r.review.questions[0].confirmed,false);
 });
 
@@ -105,4 +105,51 @@ test('Referência só muda explicitamente; agente não consegue fornecer avalia�
  ]){const result=await f.present(UPDATE,patch(operations));assert(!result.result.ok);assert.equal(f.state().projects.exemplo,head)}
  const changed=await update(f,[{op:'replace_reference',question:'q1',reference:option('r1','Referência atualizada')}]);assert.equal(changed.result.project.questions[0].reference.id,'r1');
  assert(projection.stateSchema.safeParse(f.state()).success);
+});
+
+test('R2 A01: Host recusa revisão aprovada do futuro e mantém invalidação em atualizações seguintes',async()=>{
+ const f=fixture(),first=await f.present(PRESENT,initial()),pkt=receipt(first.result.project);approve(pkt.questions[0],'a');
+ const future=structuredClone(pkt);future.questions[0].decision.reviewedRevision=3;future.questions[0].confirmed=false;
+ assert.throws(()=>checkPacket(first.result.project,future),/revisão futura/);
+ await save(f,first.ref,pkt);
+ await update(f,[{op:'update_option',question:'q1',option:'a',changes:{media:{type:'html',content:'<b>Primeira mudança não aprovada</b>'}}}]);
+ for(let n=2;n<=5;n++)await update(f,[{op:'update_option',question:'q1',option:'a',changes:{summary:'Revisão '+n}}],n);
+ const current=await get(f);assert.equal(current.review.questions[0].confirmed,false);assert.equal(current.review.questions[0].decision.invalidated,true);assert.equal(current.review.questions[0].decision.reviewedRevision,null);
+ checkPacket(current.project,current.review);assert.equal(f.events.filter(e=>e.type==='command/done').length,1);
+});
+
+test('R2 A11: conteúdo aceito continua editável depois de avaliação aceita em cota separada',async()=>{
+ const data=initial();data.questions[0].reference.media.content='x'.repeat(90000);data.questions[0].options[0].media.content='';
+ data.questions[0].options[0].media.content='y'.repeat(141200-Buffer.byteLength(JSON.stringify(data)));
+ const f=fixture(),first=await f.present(PRESENT,data);assert(first.result.ok,first.result.reason);
+ const pkt=receipt(first.result.project);for(const q of pkt.questions)for(const c of q.options)c.note='n'.repeat(1400);
+ await save(f,first.ref,pkt);assert(Buffer.byteLength(JSON.stringify(first.result.project))+Buffer.byteLength(JSON.stringify(pkt))>144*1024);
+ await update(f,[{op:'update_project',changes:{title:'Mesmo projeto depois da avaliação'}}]);
+ const current=await get(f);assert(current.ok);assert.equal(current.project.title,'Mesmo projeto depois da avaliação');assert.equal(current.review.questions[0].options[0].note.length,1400);assert.equal(current.project.id,'exemplo');
+});
+
+test('R2 A15: renomear tema conserva pedido e aprovação de conteúdo intacto',async()=>{
+ const f=fixture(),first=await f.present(),pkt=request();const q=pkt.questions[0];
+ q.decision={...q.decision,mode:'option',optionIds:['a'],reviewedRevision:1};q.confirmed=true;
+ await save(f,first.ref,pkt);
+ await update(f,[{op:'update_question',question:'q1',changes:{theme:'Organização visual'}}]);
+ const before=await get(f);assert.equal(before.review.questions[0].rounds[0].pending,true);assert.equal(before.review.questions[0].rounds[0].requestRevision,1);assert.equal(before.review.questions[0].rounds[0].revision,2);assert.equal(before.review.questions[0].confirmed,true);
+ const proposed=await f.present(PROPOSE,{project:'exemplo',question:'q1',request:'rodada_1',options:[option('e'),option('f')]});assert(proposed.result.ok,proposed.result.reason);
+ const after=await get(f);assert.equal(after.review.questions[0].confirmed,true);assert.deepEqual(after.review.questions[0].decision.optionIds,['a']);assert.deepEqual(after.project.questions[0].options.map(c=>c.id),['a','b','e','f']);
+});
+
+test('R2 A15: fonte alterada invalida pedido de forma permanente e erro distingue pedido existente',async()=>{
+ const f=fixture(),first=await f.present();await save(f,first.ref,request());
+ await update(f,[{op:'update_option',question:'q1',option:'a',changes:{media:{type:'html',content:'<b>Fonte alterada</b>'}}}]);
+ await update(f,[{op:'update_question',question:'q1',changes:{theme:'Tema novo'}}],2);
+ const current=await get(f);assert.equal(current.review.questions[0].rounds[0].invalidated,true);assert.equal(current.review.questions[0].rounds[0].pending,false);
+ const rejected=await f.present(PROPOSE,{project:'exemplo',question:'q1',request:'rodada_1',options:[option('e'),option('f')]});assert.equal(rejected.result.ok,false);assert.match(rejected.result.reason,/pedido existe/);
+});
+
+test('R2 A01: resposta de rodada também recusa reutilização de ID excluído',async()=>{
+ const f=fixture();await f.present();const removed=await update(f,[{op:'remove_option',question:'q1',option:'b'}]);
+ const pkt=receipt(removed.result.project);pkt.questions[0].rounds=[{id:'rodada_nova',kind:'variation',instruction:'Outra versão de A',count:1,revision:2,sources:[{id:'a',use:''}],answers:[],pending:true,cancelled:false}];
+ await save(f,removed.ref,pkt);
+ const result=await f.present(PROPOSE,{project:'exemplo',question:'q1',request:'rodada_nova',options:[option('b')]});assert.equal(result.result.ok,false);assert.match(result.result.reason,/ID já foi excluído/);
+ assert.deepEqual((await get(f)).project.questions[0].options.map(c=>c.id),['a']);
 });

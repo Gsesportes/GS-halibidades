@@ -1,18 +1,19 @@
 # Comparador GS
 
-**Plugin experimental para o DeepSeek Harness Web · 2.0.0-alpha.7 · português do Brasil**
+**Plugin experimental para o DeepSeek Harness Web · 2.0.0-alpha.8 · português do Brasil**
 
 Compare botões, imagens, páginas e protótipos HTML. Mantenha a referência à vista, marque detalhes, escolha uma proposta ou peça uma combinação. É possível trabalhar sozinho na barra direita ou responder a um cartão de comparação da conversa. O botão de registro não inicia o agente e não autoriza alterações.
 
-## Revisão alpha.7 — continuidade e abertura
+## Revisão alpha.8 — continuidade, decisões e recuperação
 
-- O agente pode **obter e atualizar o mesmo projeto**, usando operações explícitas por ID. Adicionar uma opção não remove as outras perguntas ou alternativas.
-- Aprovações de conteúdo intacto, preferências, comentários e marcações são conservados. Alterar o conteúdo aprovado sinaliza nova conferência; exclusões explícitas conservam o registro histórico.
-- O rascunho passa a acompanhar a conversa e o projeto, mesmo quando chega um cartão novo. O rascunho antigo compatível é migrado na abertura. Uma confirmação humana mais recente prevalece, com a cópia local anterior disponível para download.
-- A importação de HTML/JSON do **mesmo projeto** mescla os itens por ID. O arquivo pode trazer somente o subconjunto alterado; omissões não viram exclusões. Um formato `gs-update/2` permite operações explícitas, com verificação da revisão esperada.
-- O painel mostra a estrutura de abertura imediatamente, evita montar um comparador local oculto e reutiliza provas de gravação que continuam válidas. O armazenamento rápido também não espera desnecessariamente pelo banco do navegador.
+- O agente pode **obter e atualizar o mesmo projeto**, usando operações explícitas por identificador. Adicionar uma alternativa conserva as outras perguntas, opções e escolhas independentes.
+- Aprovação invalidada não volta a valer por coincidência de numeração. Identificadores de itens excluídos não são reutilizados. Uma nova escolha humana é necessária quando o conteúdo ou contexto aprovado muda.
+- Pedir variações ou combinações conserva a escolha atual. Históricos locais acumulam entre cartões; excluir uma pergunta conserva o que já estava arquivado dentro dela.
+- Editor manual e ferramentas usam a mesma conciliação. Salvar sem mudanças não cria nova revisão. Arquivo antigo não sobrescreve conteúdo atual; sem revisão de origem, a importação aceita somente acréscimos independentes.
+- O banco do navegador é a autoridade de gravação em todos os modos. Duas janelas não sobrescrevem silenciosamente uma à outra; avanço e cópia anterior confirmam juntos. O envio da última escolha é imediato e o encerramento aguarda as gravações já recebidas.
+- A estrutura aparece antes dos dados; leituras remota e local começam em paralelo. Ao ocultar a área manual, suas prévias executáveis são suspensas. Formulários, escolhas e notas do comparador permanecem; a interação interna de uma prévia HTML/3D reinicia na retomada.
 
-Veja [a revisão técnica e as evidências](REVISAO-2.0.0-alpha.7.md). Os testes de bancada não substituem a medição na instalação real do DSH.
+Veja [a revisão técnica e os testes](REVISAO-2.0.0-alpha.8.md). Esta é uma candidata experimental validada em bancada. O tempo total de abertura e a integração ainda precisam ser conferidos na instalação DSH real do usuário.
 
 ## Requisitos
 
@@ -31,11 +32,11 @@ Veja [a revisão técnica e as evidências](REVISAO-2.0.0-alpha.7.md). Os testes
    npm pack --offline --ignore-scripts
    ```
 
-3. Guarde `genesis-dsh-comparador-visual-2.0.0-alpha.7.tgz` em uma pasta estável. No DSH Web, abra **Plugins → Adicionar plugin**. Informe `file:` seguido do caminho absoluto do arquivo `.tgz`. Exemplos de formato:
+3. Guarde `genesis-dsh-comparador-visual-2.0.0-alpha.8.tgz` em uma pasta estável. No DSH Web, abra **Plugins → Adicionar plugin**. Informe `file:` seguido do caminho absoluto do arquivo `.tgz`. Exemplos de formato:
 
    ```text
-   file:C:/plugins/genesis-dsh-comparador-visual-2.0.0-alpha.7.tgz
-   file:/opt/plugins/genesis-dsh-comparador-visual-2.0.0-alpha.7.tgz
+   file:C:/plugins/genesis-dsh-comparador-visual-2.0.0-alpha.8.tgz
+   file:/opt/plugins/genesis-dsh-comparador-visual-2.0.0-alpha.8.tgz
    ```
 
 4. Ative **Comparador GS** e siga as orientações do DSH. Se a aba ainda exibir uma versão anterior, exporte seus rascunhos antes de recarregar. Não instale duas cópias do mesmo plugin. O endereço da coleção no GitHub não é um pacote de instalação. O modo offline dos comandos acima vale para gerar o arquivo. A primeira instalação no DSH pode precisar de internet para resolver dependências.
@@ -50,7 +51,7 @@ Para remover, exporte primeiro seus projetos, desative e remova `@genesis/dsh-co
 
 ## O que fica salvo
 
-- O rascunho usa o armazenamento do navegador, separado por conversa. Não há sincronização própria entre dispositivos. Exporte uma cópia antes de trocar de navegador, limpar dados ou substituir o projeto.
+- O rascunho usa IndexedDB (banco interno do navegador), separado por conversa. Cópias antigas no localStorage (armazenamento simples do navegador) são migradas sem apagar o legado. Se a ordem entre duas cópias antigas não puder ser determinada, o sistema preserva ambas e pede recuperação, em vez de escolher silenciosamente. Não há sincronização própria entre dispositivos. Exporte uma cópia antes de trocar de navegador ou limpar dados.
 - Na revisão vinculada ao chat, o rascunho usa uma identidade estável de conversa + projeto. Um novo cartão do mesmo projeto recebe o retorno local sem substituir seu novo conteúdo pelo conteúdo antigo. Se surgir uma confirmação humana mais recente, ela é a base; a cópia local anterior continua recuperável pelo cabeçalho. Cartões mais antigos não podem sobrescrever uma base mais recente.
 - O **HTML completo** e o JSON do projeto levam as mídias, versões e notas. O **recibo** leva decisões, títulos, comentários, pontos e pedidos de rodada, sem os arquivos de mídia. Quando registrado, passa a fazer parte da conversa e pode ser consultado pelo agente. Confira o conteúdo antes de compartilhar.
 - Use apenas arquivos e protótipos de origem confiável. O importador de projetos aceita o bloco `comparison-data` de um HTML do Comparador ou o JSON exportado. Para prévias de HTML livre, use o editor de referência ou alternativa. As prévias podem executar JavaScript em quadros restritos; isso não torna todo conteúdo seguro. Prefira recursos autocontidos. O painel não oferece carregamento de links externos como prévias. No portátil, abrir links externos pode contatar terceiros.
@@ -73,7 +74,7 @@ Para remover, exporte primeiro seus projetos, desative e remova `@genesis/dsh-co
 }
 ```
 
-Use IDs únicos, até 24 perguntas, 1–12 opções iniciais por pergunta e até 144 KiB no projeto do cartão. Cada mídia aceita até 98.000 caracteres, como HTML autocontido ou imagem PNG, JPEG, WebP, GIF ou AVIF em URL `data:` base64. O recibo tem limite de 96 KiB. Para material grande, divida a revisão.
+Use identificadores únicos, até 24 perguntas, 1–12 opções iniciais por pergunta e até 60 alternativas após atualizações. As cotas são separadas: conteúdo ativo de até 144 KiB; avaliação de até 96 KiB; histórico arquivado de até 2 MiB. KiB equivale a 1.024 bytes e MiB a 1.048.576 bytes. Cada mídia aceita até 98.000 caracteres, como HTML autocontido ou imagem PNG, JPEG, WebP, GIF ou AVIF incorporada em `data:` base64. O histórico evita entradas vazias e consolida repetições preservando as revisões de origem. Ao atingir a cota de histórico único, a operação é recusada sem substituir a versão atual. Exportar conserva uma cópia; esta versão não oferece compactação de registros históricos únicos.
 
 `comparador_consultar` recebe `{"project":"botoes"}` e lê o último registro confirmado da conversa, não o rascunho. Quando o usuário pedir novas versões, `comparador_propor` recebe `project`, `question`, `request` e `options` para responder a uma rodada pendente. Use o último cartão e entregue todas as propostas da rodada juntas (1–4). O registro exige conferência explícita pelo proprietário na conversa de origem.
 
@@ -123,7 +124,7 @@ Escolhas ainda não registradas no chat permanecem no rascunho do navegador e n�
 
 Use o mesmo objeto de operações com o campo adicional `"format":"gs-update/2"`. Importe em **Arquivo → Importar HTML GS ou JSON**. O comparador mostra o resumo antes de aplicar à mesma comparação. Para responder a uma rodada, continue usando `gs-response/2`.
 
-Um HTML/JSON completo com o mesmo ID segue a mescla aditiva e conserva os itens omitidos e o retorno local. A referência só muda com `replace_reference`. Outro ID abre outro projeto mediante a ação de abertura. **Restaurar antes da troca** continua sendo uma substituição explícita, para permitir voltar à cópia anterior.
+Um HTML/JSON completo com o mesmo identificador segue a mescla aditiva e conserva os itens omitidos e o retorno local, desde que sua revisão de origem ainda seja a atual. Sem `revision` ou `expectedRevision`, somente acréscimos independentes são aceitos; editar itens existentes exige uma base atual. A referência só muda com `replace_reference`. Outro identificador abre outro projeto mediante a ação de abertura. **Restaurar antes da troca** continua sendo uma substituição explícita. A troca e sua cópia anterior são gravadas juntas antes de a interface apresentar o resultado.
 
 Exclusões movem decisões, observações e rodadas relacionadas para o histórico arquivado. O histórico registra os IDs e títulos, sem manter outra cópia de todas as mídias removidas. Exporte o HTML completo antes de uma exclusão se precisar guardar também os arquivos de mídia anteriores.
 
@@ -132,7 +133,7 @@ Exclusões movem decisões, observações e rodadas relacionadas para o históri
 - `node build.mjs` regenera `client.js` a partir dos fontes. Não edite o gerado diretamente. `node build.mjs --portable` cria `Comparador-GS-portatil.html` para uso independente, sem registro no chat.
 - Para desenvolver, instale as dependências de teste com `npm install --ignore-scripts`. `npm test` verifica Host e SDK. Para os testes de interface, instale o Chromium do Playwright com `npx playwright install chromium` ou defina `CHROMIUM_EXECUTABLE_PATH` para uma instalação compatível e execute `npm run test:browser`. A suíte usa projetos sintéticos e um serviço de teste; não precisa de conta, de conversa real nem de modelo. Saídas locais em `test-results/`.
 - `npm test` também verifica as operações incrementais, a reconciliação de rascunhos, as importações parciais e os caminhos de abertura. `node performance-benchmark.mjs` mede somente a prova de armazenamento; a opção `--baseline=/caminho/durability-anterior.mjs` compara com uma cópia da versão anterior.
-- O pacote de instalação contém o cliente compilado com exemplos, o Host, metadados, o manual e a licença. Os arquivos de desenvolvimento ficam no repositório. Dependências do DSH não são incluídas no pacote.
+- O pacote de instalação contém o cliente compilado com exemplos, o Host (serviço do plugin), metadados, o manual e a licença. Os arquivos de desenvolvimento ficam no repositório. Dependências do DSH não são incluídas no pacote.
 
 ## Licença
 
