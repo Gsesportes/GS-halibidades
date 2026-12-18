@@ -32,6 +32,10 @@ function normalizeReview(i){
     if(!r||!safeId(r.id)||seen.has(r.id)||!['combine','variation'].includes(r.kind)||!text(r.instruction)||!Number.isInteger(r.revision)||!Array.isArray(r.sources)||!r.sources.length||!r.sources.every(s=>s&&byId(i,s.id)&&typeof s.use==='string')||!Array.isArray(r.answers)||!r.answers.every(a=>i.options.some(o=>o.id===a)))throw Error('Confira a origem das alternativas na rodada importada.');
     seen.add(r.id);r.count=Number.isInteger(r.count)?cap(r.count,1,4):1;r.cancelled=!!r.cancelled;
   }
+  for(const key of ['archivedRounds','archivedDecisions','archivedReviews']){
+    if(i[key]==null)continue;
+    if(!Array.isArray(i[key])||i[key].length>150||i[key].some(value=>!value||typeof value!=='object'||Array.isArray(value)))throw Error('Histórico arquivado inválido. A cópia anterior foi preservada.');
+  }
 }
 const isStale=i=>['reference','option','combine'].includes(i.decision.mode)&&i.decision.reviewedRevision!==i.revision;
 const isDecided=i=>['reference','option'].includes(i.decision.mode)&&!isStale(i);

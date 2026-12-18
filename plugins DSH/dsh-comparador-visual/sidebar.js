@@ -36,7 +36,7 @@ function LinkedReview({sessionId,params,call,onReturn}){
   const {id,project,seq}=params;
   React.useEffect(()=>{
     const abort=new AbortController();const card={id,seq,project:{id:project}};
-    setMessage(null);openPanel({sessionId,card},call,abort.signal,{container:target.current,onReturn})
+    setMessage(null);openPanel({sessionId,card},call,abort.signal,{container:target.current,onReturn,onOpening:()=>setMessage('')})
       .then(()=>{if(!abort.signal.aborted)setMessage('')})
       .catch(e=>{if(!abort.signal.aborted)setMessage(e.message)});
     return ()=>abort.abort();
@@ -52,9 +52,13 @@ function ComparisonTab({sessionId,useTabInfo,call}){
   const onReturn=React.useCallback(()=>setReturned(navigation),[navigation]);
   const params=navigation?.params;
   const linked=navigation!==returned&&validKey(params?.project)&&wireId(params?.id)&&Number.isSafeInteger(params?.seq);
+  const [localSession,setLocalSession]=React.useState(null);
+  React.useEffect(()=>{if(!linked&&wireId(sessionId))setLocalSession(sessionId)},[linked,sessionId]);
   if(!wireId(sessionId))return h('p',null,'Abra uma conversa para iniciar uma comparação.');
   return h('div',{'data-gs-sidebar':'true',style:{width:'100%',height:'100%',minWidth:0,minHeight:0,overflow:'hidden'}},
-    h(LocalWorkspace,{key:sessionId,sessionId,hidden:linked}),
+    // Do not boot an invisible second comparator while opening a chat review.
+    // Once visited, keep the local frame mounted so its controls retain state.
+    !linked||localSession===sessionId?h(LocalWorkspace,{key:sessionId,sessionId,hidden:linked}):null,
     linked?h(LinkedReview,{key:JSON.stringify([sessionId,params.id,params.seq]),sessionId,params,call,onReturn}):null);
 }
 function registerSidebar(scope,call){

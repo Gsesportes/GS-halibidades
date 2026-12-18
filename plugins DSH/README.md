@@ -7,7 +7,7 @@ Plugins do DeepSeek Harness selecionados para compartilhamento pela Gênesis Spo
 | Plugin | Versão | Estado | Código |
 | --- | --- | --- | --- |
 | Foco de leitura | `0.2.0-alpha.1` | Candidata experimental | [Abrir pasta](dsh-bionic-reading/) |
-| Comparador GS | `2.0.0-alpha.6` | Candidata experimental | [Abrir pasta](dsh-comparador-visual/) |
+| Comparador GS | `2.0.0-alpha.7` | Candidata experimental | [Abrir pasta](dsh-comparador-visual/) |
 
 ## Foco de leitura
 

@@ -1,5 +1,6 @@
 import { dirname, isAbsolute } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import { createHash } from 'node:crypto';
 
 // Adapter pinned to the JSONL backend of DSH 0.2.2-rc.5. The public
 // SessionStore.flush boolean means "at least one listener", not "a writer".
@@ -27,7 +28,26 @@ const sameSession=(session,header,firstOwn)=>session.inheritedEventCount===first
 /** Native storage proof. Only explicit sends may request a write checkpoint. */
 export function createReceiptDurability(ctx,projection) {
   const reading=new Map();
+  // Cache only a positive proof already obtained from committed bytes. A live
+  // JSONL writer is append-only within its identity/cursor. This is NOT a cache
+  // of the projection as storage authority: a changed boundary must be read
+  // again, cold reads still hold their lease, and commits always flush/read.
+  const witnessed=new WeakMap();
   const current=backend=>jsonlBackend(ctx)?.identity===backend.identity;
+  const fingerprint=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  function boundary(backend,session) {
+    const writer=backend.tracker.writers.get(session.id);
+    if (!isWriter(writer,session.id) || writer.state.materialized!==true
+      || !sameSession(session,writer.header,writer.inheritedEventCount)) {
+      if (writer && typeof writer==='object') witnessed.delete(writer);
+      return;
+    }
+    const old=witnessed.get(writer),cursor=writer.state.cursor;
+    if (old && (old.backend!==backend || old.identity!==backend.identity || old.cursor!==cursor
+      || old.firstOwn!==writer.inheritedEventCount
+      || !isDeepStrictEqual(old.header,comparableHeader(writer.header)))) witnessed.delete(writer);
+    return {writer,cursor};
+  }
 
   async function fold(backend,id,signal,boundary) {
     // The backend's validated read path also exposes recoveredTail. Its public
@@ -42,7 +62,7 @@ export function createReceiptDurability(ctx,projection) {
       const event=events[i];
       if (event.type==='command/run' || event.type==='command/done') state=projection.apply(state,event);
     }
-    return {header,firstOwn,state};
+    return {header,firstOwn,state,end};
   }
 
   async function readPrefix(backend,id,signal) {
@@ -50,7 +70,9 @@ export function createReceiptDurability(ctx,projection) {
     if (writer!==undefined) {
       // A null claim is opening a writer and cannot vouch for any prefix yet.
       if (!isWriter(writer,id) || writer.state.materialized!==true) return;
-      return fold(backend,id,signal,writer.state.cursor);
+      const cursor=writer.state.cursor;
+      const result=await fold(backend,id,signal,cursor);
+      return result&&{...result,writer,cursor};
     }
 
     // Cold conversations have no local writer. Hold the backend's per-session
@@ -71,10 +93,11 @@ export function createReceiptDurability(ctx,projection) {
   }
 
   async function readShared(backend,id,signal) {
-    const inFlight=reading.get(id);
-    if (inFlight?.identity===backend.identity && inFlight.signal===signal) return inFlight.promise;
+    const inFlight=reading.get(id),writer=backend.tracker.writers.get(id),cursor=writer?.state?.cursor;
+    if (inFlight?.backend===backend && inFlight.identity===backend.identity && inFlight.signal===signal
+      && inFlight.writer===writer && inFlight.cursor===cursor) return inFlight.promise;
     const promise=readPrefix(backend,id,signal).catch(()=>undefined);
-    const entry={identity:backend.identity,signal,promise}; reading.set(id,entry);
+    const entry={backend,identity:backend.identity,writer,cursor,signal,promise}; reading.set(id,entry);
     try { return await promise; }
     finally { if (reading.get(id)===entry) reading.delete(id); }
   }
@@ -86,7 +109,10 @@ export function createReceiptDurability(ctx,projection) {
     },
     async verify(session,receipt,{commit=false,signal}={}) {
       const backend=jsonlBackend(ctx);
-      if (!backend || receipt.sessionId!==session.id) return false;
+      if (!backend || receipt.sessionId!==session.id || signal?.aborted) return false;
+      const before=boundary(backend,session);
+      const stamp=fingerprint(receipt),proofKey=receipt.requestId;
+      if (!commit && before && witnessed.get(before.writer)?.proofs.get(proofKey)===stamp) return true;
       let result;
       if (commit) {
         const writer=backend.tracker.writers.get(session.id);
@@ -95,12 +121,27 @@ export function createReceiptDurability(ctx,projection) {
           || writer!==backend.tracker.writers.get(session.id)) return false;
         result=await readPrefix(backend,session.id,signal);
       } else result=await readShared(backend,session.id,signal);
-      if (!result || !current(backend) || !sameSession(session,result.header,result.firstOwn)) return false;
+      if (!result || signal?.aborted || !current(backend) || !sameSession(session,result.header,result.firstOwn)) return false;
       const {state}=result;
       const first=Object.hasOwn(state.conflicts,receipt.reviewId)?state.conflicts[receipt.reviewId]:undefined;
       if (first!==undefined && receipt.round>=first) return false;
       const key=Object.hasOwn(state.byRequest,receipt.requestId)?state.byRequest[receipt.requestId]:undefined;
-      return key!==undefined && isDeepStrictEqual(state.receipts[key],receipt);
+      const verified=key!==undefined && isDeepStrictEqual(state.receipts[key],receipt);
+      const after=boundary(backend,session);
+      // A cursor that advanced during the read is valid for this result but
+      // cannot witness the newer boundary. Never remember failures/absence.
+      if (verified && before && after?.writer===before.writer && after.cursor===before.cursor
+        && result.writer===before.writer && result.cursor===before.cursor && result.end===before.cursor) {
+        let entry=witnessed.get(after.writer);
+        if (!entry) {
+          entry={backend,identity:backend.identity,cursor:after.cursor,firstOwn:after.writer.inheritedEventCount,
+            header:structuredClone(comparableHeader(after.writer.header)),proofs:new Map()};
+          witnessed.set(after.writer,entry);
+        }
+        if (entry.proofs.size>=180 && !entry.proofs.has(proofKey)) entry.proofs.delete(entry.proofs.keys().next().value);
+        entry.proofs.set(proofKey,fingerprint(receipt));
+      }
+      return verified;
     },
     async read(id,{signal}={}) {
       const backend=jsonlBackend(ctx);

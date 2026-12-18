@@ -5,8 +5,8 @@ import {Host} from './host.js';
 import {fixture,option} from './fixture.mjs';
 import {PRESENT} from './contract.js';
 
-test('SDK de ferramentas instalado consegue projetar e validar os três contratos',()=>{
-  const tools=new Host().tools();assert.equal(tools.length,3);
+test('SDK de ferramentas instalado consegue projetar e validar os cinco contratos',()=>{
+  const tools=new Host().tools();assert.equal(tools.length,5);
   for(const tool of tools){
     const projected=projectToolSchema(tool,true);
     assertObjectJsonSchema(projected.parameters);assertSupportedJsonSchema(tool.output.schema);

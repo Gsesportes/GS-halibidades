@@ -58,14 +58,14 @@ document.addEventListener('click',async e=>{
   }}catch(err){if($('#modal').open)modalError(err.message);else toast(err.message)}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='nav-search'){ui.search=t.value;renderNav()}if(t.id==='slide')slide(t.value)});
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='nav-filter'){ui.filter=t.value;renderNav()}
   if(t.id==='option-review')setReview(currentOption(),t.value);
   if(t.hasAttribute('data-criterion')){const key=current().item.criteria[+t.dataset.criterion];currentOption().assessments[key]=t.value;changed()}
   if(t.id==='f-media-type'){captureMediaDraft();renderMediaEditor()}
   if(t.id==='media-file'&&t.files[0])loadMediaFile(t.files[0]);
-  if(['json-import','reply-import'].includes(t.id)&&t.files[0]){if(!integrated)(t.id==='json-import'?importJSON:importReply)(t.files[0]);t.value=''}
+  if(['json-import','reply-import'].includes(t.id)&&t.files[0]){const file=t.files[0];t.value='';if(!integrated)await (t.id==='json-import'?importJSON:importReply)(file)}
   if(t.id==='viewport-select'){
     const id=current().item.id;if(t.value==='default')delete ui.viewportByItem[id];else{const [width,height]=t.value.split(',').map(Number);ui.viewportByItem[id]={width,height}}
     resetScale(deck.mode==='quick');

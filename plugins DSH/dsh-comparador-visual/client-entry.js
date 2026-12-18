@@ -12,28 +12,47 @@ const humanPacket=packet=>packet.questions.map(row=>{
 }).join('\n\n');
 const style='border:1px solid #cfd4e0;border-radius:8px;padding:9px 12px;cursor:pointer;font:600 14px system-ui;color:#303255;background:white';
 function node(tag,label='',css=''){const el=document.createElement(tag);el.textContent=label;el.style.cssText=css;return el}
+const linkedDraftKey=request=>'gs-dsh:project:3:'+JSON.stringify([request.sessionId,request.project]);
+function draftEnvelope(doc,request,round,hasPrevious=false){
+  return {format:'gs-draft/3',sessionId:request.sessionId,project:request.project,cardId:request.cardId,
+    seq:request.seq,round,updatedAt:doc.updatedAt,hasPrevious,doc};
+}
+function selectLinkedDraft(saved,base,request){
+  if(!saved)return {doc:base.doc};
+  const valid=saved.format==='gs-draft/3'&&saved.sessionId===request.sessionId&&saved.project===request.project
+    &&wireId(saved.cardId)&&Number.isSafeInteger(saved.seq)&&saved.seq>=0&&Number.isSafeInteger(saved.round)&&saved.round>=0
+    &&saved.doc?.schemaVersion===1&&saved.doc.id===base.doc.id&&saved.doc.documentId===base.doc.id&&Array.isArray(saved.doc.themes);
+  if(!valid)throw Error('O rascunho desta comparação precisa ser recuperado. Ele foi preservado; nenhuma cópia foi substituída.');
+  if(saved.seq>request.seq||saved.round>base.round||saved.seq===request.seq&&saved.cardId!==request.cardId)
+    throw Error('Há uma versão mais recente desta comparação. Abra o cartão mais recente; seu rascunho foi preservado.');
+  if(saved.round<base.round)return {doc:base.doc,previous:saved};
+  if(saved.seq===request.seq)return {doc:saved.doc};
+  // A new agent card keeps the same project. Merge only human review fields
+  // into the new content, never replace the server document with old media.
+  return {doc:mergeDocumentReview(saved.doc,base.doc),previous:saved};
+}
 async function openPanel(ref,call,life,dock=null){
+  if(life.aborted||dock&&!dock.container?.isConnected)return;
   const request={sessionId:ref.sessionId,project:ref.card.project.id,cardId:ref.card.id,seq:ref.card.seq};
-  const base=await call({op:'open',...request});if(life.aborted)return;
-  if(!base?.ok)throw Error(base?.reason||'Abra a comparação na conversa de origem.');
-  const store=draftStore('gs-dsh:2:'+JSON.stringify([request,base.round]));
-  const local=await store.read();if(life.aborted||dock&&!dock.container?.isConnected)return;
-  const doc=local?.id===base.doc.id?local:base.doc;
   const modal=dock?node('section','',fill+';background:white;color:#172136;overflow:hidden'):node('dialog','','padding:0;width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;border:1px solid #d7dbe5;border-radius:14px;background:#fff;color:#172136;box-shadow:0 12px 90px #10204042;overflow:hidden');
   const head=node('div','','display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;height:52px;background:#f4f5fc');
-  const label=node('strong','Comparador GS · '+base.doc.title,'font:600 14px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');const close=node('button',dock?'Área local':'Fechar',style+';flex:none');
+  const label=node('strong',ref.card.project.title?'Comparador GS · '+ref.card.project.title:'Comparador GS','font:600 14px system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis');const close=node('button',dock?'Área local':'Fechar',style+';flex:none');
   const frame=node('iframe','','display:block;width:100%;height:calc(100% - 52px);border:0');frame.title=dock?'Comparador GS · revisão do chat':'Comparador GS';frame.setAttribute('sandbox','allow-scripts allow-downloads allow-forms');frame.referrerPolicy='no-referrer';
   const review=confirmationView(),{confirm,back,submit}=review;
-  head.append(label,close);modal.append(head,frame,confirm);
-  let attempt=null,working=false,closing=false,waiting=Promise.resolve(),error=false;
+  const opening=node('div','','padding:20px;font:14px system-ui');opening.setAttribute('role','status');
+  const openingLabel=node('p','Carregando a comparação salva…');const activity=node('div');
+  activity.setAttribute('data-gs-activity','');activity.setAttribute('role','progressbar');activity.setAttribute('aria-label','Abrindo comparação');
+  opening.append(openingLabel,activity);head.append(label,close);modal.append(head,opening);
+  let base,store,latestDoc,previousDraft=null,attempt=null,working=false,closing=false,closed=false,waiting=Promise.resolve(),error=false;
   const tell=data=>frame.contentWindow?.postMessage(data,'*');
   let slowTimer;
-  const done=()=>{clearTimeout(slowTimer);window.removeEventListener('message',receive);life.removeEventListener('abort',done);if(!dock)modal.close();modal.remove();if(dock&&!life.aborted)dock.onReturn()};
+  const dispose=()=>{if(closed)return;closed=true;clearTimeout(slowTimer);window.removeEventListener('message',receive);life.removeEventListener('abort',done);if(!dock&&modal.open)modal.close();modal.remove()};
+  const done=()=>{if(closed)return;dispose();if(dock&&!life.aborted)dock.onReturn()};
   async function receive(e){
     if(!frame.contentWindow||e.source!==frame.contentWindow||!modal.isConnected||!e.data)return;
     const m=e.data;
     if(m.gs==='draft'&&m.doc?.id===base.doc.id&&m.doc.documentId===base.doc.id){
-      waiting=store.write(m.doc);try{await waiting;error=false;tell({gs:'stored',ok:true,n:m.n})}catch{error=true;tell({gs:'stored',ok:false,n:m.n})}
+      latestDoc=m.doc;waiting=store.write(draftEnvelope(m.doc,request,base.round,!!previousDraft));try{await waiting;error=false;tell({gs:'stored',ok:true,n:m.n})}catch{error=true;tell({gs:'stored',ok:false,n:m.n})}
     }else if(m.gs==='flushed'&&closing){
       await waiting.catch(()=>{});if(error){closing=false;close.disabled=false;close.textContent='Fechar sem salvar';label.textContent='Não foi possível guardar o rascunho. Baixe o HTML.'}else done();
     }else if(m.gs==='confirm'&&!working&&!closing&&confirm.hidden&&m.packet?.project===base.doc.id){
@@ -43,6 +62,45 @@ async function openPanel(ref,call,life,dock=null){
       frame.style.display='none';review.prepare(pkt);
     }
   }
+  close.onclick=done;modal.oncancel=e=>{e.preventDefault();done()};
+  life.addEventListener('abort',done,{once:true});
+  (dock?.container||document.body).append(modal);if(!dock)modal.showModal();dock?.onOpening?.();
+  // The shell is visible and can be closed while remote/local reads run.
+  // No iframe or starter project is initialized until the actual doc arrives.
+  try{
+    base=await call({op:'open',...request});if(closed||life.aborted)return;
+    if(!base?.ok)throw Error(base?.reason||'Abra a comparação na conversa de origem.');
+    store=draftStore(linkedDraftKey(request));
+    openingLabel.textContent='Recuperando suas alterações locais…';
+    let saved=await store.read(),migrating=false;
+    if(!saved){
+      // A first upgraded opening may already be a NEW agent card. Locate the
+      // last legacy draft for this project, not only the current card's key.
+      saved=await findLinkedLegacy({...request,round:base.round});migrating=!!saved;
+    }
+    if(closed||life.aborted||dock&&!dock.container?.isConnected){dispose();return}
+    const {doc,previous}=selectLinkedDraft(saved,base,request);latestDoc=doc;
+    previousDraft=previous||(saved?.hasPrevious?await store.read(':anterior'):null);
+    if(closed||life.aborted||dock&&!dock.container?.isConnected){dispose();return}
+    if(previous){
+      await store.write(previous,':anterior');
+      if(closed||life.aborted){dispose();return}
+    }
+    if(previousDraft?.doc){
+      const recovery=node('button','Baixar rascunho anterior',style+';flex:none');recovery.title='A versão anterior desta comparação foi preservada com suas escolhas, anotações e mídias.';
+      recovery.onclick=()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(previousDraft.doc,null,2)],{type:'application/json'}));
+        const link=node('a');link.href=url;link.download='Comparador-GS-rascunho-anterior.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      };
+      head.append(recovery);
+    }
+    label.textContent='Comparador GS · '+base.doc.title;
+    frame.srcdoc=panelSource(doc);opening.remove();modal.append(frame,confirm);
+    if(!saved||migrating||saved.seq!==request.seq||saved.round!==base.round){
+      waiting=store.write(draftEnvelope(doc,request,base.round,!!previousDraft));
+      waiting.catch(()=>{error=true;if(!closed)label.textContent='Comparador GS · rascunho não salvo; baixe uma cópia'});
+    }
+  }catch(e){dispose();throw e}
   back.onclick=()=>{if(working)return;confirm.hidden=true;frame.style.display='block';frame.focus()};
   submit.onclick=async e=>{
     if(!e.isTrusted||!attempt||confirm.hidden||working||life.aborted)return;
@@ -54,7 +112,9 @@ async function openPanel(ref,call,life,dock=null){
         review.failed(answer?.reason||'O DSH não devolveu um recibo válido. Confira a conversa antes de tentar de novo.');
         return;
       }
-      label.textContent='Decisões registradas';review.received(answer);attempt=null;
+      label.textContent='Decisões registradas';review.received(answer);attempt=null;base.round=answer.round;
+      waiting=store.write(draftEnvelope(latestDoc,request,base.round,!!previousDraft));
+      waiting.catch(()=>{error=true;if(!closed)label.textContent='Decisões registradas · cópia local pendente'});
     }catch{
       if(!life.aborted&&modal.isConnected)review.failed('Confira a conversa e a conexão antes de tentar de novo.');
     }finally{clearTimeout(slowTimer);working=false;close.disabled=false}
@@ -65,8 +125,7 @@ async function openPanel(ref,call,life,dock=null){
     setTimeout(()=>{if(modal.isConnected&&closing){close.disabled=false;close.textContent='Fechar sem confirmação'}},3000);
   };
   modal.oncancel=e=>{e.preventDefault();if(!working&&!closing)close.click()};
-  life.addEventListener('abort',done,{once:true});window.addEventListener('message',receive);
-  frame.srcdoc=panelSource(doc);(dock?.container||document.body).append(modal);if(!dock)modal.showModal();
+  window.addEventListener('message',receive);
 }
 function CommandRow({node,sessionId}){
   let receipt;
